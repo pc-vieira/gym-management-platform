@@ -1,151 +1,83 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Classes</title>
-
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/layout.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - GymManager</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
 </head>
-
 <body>
 
-<header class="header">
+    <header class="header">
+        <nav class="container nav">
+            <span class="logo">GymManager</span>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<nav class="container nav">
+    <main class="container">
+        <h1>Classes</h1>
 
-<h1 class="logo">GymManager</h1>
+        <section class="card">
+            <h2>Filters</h2>
+            <form class="form">
+                
+                <div class="form-group">
+                    <label for="filter-type">Type</label>
+                    <select id="filter-type" class="input">
+                        <option>All</option>
+                        <option>Yoga</option>
+                        <option>HIIT</option>
+                        <option>Spinning</option>
+                    </select>
+                </div>
 
-<ul class="nav-links">
+                <div class="form-group">
+                    <label for="filter-trainer">Trainer</label>
+                    <select id="filter-trainer" class="input">
+                        <option>All</option>
+                        <option>Ana</option>
+                        <option>Pedro</option>
+                    </select>
+                </div>
 
-<li><a href="index.html">Home</a></li>
+            </form>
+        </section>
 
-<li><a href="classes.html">Classes</a></li>
+        <section class="grid">
+            <article class="card">
+                <h3>Yoga</h3>
+                <p>Trainer: Ana</p>
+                <p>10:00</p>
+                <button class="button button-primary">Enroll</button>
+            </article>
 
-<li><a href="login.html">Login</a></li>
+            <article class="card">
+                <h3>HIIT</h3>
+                <p>Trainer: Pedro</p>
+                <p>12:00</p>
+                <button class="button button-primary">Enroll</button>
+            </article>
 
-</ul>
+            <article class="card">
+                <h3>Spinning</h3>
+                <p>Trainer: Maria</p>
+                <p>18:00</p>
+                <button class="button button-primary">Enroll</button>
+            </article>
+        </section>
 
-</nav>
+    </main>
 
-</header>
-
-<main class="container">
-
-<h1>Classes</h1>
-
-<section class="card">
-
-<h2>Filters</h2>
-
-<form class="form">
-
-<div class="form-group">
-
-<label>Type</label>
-
-<select class="input">
-
-<option>All</option>
-
-<option>Yoga</option>
-
-<option>HIIT</option>
-
-<option>Spinning</option>
-
-</select>
-
-</div>
-
-<div class="form-group">
-
-<label>Trainer</label>
-
-<select class="input">
-
-<option>All</option>
-
-<option>Ana</option>
-
-<option>Pedro</option>
-
-</select>
-
-</div>
-
-</form>
-
-</section>
-
-<section class="grid">
-
-<article class="card">
-
-<h3>Yoga</h3>
-
-<p>Trainer: Ana</p>
-
-<p>10:00</p>
-
-<button class="button button-primary">
-
-Enroll
-
-</button>
-
-</article>
-
-<article class="card">
-
-<h3>HIIT</h3>
-
-<p>Trainer: Pedro</p>
-
-<p>12:00</p>
-
-<button class="button button-primary">
-
-Enroll
-
-</button>
-
-</article>
-
-<article class="card">
-
-<h3>Spinning</h3>
-
-<p>Trainer: Maria</p>
-
-<p>18:00</p>
-
-<button class="button button-primary">
-
-Enroll
-
-</button>
-
-</article>
-
-</section>
-
-</main>
-
-<footer class="footer">
-
-<p>LTW Project 2026</p>
-
-</footer>
+    <footer class="footer">
+        <p>LTW Project 2026</p>
+    </footer>
 
 </body>
-
 </html>
