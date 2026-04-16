@@ -1,0 +1,77 @@
+.container {
+
+max-width: 1000px;
+
+margin: auto;
+
+padding: 1rem;
+
+}
+
+.nav {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+}
+
+.nav-links {
+
+display: flex;
+
+gap: 1rem;
+
+list-style: none;
+
+padding: 0;
+
+}
+
+.header {
+
+background: white;
+
+border-bottom: 1px solid #eee;
+
+}
+
+.hero {
+
+padding: 4rem 1rem;
+
+text-align: center;
+
+}
+
+.grid {
+
+display: grid;
+
+gap: 1rem;
+
+grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+
+}
+
+.footer {
+
+margin-top: 2rem;
+
+text-align: center;
+
+padding: 1rem;
+
+background: white;
+
+border-top: 1px solid #eee;
+
+}
+
+.form {
+
+max-width: 500px;
+
+}

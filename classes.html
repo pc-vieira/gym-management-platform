@@ -1,191 +1,151 @@
 <!DOCTYPE html>
-<html lang="pt">
+
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aulas — GymManager</title>
-    <link rel="stylesheet" href="style.css">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Classes</title>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+
 </head>
+
 <body>
- 
-<header>
-    <div class="logo">GYM<span>MANAGER</span></div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="classes.html" class="active">Aulas</a>
-        <a href="trainer.html">Treinadores</a>
-        <a href="#" class="btn-nav">Entrar</a>
-    </nav>
+
+<header class="header">
+
+<nav class="container nav">
+
+<h1 class="logo">GymManager</h1>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="classes.html">Classes</a></li>
+
+<li><a href="login.html">Login</a></li>
+
+</ul>
+
+</nav>
+
 </header>
- 
-<div class="page-wrap">
- 
-    <div class="page-hero">
-        <div class="section-label">Agenda semanal</div>
-        <h2>Aulas<br>Disponíveis</h2>
-        <p class="page-hero-sub">Filtra e inscreve-te nas aulas que melhor se adaptam ao teu ritmo.</p>
-    </div>
- 
-    <!-- FILTROS (sticky) -->
-    <div class="filters-bar">
-        <div class="filters-inner">
-            <span class="filter-label">Filtrar por</span>
-            <select aria-label="Tipo">
-                <option value="">Tipo</option>
-                <option>Yoga</option>
-                <option>HIIT</option>
-                <option>Spinning</option>
-                <option>Pilates</option>
-                <option>Musculação</option>
-            </select>
-            <select aria-label="Treinador">
-                <option value="">Treinador</option>
-                <option>João Silva</option>
-                <option>Ana Costa</option>
-                <option>Miguel Pereira</option>
-            </select>
-            <select aria-label="Hora">
-                <option value="">Hora</option>
-                <option>Manhã (06–12h)</option>
-                <option>Tarde (12–18h)</option>
-                <option>Noite (18–22h)</option>
-            </select>
-            <select aria-label="Dia">
-                <option value="">Dia</option>
-                <option>Segunda</option>
-                <option>Terça</option>
-                <option>Quarta</option>
-                <option>Quinta</option>
-                <option>Sexta</option>
-                <option>Sábado</option>
-            </select>
-        </div>
-    </div>
- 
-    <!-- GRELHA DE AULAS -->
-    <div class="classes-wrap">
-        <p class="classes-count">4 aulas encontradas</p>
-        <div class="classes-grid">
- 
-            <!-- Yoga -->
-            <article class="class-card fade-in">
-                <div class="card-stripe stripe-yellow"></div>
-                <div class="card-body">
-                    <h3>Yoga</h3>
-                    <p class="card-trainer">com João Silva</p>
-                    <div class="card-chips">
-                        <span class="tag tag-gray">Segunda</span>
-                        <span class="tag tag-gray">60 min</span>
-                        <span class="tag tag-green">Disponível</span>
-                    </div>
-                    <div class="capacity-row">
-                        <div class="capacity-track">
-                            <div class="capacity-fill" style="width:65%"></div>
-                        </div>
-                        <p class="capacity-text">13 / 20 lugares</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div>
-                        <div class="card-time">18:00</div>
-                        <div class="card-day">Segunda</div>
-                    </div>
-                    <button class="btn btn-primary" style="padding:10px 20px;font-size:12px;">Inscrever</button>
-                </div>
-            </article>
- 
-            <!-- HIIT -->
-            <article class="class-card fade-in">
-                <div class="card-stripe stripe-red"></div>
-                <div class="card-body">
-                    <h3>HIIT</h3>
-                    <p class="card-trainer">com Ana Costa</p>
-                    <div class="card-chips">
-                        <span class="tag tag-gray">Terça</span>
-                        <span class="tag tag-gray">45 min</span>
-                        <span class="tag tag-red">Quase Cheio</span>
-                    </div>
-                    <div class="capacity-row">
-                        <div class="capacity-track">
-                            <div class="capacity-fill full-red" style="width:90%"></div>
-                        </div>
-                        <p class="capacity-text">18 / 20 lugares &mdash; <strong style="color:var(--red)">Quase cheio</strong></p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div>
-                        <div class="card-time">10:00</div>
-                        <div class="card-day">Terça</div>
-                    </div>
-                    <button class="btn btn-danger" style="padding:10px 20px;font-size:12px;">Inscrever</button>
-                </div>
-            </article>
- 
-            <!-- Spinning -->
-            <article class="class-card fade-in">
-                <div class="card-stripe stripe-blue"></div>
-                <div class="card-body">
-                    <h3>Spinning</h3>
-                    <p class="card-trainer">com João Silva</p>
-                    <div class="card-chips">
-                        <span class="tag tag-gray">Quarta</span>
-                        <span class="tag tag-gray">50 min</span>
-                        <span class="tag tag-blue">Cardio</span>
-                    </div>
-                    <div class="capacity-row">
-                        <div class="capacity-track">
-                            <div class="capacity-fill" style="width:40%"></div>
-                        </div>
-                        <p class="capacity-text">8 / 20 lugares</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div>
-                        <div class="card-time">19:30</div>
-                        <div class="card-day">Quarta</div>
-                    </div>
-                    <button class="btn btn-primary" style="padding:10px 20px;font-size:12px;">Inscrever</button>
-                </div>
-            </article>
- 
-            <!-- Pilates -->
-            <article class="class-card fade-in">
-                <div class="card-stripe stripe-purple"></div>
-                <div class="card-body">
-                    <h3>Pilates</h3>
-                    <p class="card-trainer">com Ana Costa</p>
-                    <div class="card-chips">
-                        <span class="tag tag-gray">Quinta</span>
-                        <span class="tag tag-gray">55 min</span>
-                        <span class="tag tag-purple">Core</span>
-                    </div>
-                    <div class="capacity-row">
-                        <div class="capacity-track">
-                            <div class="capacity-fill" style="width:25%"></div>
-                        </div>
-                        <p class="capacity-text">4 / 16 lugares</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div>
-                        <div class="card-time">07:30</div>
-                        <div class="card-day">Quinta</div>
-                    </div>
-                    <button class="btn btn-primary" style="padding:10px 20px;font-size:12px;">Inscrever</button>
-                </div>
-            </article>
- 
-        </div>
-    </div>
- 
+
+<main class="container">
+
+<h1>Classes</h1>
+
+<section class="card">
+
+<h2>Filters</h2>
+
+<form class="form">
+
+<div class="form-group">
+
+<label>Type</label>
+
+<select class="input">
+
+<option>All</option>
+
+<option>Yoga</option>
+
+<option>HIIT</option>
+
+<option>Spinning</option>
+
+</select>
+
 </div>
- 
-<footer>
-    <div class="container footer-inner">
-        <div class="logo">GYM<span>MANAGER</span></div>
-        <p>© 2026 GymManager · Projeto LTW · FEUP</p>
-    </div>
+
+<div class="form-group">
+
+<label>Trainer</label>
+
+<select class="input">
+
+<option>All</option>
+
+<option>Ana</option>
+
+<option>Pedro</option>
+
+</select>
+
+</div>
+
+</form>
+
+</section>
+
+<section class="grid">
+
+<article class="card">
+
+<h3>Yoga</h3>
+
+<p>Trainer: Ana</p>
+
+<p>10:00</p>
+
+<button class="button button-primary">
+
+Enroll
+
+</button>
+
+</article>
+
+<article class="card">
+
+<h3>HIIT</h3>
+
+<p>Trainer: Pedro</p>
+
+<p>12:00</p>
+
+<button class="button button-primary">
+
+Enroll
+
+</button>
+
+</article>
+
+<article class="card">
+
+<h3>Spinning</h3>
+
+<p>Trainer: Maria</p>
+
+<p>18:00</p>
+
+<button class="button button-primary">
+
+Enroll
+
+</button>
+
+</article>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+<p>LTW Project 2026</p>
+
 </footer>
- 
+
 </body>
+
 </html>

@@ -1,0 +1,75 @@
+.button {
+
+padding: 0.6rem 1rem;
+
+border-radius: var(--radius);
+
+border: none;
+
+cursor: pointer;
+
+font-weight: 600;
+
+}
+
+.button-primary {
+
+background: var(--primary);
+
+color: white;
+
+}
+
+.button-primary:hover {
+
+background: var(--primary-dark);
+
+}
+
+.card {
+
+background: var(--card);
+
+padding: 1rem;
+
+border-radius: var(--radius);
+
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+}
+
+.input {
+
+width: 100%;
+
+padding: 0.5rem;
+
+border-radius: 8px;
+
+border: 1px solid #ddd;
+
+}
+
+.badge {
+
+background: var(--primary);
+
+color: white;
+
+padding: 0.2rem 0.5rem;
+
+border-radius: 6px;
+
+font-size: 0.8rem;
+
+}
+
+.form-group {
+
+display: flex;
+
+flex-direction: column;
+
+margin-bottom: 1rem;
+
+}
