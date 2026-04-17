@@ -1,75 +1,227 @@
-.button {
-
-padding: 0.6rem 1rem;
-
-border-radius: var(--radius);
-
-border: none;
-
-cursor: pointer;
-
-font-weight: 600;
-
+/* ─── Badge ──────────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid rgba(163, 22, 33, 0.2);
+    background: rgba(163, 22, 33, 0.1);
+    color: #A31621;
+    font-size: 0.7rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-s);
 }
 
-.button-primary {
-
-background: var(--primary);
-
-color: white;
-
+/* ─── Buttons ────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    white-space: nowrap;
 }
 
-.button-primary:hover {
-
-background: var(--primary-dark);
-
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(109, 7, 26, 0.2);
 }
 
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(109, 7, 26, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-sm {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ─── Cards ──────────────────────────────────────────────────── */
 .card {
+    background: var(--bg-card);
+    padding: var(--space-m);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
 
-background: var(--card);
+.card:hover {
+    border-color: rgba(109, 7, 26, 0.3);
+    transform: translateY(-4px);
+}
 
-padding: 1rem;
+.card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 2px);
+    margin-bottom: var(--space-s);
+}
 
-border-radius: var(--radius);
+/* Lists inside cards (e.g. membership features) */
+.card ul {
+    color: var(--text-muted);
+    margin-bottom: var(--space-s);
+    /* flex column is set on .card, so margin-top: auto on the
+       sibling button pushes it to the bottom regardless of list length */
+}
 
-box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+.card ul li {
+    margin-bottom: 0.5rem;
+}
 
+/* Buttons that follow a list inside a card sit flush to the bottom */
+.card ul + .btn {
+    margin-top: auto;
+}
+
+/* Class card internals */
+.class-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-s);
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--border);
+}
+
+.meta-item {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.meta-item strong {
+    color: var(--text);
+}
+
+.class-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-m);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-s);
+    margin-top: auto;
+}
+
+/* Schedule info inside card footer */
+.schedule-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.day-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.schedule-info time {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+/* Pricing */
+.price-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--space-xs);
+    color: var(--text);
+}
+
+.price-text small {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* ─── Forms ──────────────────────────────────────────────────── */
+.input-group {
+    margin-bottom: var(--space-s);
+    text-align: left;
+}
+
+.label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
 }
 
 .input {
-
-width: 100%;
-
-padding: 0.5rem;
-
-border-radius: 8px;
-
-border: 1px solid #ddd;
-
+    width: 100%;
+    padding: 1rem;
+    background: #151515;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    transition: var(--transition);
 }
 
-.badge {
-
-background: var(--primary);
-
-color: white;
-
-padding: 0.2rem 0.5rem;
-
-border-radius: 6px;
-
-font-size: 0.8rem;
-
+.input:focus {
+    outline: none;
+    border-color: rgba(109, 7, 26, 0.5);
 }
 
-.form-group {
+.checkbox-group,
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
 
-display: flex;
+.checkbox-group label,
+.radio-group label {
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
 
-flex-direction: column;
-
-margin-bottom: 1rem;
-
+.checkbox-group label:hover,
+.radio-group label:hover {
+    color: var(--text);
 }

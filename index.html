@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GymManager - Home</title>
+    <meta name="description" content="GymManager — High-performance training and community well-being.">
+    <title>GymManager | Home</title>
+    <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
+
     <header class="header">
-        <nav class="container nav">
-            <span class="logo">GymManager</span>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+        <nav class="container nav" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="GymManager — go to homepage">GYM<span>MANAGER</span></a>
+            <ul class="nav-links" role="list">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="classes.html">Classes</a></li>
                 <li><a href="login.html">Login</a></li>
             </ul>
@@ -21,38 +25,99 @@
     </header>
 
     <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Train smarter</h1>
-                <p>Book fitness classes and manage your gym experience easily.</p>
-                <a href="classes.html" class="button button-primary">Browse Classes</a>
+
+        <!-- Hero -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+            <div class="container hero-content">
+                <span class="badge" style="color: #fff; border-color: rgba(255,255,255,0.3); background: transparent;">Estd. 2026</span>
+                <h1 id="hero-heading">Forge your<br><span>Path to Power.</span></h1>
+                <p>Professional coaching and premium equipment in a space built for results.</p>
+                <div class="hero-actions">
+                    <a href="classes.html" class="btn btn-primary">Browse Classes</a>
+                    <a href="login.html" class="btn btn-primary">Join the Club</a>
+                </div>
             </div>
         </section>
 
-        <section class="container">
-            <h2>Popular classes</h2>
-            <div class="grid">
-                <article class="card">
-                    <h3>Yoga</h3>
-                    <p>Improve flexibility and reduce stress.</p>
-                    <span class="badge">Beginner</span>
-                </article>
-                <article class="card">
-                    <h3>HIIT</h3>
-                    <p>High intensity workout.</p>
-                    <span class="badge">Advanced</span>
-                </article>
-                <article class="card">
-                    <h3>Spinning</h3>
-                    <p>Cardio focused cycling.</p>
-                    <span class="badge">Intermediate</span>
-                </article>
+        <!-- Features -->
+        <section class="features-section" aria-labelledby="features-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">The Experience</span>
+                    <h2 id="features-heading">Everything you need<br><span>to progress</span></h2>
+                </div>
+                <div class="grid">
+                    <article class="card">
+                        <img src="https://picsum.photos/id/158/400/250" alt="A certified personal trainer coaching a gym member." class="card-image">
+                        <span class="badge">Support</span>
+                        <h3>Expert Coaching</h3>
+                        <p>Guidance from certified professionals who care about your form and progress.</p>
+                    </article>
+                    <article class="card">
+                        <img src="https://picsum.photos/id/107/400/250" alt="Racks of barbells and weight plates on a gym floor." class="card-image">
+                        <span class="badge">Hardware</span>
+                        <h3>Premium Gear</h3>
+                        <p>Train with industry-leading equipment maintained for peak performance.</p>
+                    </article>
+                    <article class="card">
+                        <img src="https://picsum.photos/id/42/400/250" alt="A dedicated wellness and recovery area." class="card-image">
+                        <span class="badge">Vitality</span>
+                        <h3>Wellness Area</h3>
+                        <p>A dedicated space for recovery and bio-hacking your physical health.</p>
+                    </article>
+                </div>
             </div>
         </section>
+
+        <!-- Membership -->
+        <section class="membership-section" aria-labelledby="membership-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Membership</span>
+                    <h2 id="membership-heading">Find the right plan<br><span>for you</span></h2>
+                </div>
+                <div class="grid">
+                    <article class="card" style="text-align: center;">
+                        <span class="badge">Starter</span>
+                        <p class="price-text">€39<small>/mo</small></p>
+                        <ul>
+                            <li>Basic Equipment Access</li>
+                            <li>Standard Group Classes</li>
+                            <li>Locker Room Access</li>
+                        </ul>
+                        <a href="login.html" class="btn btn-outline btn-full">Choose Plan</a>
+                    </article>
+                    <article class="card" style="text-align: center; border-color: var(--primary);">
+                        <span class="badge">Pro Member</span>
+                        <p class="price-text">€59<small>/mo</small></p>
+                        <ul>
+                            <li>All Starter Benefits</li>
+                            <li>Advanced Workshop Access</li>
+                            <li>Personalized Goals Track</li>
+                        </ul>
+                        <a href="login.html" class="btn btn-primary btn-full">Most Popular</a>
+                    </article>
+                    <article class="card" style="text-align: center;">
+                        <span class="badge">Elite Club</span>
+                        <p class="price-text">€99<small>/mo</small></p>
+                        <ul>
+                            <li>Unlimited Access 24/7</li>
+                            <li>Private Coaching Sessions</li>
+                            <li>Premium Wellness Suite</li>
+                        </ul>
+                        <a href="login.html" class="btn btn-outline btn-full">Go Elite</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">
-        <p>LTW Project 2026</p>
+        <div class="container">
+            <p>GymManager &copy; 2026 &mdash; Built for Results</p>
+        </div>
     </footer>
+
 </body>
 </html>
