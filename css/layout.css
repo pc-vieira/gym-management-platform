@@ -86,8 +86,19 @@ section {
 
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
+    .nav {
+        height: auto;
+        min-height: 80px;
+        padding: var(--space-s) 0;
+        flex-wrap: wrap;
+        gap: var(--space-s);
+    }
+
     .nav-links {
-        display: none;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: var(--space-s);
     }
 
     section {

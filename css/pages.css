@@ -9,7 +9,7 @@
     text-align: center;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-        url('https://picsum.photos/id/214/1600/900');
+        url('../images/homepage.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
