@@ -37,8 +37,6 @@
 - `index.html` - Homepage with hero, features and membership plans
 - `classes.html` - Class listing with filter sidebar
 - `login.html` - Member login page
-- `register.html` - Member registration page
-- `register.html` - Member registration page
 
 ### CSS organization
 - `css/reset.css` - Browser reset and default normalization
