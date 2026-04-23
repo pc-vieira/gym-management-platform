@@ -92,6 +92,9 @@ section {
         padding: var(--space-s) 0;
         flex-wrap: wrap;
         gap: var(--space-s);
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
 
     .nav-links {
@@ -99,6 +102,12 @@ section {
         width: 100%;
         flex-wrap: wrap;
         gap: var(--space-s);
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
     }
 
     section {
