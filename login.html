@@ -1,45 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - GymManager</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/layout.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - LTW Gym</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
     <header class="header">
-        <nav class="container nav">
-            <span class="logo">GymManager</span>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="classes.html">Classes</a></li>
-                <li><a href="login.html">Login</a></li>
-            </ul>
-        </nav>
+      <nav class="container nav" aria-label="Primary">
+        <a class="logo" href="index.html">LTW Gym</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="classes.html">Classes</a></li>
+          <li>
+            <a class="nav-link-active" href="login.html" aria-current="page"
+              >Login</a
+            >
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main class="container">
-        <h1>Login</h1>
-        <section class="card">
-            <form class="form">
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input id="username" class="input" type="text" placeholder="your username" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input id="password" class="input" type="password" placeholder="your password" required>
-                </div>
-                <button class="button button-primary">Login</button>
-                <p>Don't have an account? <a href="#">Register</a></p>
-            </form>
-        </section>
+    <main class="container page-auth">
+      <h1>Login</h1>
+      <section class="card" aria-labelledby="member-login-title">
+        <h2 id="member-login-title">Member login</h2>
+        <form class="form" action="login.html" method="post">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              class="input"
+              type="text"
+              placeholder="your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              class="input"
+              type="password"
+              placeholder="your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit" class="button button-primary">Login</button>
+          <p class="text-muted">
+            Don't have an account? <a href="register.html">Register</a>
+          </p>
+        </form>
+      </section>
     </main>
 
     <footer class="footer">
-        <p>LTW Project 2026</p>
+      <p>LTW Gym - LTW Project 2026</p>
     </footer>
-</body>
+  </body>
 </html>

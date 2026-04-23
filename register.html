@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - LTW Gym</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="container nav" aria-label="Primary">
+        <a class="logo" href="index.html">LTW Gym</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="classes.html">Classes</a></li>
+          <li>
+            <a class="nav-link-active" href="register.html" aria-current="page"
+              >Register</a
+            >
+          </li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>Create your account</h1>
+      <section class="card" aria-labelledby="register-title">
+        <h2 id="register-title">Member registration</h2>
+        <form class="form" action="register.html" method="post">
+          <div class="form-group">
+            <label for="full-name">Full name</label>
+            <input
+              id="full-name"
+              name="full_name"
+              class="input"
+              type="text"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              class="input"
+              type="text"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              class="input"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              class="input"
+              type="password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="membership-plan">Membership plan</label>
+            <select id="membership-plan" name="membership_plan" class="input">
+              <option value="basic">Basic</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button button-primary">
+              Create account
+            </button>
+            <button type="reset" class="button button-secondary">
+              Clear form
+            </button>
+          </div>
+          <p class="text-muted">
+            Already registered? <a href="login.html">Go to login</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>LTW Gym - LTW Project 2026</p>
+    </footer>
+  </body>
+</html>

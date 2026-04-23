@@ -1,13 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
+
 :root {
 
---primary: #2563eb;
---primary-dark: #1e40af;
+--primary: #d97706;
+--primary-dark: #b45309;
+--primary-soft: #ffedd5;
 
---bg: #f8fafc;
+--bg: #fffaf3;
 --card: #ffffff;
+--border: #f0dcc6;
 
---text: #0f172a;
---muted: #64748b;
+--text: #1f1b16;
+--muted: #6a5c4f;
 
 --radius: 12px;
 
@@ -23,17 +27,52 @@ body {
 
 margin: 0;
 
-font-family: system-ui;
+font-family: "Outfit", "Trebuchet MS", "Segoe UI", sans-serif;
+line-height: 1.5;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
 
 background: var(--bg);
+background-image:
+radial-gradient(circle at 10% 15%, rgba(217, 119, 6, 0.12), transparent 28%),
+radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.1), transparent 30%),
+linear-gradient(180deg, #fff9f1 0%, #fffaf3 50%, #ffffff 100%);
 
 color: var(--text);
 
 }
 
+main {
+
+flex: 1;
+
+}
+
 h1,h2,h3 {
 
+margin-top: 0;
 margin-bottom: 0.5rem;
+line-height: 1.2;
+
+}
+
+h1 {
+
+font-size: clamp(1.9rem, 3vw, 2.6rem);
+letter-spacing: -0.02em;
+
+}
+
+h2 {
+
+font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+
+}
+
+p {
+
+margin-top: 0;
 
 }
 
@@ -45,8 +84,54 @@ color: inherit;
 
 }
 
+a:hover {
+
+text-decoration: underline;
+
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+outline: 2px solid var(--primary);
+outline-offset: 2px;
+
+}
+
 ul {
     list-style: none;
     padding: 0;
     margin: 0;
+}
+
+fieldset {
+
+border: 0;
+padding: 0;
+margin: 0;
+min-width: 0;
+
+}
+
+img {
+
+max-width: 100%;
+height: auto;
+
+}
+
+.sr-only {
+
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+
 }

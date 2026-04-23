@@ -1,83 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classes - GymManager</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/layout.css">
-</head>
-<body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classes - LTW Gym</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
     <header class="header">
-        <nav class="container nav">
-            <span class="logo">GymManager</span>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="classes.html">Classes</a></li>
-                <li><a href="login.html">Login</a></li>
-            </ul>
-        </nav>
+      <nav class="container nav" aria-label="Primary">
+        <a class="logo" href="index.html">LTW Gym</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a class="nav-link-active" href="classes.html" aria-current="page"
+              >Classes</a
+            >
+          </li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
     </header>
 
-    <main class="container">
-        <h1>Classes</h1>
+    <main class="container page-classes">
+      <h1>Classes</h1>
 
-        <section class="card">
-            <h2>Filters</h2>
-            <form class="form">
-                
-                <div class="form-group">
-                    <label for="filter-type">Type</label>
-                    <select id="filter-type" class="input">
-                        <option>All</option>
-                        <option>Yoga</option>
-                        <option>HIIT</option>
-                        <option>Spinning</option>
-                    </select>
-                </div>
+      <section class="card" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filters</h2>
+        <form class="form" action="classes.html" method="get">
+          <fieldset>
+            <legend class="sr-only">Class filters</legend>
+            <div class="filters-grid">
+              <div class="form-group">
+                <label for="filter-type">Type</label>
+                <select id="filter-type" class="input" name="type">
+                  <option value="all">All</option>
+                  <option value="yoga">Yoga</option>
+                  <option value="hiit">HIIT</option>
+                  <option value="spinning">Spinning</option>
+                </select>
+              </div>
 
-                <div class="form-group">
-                    <label for="filter-trainer">Trainer</label>
-                    <select id="filter-trainer" class="input">
-                        <option>All</option>
-                        <option>Ana</option>
-                        <option>Pedro</option>
-                    </select>
-                </div>
+              <div class="form-group">
+                <label for="filter-trainer">Trainer</label>
+                <select id="filter-trainer" class="input" name="trainer">
+                  <option value="all">All</option>
+                  <option value="joao">João</option>
+                  <option value="afonso">Afonso</option>
+                  <option value="carlos">Carlos</option>
+                </select>
+              </div>
 
-            </form>
-        </section>
+              <div class="form-group">
+                <label for="filter-day">Day</label>
+                <select id="filter-day" class="input" name="day">
+                  <option value="all">All week</option>
+                  <option value="monday">Monday</option>
+                  <option value="tuesday">Tuesday</option>
+                  <option value="wednesday">Wednesday</option>
+                </select>
+              </div>
 
-        <section class="grid">
-            <article class="card">
-                <h3>Yoga</h3>
-                <p>Trainer: Ana</p>
-                <p>10:00</p>
-                <button class="button button-primary">Enroll</button>
-            </article>
+              <div class="form-group">
+                <label for="filter-time">Time</label>
+                <select id="filter-time" class="input" name="time">
+                  <option value="all">Any time</option>
+                  <option value="morning">Morning</option>
+                  <option value="afternoon">Afternoon</option>
+                  <option value="evening">Evening</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
 
-            <article class="card">
-                <h3>HIIT</h3>
-                <p>Trainer: Pedro</p>
-                <p>12:00</p>
-                <button class="button button-primary">Enroll</button>
-            </article>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary">
+              Apply filters
+            </button>
+            <button type="reset" class="button button-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
 
-            <article class="card">
-                <h3>Spinning</h3>
-                <p>Trainer: Maria</p>
-                <p>18:00</p>
-                <button class="button button-primary">Enroll</button>
-            </article>
-        </section>
+      <section class="grid" aria-labelledby="available-classes-title">
+        <h2 id="available-classes-title" class="sr-only">Available classes</h2>
 
+        <article class="card" aria-labelledby="class-yoga-title">
+          <h3 id="class-yoga-title">Yoga</h3>
+          <p class="class-meta">Trainer: João</p>
+          <p class="class-meta">Monday, 10:00 - 11:00</p>
+          <p class="class-meta">Spots left: 6/20</p>
+          <button class="button button-primary" type="button">Enroll</button>
+        </article>
+
+        <article class="card" aria-labelledby="class-hiit-title">
+          <h3 id="class-hiit-title">HIIT</h3>
+          <p class="class-meta">Trainer: Afonso</p>
+          <p class="class-meta">Tuesday, 12:00 - 13:00</p>
+          <p class="class-meta">Spots left: 3/15</p>
+          <button class="button button-primary" type="button">Enroll</button>
+        </article>
+
+        <article class="card" aria-labelledby="class-spinning-title">
+          <h3 id="class-spinning-title">Spinning</h3>
+          <p class="class-meta">Trainer: Carlos</p>
+          <p class="class-meta">Wednesday, 18:00 - 19:00</p>
+          <p class="class-meta">Class full</p>
+          <button class="button" type="button" disabled>Full</button>
+        </article>
+      </section>
     </main>
 
     <footer class="footer">
-        <p>LTW Project 2026</p>
+      <p>LTW Gym - LTW Project 2026</p>
     </footer>
-
-</body>
+  </body>
 </html>

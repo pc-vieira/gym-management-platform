@@ -1,58 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GymManager - Home</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/layout.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTW Gym - Home</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
     <header class="header">
-        <nav class="container nav">
-            <span class="logo">GymManager</span>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="classes.html">Classes</a></li>
-                <li><a href="login.html">Login</a></li>
-            </ul>
-        </nav>
+      <nav class="container nav" aria-label="Primary">
+        <a class="logo" href="index.html">LTW Gym</a>
+        <ul class="nav-links">
+          <li>
+            <a class="nav-link-active" href="index.html" aria-current="page"
+              >Home</a
+            >
+          </li>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Train smarter</h1>
-                <p>Book fitness classes and manage your gym experience easily.</p>
-                <a href="classes.html" class="button button-primary">Browse Classes</a>
-            </div>
-        </section>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <h1 id="hero-title">Train smarter</h1>
+          <p>Book fitness classes and manage your gym experience easily.</p>
+          <a href="classes.html" class="button button-primary"
+            >Browse Classes</a
+          >
+        </div>
+      </section>
 
-        <section class="container">
-            <h2>Popular classes</h2>
-            <div class="grid">
-                <article class="card">
-                    <h3>Yoga</h3>
-                    <p>Improve flexibility and reduce stress.</p>
-                    <span class="badge">Beginner</span>
-                </article>
-                <article class="card">
-                    <h3>HIIT</h3>
-                    <p>High intensity workout.</p>
-                    <span class="badge">Advanced</span>
-                </article>
-                <article class="card">
-                    <h3>Spinning</h3>
-                    <p>Cardio focused cycling.</p>
-                    <span class="badge">Intermediate</span>
-                </article>
-            </div>
-        </section>
+      <section class="container" aria-labelledby="popular-classes-title">
+        <h2 id="popular-classes-title">Popular classes</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Yoga</h3>
+            <p>Improve flexibility and reduce stress.</p>
+            <span class="badge">Beginner</span>
+          </article>
+          <article class="card">
+            <h3>HIIT</h3>
+            <p>High intensity workout.</p>
+            <span class="badge">Advanced</span>
+          </article>
+          <article class="card">
+            <h3>Spinning</h3>
+            <p>Cardio focused cycling.</p>
+            <span class="badge">Intermediate</span>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
-        <p>LTW Project 2026</p>
+      <p>LTW Gym - LTW Project 2026</p>
     </footer>
-</body>
+  </body>
 </html>
