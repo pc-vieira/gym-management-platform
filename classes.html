@@ -20,7 +20,7 @@
         <a href="index.html" class="logo" aria-label="LTW Gym — go to homepage"
           >LTW<span>GYM</span></a
         >
-        <ul class="nav-links" role="list">
+        <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
           <li>
             <a href="classes.html" class="active" aria-current="page"
@@ -40,10 +40,10 @@
 
       <div class="classes-layout">
         <!-- Filter Sidebar -->
-        <aside class="filters-sidebar" aria-label="Class filters">
+        <aside class="filters-sidebar" aria-labelledby="filters-legend">
           <form action="#" method="GET" class="filters-form">
             <fieldset>
-              <legend>Filter Classes</legend>
+              <legend id="filters-legend">Filter Classes</legend>
 
               <div class="input-group">
                 <label for="filter-type" class="label">Category</label>
@@ -135,8 +135,8 @@
         <!-- Classes Grid -->
         <section aria-labelledby="classes-heading">
           <h2 id="classes-heading" class="sr-only">Available Classes</h2>
-          <div class="grid">
-            <article class="card">
+          <div class="grid" role="list">
+            <article class="card" role="listitem">
               <span class="badge">Mobility</span>
               <h3>Yoga Flow</h3>
               <div class="class-meta">
@@ -152,11 +152,13 @@
                   <span class="day-label">Monday</span>
                   <time datetime="07:30">07:30 AM</time>
                 </div>
-                <a href="login.html" class="btn btn-outline btn-sm">Book</a>
+                <a href="login.html" class="btn btn-outline btn-sm" aria-label="Book this class (login required)">
+                  Book
+                </a>
               </footer>
             </article>
 
-            <article class="card">
+            <article class="card" role="listitem">
               <span class="badge">Strength</span>
               <h3>Iron Foundations</h3>
               <div class="class-meta">
@@ -174,11 +176,13 @@
                   <span class="day-label">Wednesday</span>
                   <time datetime="12:00">12:00 PM</time>
                 </div>
-                <a href="login.html" class="btn btn-outline btn-sm">Book</a>
+                <a href="login.html" class="btn btn-outline btn-sm" aria-label="Book this class (login required)">
+                  Book
+                </a>
               </footer>
             </article>
 
-            <article class="card">
+            <article class="card" role="listitem">
               <span class="badge">Intensity</span>
               <h3>Metcon Blast</h3>
               <div class="class-meta">
@@ -194,7 +198,9 @@
                   <span class="day-label">Friday</span>
                   <time datetime="18:00">06:00 PM</time>
                 </div>
-                <a href="login.html" class="btn btn-outline btn-sm">Book</a>
+                <a href="login.html" class="btn btn-outline btn-sm" aria-label="Book this class (login required)">
+                  Book
+                </a>
               </footer>
             </article>
           </div>

@@ -20,7 +20,7 @@
         <a href="index.html" class="logo" aria-label="LTW Gym — go to homepage"
           >LTW<span>GYM</span></a
         >
-        <ul class="nav-links" role="list">
+        <ul class="nav-links">
           <li>
             <a href="index.html" class="active" aria-current="page">Home</a>
           </li>
@@ -56,12 +56,13 @@
               Everything you need<br /><span>to progress</span>
             </h2>
           </div>
-          <div class="grid">
-            <article class="card">
+          <div class="grid" role="list">
+            <article class="card" role="listitem">
               <img
                 src="images/personalTrainer.jpg"
                 alt="A certified personal trainer coaching a gym member."
                 class="card-image"
+                loading="lazy"
               />
               <span class="badge">Support</span>
               <h3>Expert Coaching</h3>
@@ -70,11 +71,12 @@
                 and progress.
               </p>
             </article>
-            <article class="card">
+            <article class="card" role="listitem">
               <img
                 src="images/premiumGear.jpg"
                 alt="Racks of barbells and weight plates on a gym floor."
                 class="card-image"
+                loading="lazy"
               />
               <span class="badge">Hardware</span>
               <h3>Premium Gear</h3>
@@ -83,11 +85,12 @@
                 performance.
               </p>
             </article>
-            <article class="card">
+            <article class="card" role="listitem">
               <img
                 src="images/wellness.jpg"
                 alt="A dedicated wellness and recovery area."
-                class="card-image"
+                class="card-image"                
+                loading="lazy"
               />
               <span class="badge">Vitality</span>
               <h3>Wellness Area</h3>
@@ -109,8 +112,8 @@
               Find the right plan<br /><span>for you</span>
             </h2>
           </div>
-          <div class="grid">
-            <article class="card card-centered">
+          <div class="grid" role="list">
+            <article class="card card-centered" role="listitem">
               <span class="badge">Starter</span>
               <p class="price-text">€39<small>/mo</small></p>
               <ul>
@@ -122,7 +125,7 @@
                 >Choose Plan</a
               >
             </article>
-            <article class="card card-centered card-featured">
+            <article class="card card-centered card-featured" role="listitem">
               <span class="badge">Pro Member</span>
               <p class="price-text">€59<small>/mo</small></p>
               <ul>
@@ -134,7 +137,7 @@
                 >Most Popular</a
               >
             </article>
-            <article class="card card-centered">
+            <article class="card card-centered" role="listitem">
               <span class="badge">Elite Club</span>
               <p class="price-text">€99<small>/mo</small></p>
               <ul>
