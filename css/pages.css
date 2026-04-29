@@ -9,7 +9,7 @@
     text-align: center;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-        url('../images/homepage.jpg');
+        url('../images/homepage.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -45,12 +45,6 @@
 }
 
 /* ─── Classes Page ───────────────────────────────────────────── */
-.classes-layout {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: var(--space-l);
-    align-items: start;
-}
 
 .filters-sidebar {
     position: sticky;
@@ -116,6 +110,90 @@
     color: var(--primary-hover);
 }
 
+/* ─── Equipment Page ─────────────────────────────────────────── */
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: calc(-1 * var(--space-s));
+    max-width: 560px;
+}
+
+/* Stats bar */
+.equipment-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 4px;
+}
+
+.stat-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #4ade80;   /* green — available */
+    line-height: 1;
+}
+
+.stat-number--in-use    { color: #facc15; }
+.stat-number--maintenance { color: var(--primary); }
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+}
+
+/* Zone sections */
+.equipment-zone {
+    margin-bottom: var(--space-l);
+}
+
+.zone-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.zone-icon { font-style: normal; }
+
+.equipment-grid {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* Equipment cards modifiers (reusing .card) */
+.card[data-status="available"]:hover {
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
     .hero-section {
@@ -128,12 +206,29 @@
         font-size: 3rem;
     }
 
-    .classes-layout {
+    .sidebar-layout {
         grid-template-columns: 1fr;
         gap: var(--space-m);
     }
 
     .filters-sidebar {
         position: static;
+    }
+
+    .equipment-stats {
+        flex-wrap: wrap;
+        gap: var(--space-s);
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .stat-item {
+        min-width: 80px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
     }
 }

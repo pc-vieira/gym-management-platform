@@ -67,11 +67,18 @@ section {
     text-align: left;
 }
 
-/* ─── Grid ───────────────────────────────────────────────────── */
+/* ─── Grid & Layout Utilities ──────────────────────────────────── */
 .grid {
     display: grid;
     gap: var(--space-m);
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.sidebar-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-l);
+    align-items: start;
 }
 
 /* ─── Footer ─────────────────────────────────────────────────── */
