@@ -3,9 +3,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../database/database.php';
 require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
+require_once __DIR__ . '/../includes/data.php';
 
 require_login();
 
@@ -18,13 +17,11 @@ csrf_verify();
 $class_id = (int)($_POST['class_id'] ?? 0);
 $user_id  = current_user()['id'];
 
-$db = getDB();
-$stmt = $db->prepare("DELETE FROM ClassEnrollments WHERE member_id = ? AND class_id = ?");
-$stmt->execute([$user_id, $class_id]);
+$deletedRows = delete_member_enrollment((int)$user_id, $class_id);
 
 flash_set(
-    $stmt->rowCount() > 0 ? 'success' : 'error',
-    $stmt->rowCount() > 0 ? 'Your enrollment was successfully cancelled.' : 'Could not find your enrollment.'
+    $deletedRows > 0 ? 'success' : 'error',
+    $deletedRows > 0 ? 'Your enrollment was successfully cancelled.' : 'Could not find your enrollment.'
 );
 
 redirect('/dashboard.php');

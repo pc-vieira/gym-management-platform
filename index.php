@@ -3,18 +3,12 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/database/database.php';
 require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
 
 $pageTitle       = 'LTW Gym | Home';
 $pageDescription = 'LTW Gym — High-performance training and community well-being.';
 $activePage      = 'home';
-
-$dayLabels = [
-    'mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday',
-    'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday',
-];
 
 require __DIR__ . '/includes/header.php';
 ?>

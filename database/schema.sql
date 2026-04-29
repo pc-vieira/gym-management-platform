@@ -1,11 +1,10 @@
 -- ============================================================
---  LTW GYM — SQLite Database Schema
---  Week 10 — Final Schema
+--  LTW GYM - SQLite Database Schema
+--  Active application schema
 -- ============================================================
 
 PRAGMA foreign_keys = ON;
 
--- ─── USERS ───────────────────────────────────────────────────
 -- role: 'member' | 'trainer' | 'admin'
 CREATE TABLE IF NOT EXISTS Users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -15,42 +14,12 @@ CREATE TABLE IF NOT EXISTS Users (
     full_name     TEXT    NOT NULL,
     role          TEXT    NOT NULL DEFAULT 'member'
                           CHECK(role IN ('member','trainer','admin')),
-    photo         TEXT    DEFAULT NULL,       -- relative path to uploaded photo
-    is_active     INTEGER NOT NULL DEFAULT 1, -- 0 = deactivated by admin
+    is_active     INTEGER NOT NULL DEFAULT 1,
     created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
--- ─── TRAINER PROFILES ────────────────────────────────────────
--- One-to-one extension of Users for trainers
-CREATE TABLE IF NOT EXISTS TrainerProfiles (
-    trainer_id       INTEGER PRIMARY KEY REFERENCES Users(id) ON DELETE CASCADE,
-    bio              TEXT    DEFAULT NULL,
-    specializations  TEXT    DEFAULT NULL,   -- comma-separated or JSON string
-    certifications   TEXT    DEFAULT NULL
-);
-
--- ─── MEMBERSHIP PLANS ────────────────────────────────────────
-CREATE TABLE IF NOT EXISTS MembershipPlans (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    name        TEXT    NOT NULL UNIQUE,     -- e.g. 'Starter', 'Pro Member', 'Elite Club'
-    price       REAL    NOT NULL,
-    description TEXT    DEFAULT NULL,
-    features    TEXT    DEFAULT NULL         -- JSON array of feature strings
-);
-
--- ─── MEMBER SUBSCRIPTIONS ────────────────────────────────────
-CREATE TABLE IF NOT EXISTS MemberSubscriptions (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    member_id  INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    plan_id    INTEGER NOT NULL REFERENCES MembershipPlans(id),
-    start_date TEXT    NOT NULL DEFAULT (date('now')),
-    end_date   TEXT    DEFAULT NULL,
-    is_active  INTEGER NOT NULL DEFAULT 1
-);
-
--- ─── FITNESS CLASSES ─────────────────────────────────────────
 -- category: 'mobility' | 'strength' | 'cardio' | 'functional'
--- level:    'beginner' | 'intermediate' | 'advanced'
+-- level: 'beginner' | 'intermediate' | 'advanced'
 -- day_of_week: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
 CREATE TABLE IF NOT EXISTS Classes (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,156 +32,119 @@ CREATE TABLE IF NOT EXISTS Classes (
     trainer_id   INTEGER REFERENCES Users(id) ON DELETE SET NULL,
     day_of_week  TEXT    NOT NULL
                          CHECK(day_of_week IN ('mon','tue','wed','thu','fri','sat','sun')),
-    start_time   TEXT    NOT NULL,           -- HH:MM (24h)
+    start_time   TEXT    NOT NULL,
     duration_min INTEGER NOT NULL DEFAULT 60,
     capacity     INTEGER NOT NULL DEFAULT 20,
     is_active    INTEGER NOT NULL DEFAULT 1
 );
 
--- ─── CLASS ENROLLMENTS ───────────────────────────────────────
--- status: 'enrolled' | 'waitlist' | 'cancelled'
+-- status: 'enrolled' | 'waitlist'
 CREATE TABLE IF NOT EXISTS ClassEnrollments (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    class_id   INTEGER NOT NULL REFERENCES Classes(id) ON DELETE CASCADE,
-    member_id  INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    status     TEXT    NOT NULL DEFAULT 'enrolled'
-                       CHECK(status IN ('enrolled','waitlist','cancelled')),
-    enrolled_at TEXT   NOT NULL DEFAULT (datetime('now')),
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_id    INTEGER NOT NULL REFERENCES Classes(id) ON DELETE CASCADE,
+    member_id   INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    status      TEXT    NOT NULL DEFAULT 'enrolled'
+                         CHECK(status IN ('enrolled','waitlist')),
+    enrolled_at TEXT    NOT NULL DEFAULT (datetime('now')),
     UNIQUE(class_id, member_id)
 );
 
--- ─── CLASS REVIEWS ───────────────────────────────────────────
-CREATE TABLE IF NOT EXISTS ClassReviews (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    class_id   INTEGER NOT NULL REFERENCES Classes(id) ON DELETE CASCADE,
-    member_id  INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    rating     INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
-    comment    TEXT    DEFAULT NULL,
-    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
-    UNIQUE(class_id, member_id)   -- one review per member per class
-);
-
--- ─── EQUIPMENT ───────────────────────────────────────────────
 -- category: 'cardio' | 'strength' | 'functional' | 'recovery'
--- status:   'available' | 'in-use' | 'maintenance'
+-- status: 'available' | 'in-use' | 'maintenance'
 CREATE TABLE IF NOT EXISTS Equipment (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    name        TEXT    NOT NULL,
-    description TEXT    DEFAULT NULL,
-    category    TEXT    NOT NULL
-                        CHECK(category IN ('cardio','strength','functional','recovery')),
-    status      TEXT    NOT NULL DEFAULT 'available'
-                        CHECK(status IN ('available','in-use','maintenance')),
-    equipment_code TEXT NOT NULL UNIQUE,     -- e.g. 'TM-001'
-    zone        TEXT    DEFAULT NULL         -- e.g. 'Cardio Zone'
-);
-
--- ─── EQUIPMENT RESERVATIONS ──────────────────────────────────
--- status: 'pending' | 'active' | 'completed' | 'cancelled'
-CREATE TABLE IF NOT EXISTS EquipmentReservations (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    equipment_id INTEGER NOT NULL REFERENCES Equipment(id) ON DELETE CASCADE,
-    member_id    INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    reserved_date TEXT   NOT NULL,           -- YYYY-MM-DD
-    start_time   TEXT    NOT NULL,           -- HH:MM
-    end_time     TEXT    NOT NULL,           -- HH:MM
-    status       TEXT    NOT NULL DEFAULT 'pending'
-                         CHECK(status IN ('pending','active','completed','cancelled')),
-    created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
-);
-
--- ─── PERSONAL TRAINING SESSIONS ──────────────────────────────
--- status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
-CREATE TABLE IF NOT EXISTS PTSessions (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    trainer_id   INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    member_id    INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    session_date TEXT    NOT NULL,           -- YYYY-MM-DD
-    start_time   TEXT    NOT NULL,           -- HH:MM
-    duration_min INTEGER NOT NULL DEFAULT 60,
-    status       TEXT    NOT NULL DEFAULT 'pending'
-                         CHECK(status IN ('pending','confirmed','completed','cancelled')),
-    notes        TEXT    DEFAULT NULL,
-    created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
-);
-
--- ─── NOTIFICATIONS ───────────────────────────────────────────
--- type: 'class_reminder' | 'booking_confirmed' | 'waitlist' | 'general'
-CREATE TABLE IF NOT EXISTS Notifications (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id    INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    type       TEXT    NOT NULL DEFAULT 'general',
-    title      TEXT    NOT NULL,
-    message    TEXT    NOT NULL,
-    is_read    INTEGER NOT NULL DEFAULT 0,
-    created_at TEXT    NOT NULL DEFAULT (datetime('now'))
-);
-
--- ─── CSRF TOKENS ─────────────────────────────────────────────
-CREATE TABLE IF NOT EXISTS CsrfTokens (
-    token      TEXT    PRIMARY KEY,
-    user_id    INTEGER REFERENCES Users(id) ON DELETE CASCADE,
-    expires_at TEXT    NOT NULL
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    name           TEXT    NOT NULL,
+    description    TEXT    DEFAULT NULL,
+    category       TEXT    NOT NULL
+                            CHECK(category IN ('cardio','strength','functional','recovery')),
+    status         TEXT    NOT NULL DEFAULT 'available'
+                            CHECK(status IN ('available','in-use','maintenance')),
+    equipment_code TEXT    NOT NULL UNIQUE,
+    zone           TEXT    DEFAULT NULL
 );
 
 -- ============================================================
 --  SEED DATA
 -- ============================================================
 
--- Membership plans
-INSERT OR IGNORE INTO MembershipPlans (name, price, description, features) VALUES
-    ('Starter',    39.00, 'Perfect for those just getting started.',
-     '["Basic Equipment Access","Standard Group Classes","Locker Room Access"]'),
-    ('Pro Member', 59.00, 'The most popular choice for serious gym-goers.',
-     '["All Starter Benefits","Advanced Workshop Access","Personalised Goals Track"]'),
-    ('Elite Club', 99.00, 'Unlimited access and premium perks.',
-     '["Unlimited Access 24/7","Private Coaching Sessions","Premium Wellness Suite"]');
-
--- Admin account  (password: admin1234)
--- Hash generated with password_hash('12345678', PASSWORD_DEFAULT)
+-- Seed accounts all use password: 12345678
 INSERT OR IGNORE INTO Users (username, email, password_hash, full_name, role) VALUES
     ('admin', 'admin@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
      'Gym Admin', 'admin'),
-    ('treinador',  'treinador@ltwgym.com',
+    ('treinador', 'treinador@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
      'Treinador Teste', 'trainer'),
-    ('membro',  'membro@ltwgym.com',
+    ('membro', 'membro@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
-     'Membro Teste', 'member');
+     'Membro Teste', 'member'),
+    ('coachana', 'ana@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Ana Coach', 'trainer'),
+    ('sofia', 'sofia@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Sofia Martins', 'member'),
+    ('tiago', 'tiago@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Tiago Costa', 'member'),
+    ('ines', 'ines@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Ines Rocha', 'member'),
+    ('miguel', 'miguel@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Miguel Silva', 'member');
 
--- Trainer profiles
-INSERT OR IGNORE INTO TrainerProfiles (trainer_id, bio, specializations, certifications) VALUES
-    (2, 'Treinador dedicado com foco em alta performance.',
-       'Powerlifting,Strength & Conditioning',
-       'ISSA Certified,CPR/AED');
-
--- Classes
 INSERT OR IGNORE INTO Classes (name, description, category, level, trainer_id, day_of_week, start_time, duration_min, capacity) VALUES
-    ('Yoga Flow',        'Enhance your range of motion and mental focus in this guided session.',
-     'mobility',  'beginner',     2, 'mon', '07:30', 60, 15),
+    ('Yoga Flow', 'Enhance your range of motion and mental focus in this guided session.',
+     'mobility', 'beginner', 2, 'mon', '07:30', 60, 15),
     ('Iron Foundations', 'Master the fundamental barbell movements with professional supervision.',
-     'strength',  'advanced',     2, 'wed', '12:00', 75, 10),
-    ('Metcon Blast',     'High-energy conditioning designed to push your cardiovascular limits.',
-     'cardio',    'advanced',     2, 'fri', '18:00', 45, 20),
-    ('Pilates Core',     'Low-impact core strengthening for all levels.',
-     'mobility',  'beginner',     2, 'tue', '09:00', 60, 12),
-    ('Kettlebell HIIT',  'Explosive full-body session combining kettlebell drills and conditioning.',
-     'functional','intermediate', 2, 'thu', '17:30', 50, 16);
+     'strength', 'advanced', 2, 'wed', '12:00', 75, 10),
+    ('Metcon Blast', 'High-energy conditioning designed to push your cardiovascular limits.',
+     'cardio', 'advanced', 2, 'fri', '18:00', 45, 20),
+    ('Pilates Core', 'Low-impact core strengthening for all levels.',
+     'mobility', 'beginner', 2, 'tue', '09:00', 60, 12),
+    ('Kettlebell HIIT', 'Explosive full-body session combining kettlebell drills and conditioning.',
+     'functional', 'intermediate', 2, 'thu', '17:30', 50, 16),
+    ('Power Sprint', 'A short high-intensity session with only two training slots.',
+     'cardio', 'intermediate', 4, 'sat', '10:00', 30, 2),
+    ('Mobility Reset', 'Gentle mobility work for recovery and posture.',
+     'mobility', 'beginner', 4, 'sun', '11:00', 45, 8),
+    ('Strength Circuit', 'Rotating stations for compound strength movements.',
+     'strength', 'intermediate', 2, 'mon', '18:30', 60, 6),
+    ('Functional Core', 'Core stability and full-body functional patterns.',
+     'functional', 'beginner', 4, 'wed', '19:00', 50, 5);
 
--- Equipment
+-- Initial enrollments for testing dashboards, capacity, and waitlist behavior.
+-- The logged-in seed member "membro" is enrolled in Yoga Flow and can join the waitlist for Power Sprint.
+INSERT OR IGNORE INTO ClassEnrollments (class_id, member_id, status) VALUES
+    (1, 3, 'enrolled'),
+    (2, 5, 'enrolled'),
+    (2, 6, 'enrolled'),
+    (3, 5, 'enrolled'),
+    (3, 6, 'enrolled'),
+    (3, 7, 'waitlist'),
+    (5, 8, 'enrolled'),
+    (6, 5, 'enrolled'),
+    (6, 6, 'enrolled'),
+    (8, 3, 'enrolled'),
+    (8, 5, 'enrolled'),
+    (9, 6, 'enrolled');
+
 INSERT OR IGNORE INTO Equipment (name, description, category, status, equipment_code, zone) VALUES
-    ('Treadmill #1',   'Commercial-grade treadmill with incline control up to 15% and speed up to 20 km/h.',   'cardio',    'available',   'TM-001',  'Cardio Zone'),
-    ('Treadmill #2',   'Commercial-grade treadmill with incline control up to 15% and speed up to 20 km/h.',   'cardio',    'in-use',      'TM-002',  'Cardio Zone'),
-    ('Spin Bike #1',   'Studio-class indoor cycle with magnetic resistance and LCD monitor.',                   'cardio',    'available',   'SB-001',  'Cardio Zone'),
-    ('Spin Bike #2',   'Studio-class indoor cycle with magnetic resistance and LCD monitor.',                   'cardio',    'in-use',      'SB-002',  'Cardio Zone'),
-    ('Rowing Machine', 'Air-resistance rowing ergometer with split-time display.',                              'cardio',    'available',   'RW-001',  'Cardio Zone'),
-    ('Elliptical #1',  'Cross-trainer elliptical with 20 resistance levels and moving handlebars.',             'cardio',    'maintenance', 'EL-001',  'Cardio Zone'),
-    ('Squat Rack #1',  'Heavy-duty power rack rated to 400 kg with adjustable safety bars.',                   'strength',  'available',   'SR-001',  'Strength Zone'),
-    ('Squat Rack #2',  'Heavy-duty power rack rated to 400 kg with adjustable safety bars.',                   'strength',  'in-use',      'SR-002',  'Strength Zone'),
-    ('Flat Bench #1',  'Olympic flat bench press with 300 kg capacity.',                                       'strength',  'available',   'FB-001',  'Strength Zone'),
-    ('Cable Machine',  'Dual-pulley functional trainer with 200 cable attachment points.',                     'strength',  'available',   'CM-001',  'Strength Zone'),
-    ('Leg Press',      '45° leg press machine with 500 kg capacity and adjustable back rest.',                 'strength',  'maintenance', 'LP-001',  'Strength Zone'),
-    ('Kettlebell Set', 'Full cast-iron kettlebell rack from 4 kg to 48 kg.',                                   'functional','available',   'KB-001',  'Functional Zone'),
-    ('Battle Ropes',   'Heavy-duty 15 m battle ropes anchored to the wall.',                                   'functional','in-use',      'BR-001',  'Functional Zone'),
-    ('TRX Suspension', 'Ceiling-mounted TRX system with 4 anchor points.',                                    'functional','available',   'TRX-001', 'Functional Zone');
+    ('Treadmill #1', 'Commercial-grade treadmill with incline control up to 15% and speed up to 20 km/h.', 'cardio', 'available', 'TM-001', 'Cardio Zone'),
+    ('Treadmill #2', 'Commercial-grade treadmill with incline control up to 15% and speed up to 20 km/h.', 'cardio', 'in-use', 'TM-002', 'Cardio Zone'),
+    ('Spin Bike #1', 'Studio-class indoor cycle with magnetic resistance and LCD monitor.', 'cardio', 'available', 'SB-001', 'Cardio Zone'),
+    ('Spin Bike #2', 'Studio-class indoor cycle with magnetic resistance and LCD monitor.', 'cardio', 'in-use', 'SB-002', 'Cardio Zone'),
+    ('Rowing Machine', 'Air-resistance rowing ergometer with split-time display.', 'cardio', 'available', 'RW-001', 'Cardio Zone'),
+    ('Elliptical #1', 'Cross-trainer elliptical with 20 resistance levels and moving handlebars.', 'cardio', 'maintenance', 'EL-001', 'Cardio Zone'),
+    ('Squat Rack #1', 'Heavy-duty power rack rated to 400 kg with adjustable safety bars.', 'strength', 'available', 'SR-001', 'Strength Zone'),
+    ('Squat Rack #2', 'Heavy-duty power rack rated to 400 kg with adjustable safety bars.', 'strength', 'in-use', 'SR-002', 'Strength Zone'),
+    ('Flat Bench #1', 'Olympic flat bench press with 300 kg capacity.', 'strength', 'available', 'FB-001', 'Strength Zone'),
+    ('Cable Machine', 'Dual-pulley functional trainer with 200 cable attachment points.', 'strength', 'available', 'CM-001', 'Strength Zone'),
+    ('Leg Press', '45 degree leg press machine with 500 kg capacity and adjustable back rest.', 'strength', 'maintenance', 'LP-001', 'Strength Zone'),
+    ('Kettlebell Set', 'Full cast-iron kettlebell rack from 4 kg to 48 kg.', 'functional', 'available', 'KB-001', 'Functional Zone'),
+    ('Battle Ropes', 'Heavy-duty 15 m battle ropes anchored to the wall.', 'functional', 'in-use', 'BR-001', 'Functional Zone'),
+    ('TRX Suspension', 'Ceiling-mounted TRX system with 4 anchor points.', 'functional', 'available', 'TRX-001', 'Functional Zone'),
+    ('Foam Roller Station', 'Recovery station with multiple foam rollers and mobility tools.', 'recovery', 'available', 'FR-001', 'Recovery Zone'),
+    ('Massage Gun', 'Percussive therapy device available at the recovery desk.', 'recovery', 'in-use', 'MG-001', 'Recovery Zone'),
+    ('Stretch Table', 'Adjustable table for assisted stretching and mobility drills.', 'recovery', 'maintenance', 'ST-001', 'Recovery Zone');

@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../database/database.php';
 require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/sanitize.php';
+require_once __DIR__ . '/../includes/data.php';
 
 if (is_logged_in()) {
     redirect('/index.php');
@@ -39,27 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $db   = getDB();
-        $stmt = $db->prepare('SELECT id FROM Users WHERE username = :u OR email = :e LIMIT 1');
-        $stmt->execute([':u' => $values['username'], ':e' => $values['email']]);
-        if ($stmt->fetch()) {
+        if (username_or_email_exists($values['username'], $values['email'])) {
             $errors['general'] = 'Username or email is already taken.';
         }
     }
 
     if (empty($errors)) {
-        $db   = getDB();
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $db->prepare(
-            'INSERT INTO Users (full_name, username, email, password_hash, role)
-             VALUES (:name, :username, :email, :hash, "member")'
-        );
-        $stmt->execute([
-            ':name'     => $values['full_name'],
-            ':username' => $values['username'],
-            ':email'    => $values['email'],
-            ':hash'     => $hash,
-        ]);
+        create_member_user($values['full_name'], $values['username'], $values['email'], $hash);
 
         flash_set('success', 'Account created! You can now log in.');
         redirect('/auth/login.php');

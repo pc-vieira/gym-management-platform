@@ -3,66 +3,35 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/database/database.php';
 require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
+require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/data.php';
 
 $pageTitle       = 'Equipment | LTW Gym';
 $pageDescription = 'Check real-time availability of gym equipment in the main training area.';
 $activePage      = 'equipment';
 
-$db = getDB();
-
 // ─── Filters from GET ──────────────────────────────────────────
-$filterCategory = trim($_GET['category'] ?? '');
-$filterStatus   = trim($_GET['status']   ?? '');
-$filterSearch   = trim($_GET['search']   ?? '');
-
 $validCategories = ['cardio', 'strength', 'functional', 'recovery'];
 $validStatuses   = ['available', 'in-use', 'maintenance'];
 
-if (!in_array($filterCategory, $validCategories, true)) $filterCategory = '';
-if (!in_array($filterStatus,   $validStatuses,   true)) $filterStatus   = '';
+$filterCategory = valid_filter($_GET['category'] ?? '', $validCategories);
+$filterStatus   = valid_filter($_GET['status'] ?? '', $validStatuses);
+$filterSearch   = trim($_GET['search'] ?? '');
 
 // ─── Build query ───────────────────────────────────────────────
-$sql    = 'SELECT * FROM Equipment WHERE 1=1';
-$params = [];
-
-if ($filterCategory !== '') {
-    $sql     .= ' AND category = :category';
-    $params[':category'] = $filterCategory;
-}
-if ($filterStatus !== '') {
-    $sql     .= ' AND status = :status';
-    $params[':status'] = $filterStatus;
-}
-if ($filterSearch !== '') {
-    $sql     .= ' AND (name LIKE :search OR description LIKE :search)';
-    $params[':search'] = '%' . $filterSearch . '%';
-}
-
-$sql .= ' ORDER BY zone, equipment_code';
-
-$stmt = $db->prepare($sql);
-$stmt->execute($params);
-$equipment = $stmt->fetchAll();
+$equipment = get_equipment([
+    'category' => $filterCategory,
+    'status'   => $filterStatus,
+    'search'   => $filterSearch,
+]);
 
 // ─── Stats ─────────────────────────────────────────────────────
-$statsStmt = $db->query(
-    "SELECT
-        SUM(status = 'available')   AS available,
-        SUM(status = 'in-use')      AS in_use,
-        SUM(status = 'maintenance') AS maintenance
-     FROM Equipment"
-);
-$stats = $statsStmt->fetch();
+$stats = get_equipment_stats();
 
 // ─── Group by zone ─────────────────────────────────────────────
-$zones = [];
-foreach ($equipment as $item) {
-    $zone = $item['zone'] ?? 'Other';
-    $zones[$zone][] = $item;
-}
+$zones = group_equipment_by_zone($equipment);
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -170,7 +139,7 @@ require __DIR__ . '/includes/header.php';
       <h2 id="equipment-heading" class="sr-only">Equipment List</h2>
 
       <?php if (empty($zones)): ?>
-        <p class="text-muted" style="padding: var(--space-l) 0;">
+        <p class="empty-state">
           No equipment matches your filters. <a href="/equipment.php">Clear filters</a>
         </p>
       <?php endif; ?>
@@ -179,13 +148,7 @@ require __DIR__ . '/includes/header.php';
         <div class="equipment-zone">
           <h3 class="zone-title">
             <?php
-              $icon = match(true) {
-                  str_contains($zoneName, 'Cardio')     => '🏃',
-                  str_contains($zoneName, 'Strength')   => '🏋️',
-                  str_contains($zoneName, 'Functional') => '⚡',
-                  str_contains($zoneName, 'Recovery')   => '🧘',
-                  default                               => '🔧',
-              };
+              $icon = equipment_zone_icon($zoneName);
             ?>
             <span class="zone-icon" aria-hidden="true"><?= $icon ?></span>
             <?= e($zoneName) ?>
@@ -193,19 +156,9 @@ require __DIR__ . '/includes/header.php';
           <ul class="equipment-grid" role="list">
             <?php foreach ($items as $item):
               $status      = $item['status'];
-              $statusClass = match($status) {
-                  'available'   => 'status-available',
-                  'in-use'      => 'status-in-use',
-                  'maintenance' => 'status-maintenance',
-                  default       => '',
-              };
-              $statusLabel = match($status) {
-                  'available'   => 'Available',
-                  'in-use'      => 'In Use',
-                  'maintenance' => 'Maintenance',
-                  default       => ucfirst($status),
-              };
-              $categoryLabel = ucfirst($item['category']);
+              $statusClass = equipment_status_class($status);
+              $statusLabel = equipment_status_label($status);
+              $categoryLabel = category_label($item['category']);
             ?>
             <li>
               <article

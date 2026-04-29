@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../database/database.php';
 require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/sanitize.php';
+require_once __DIR__ . '/../includes/data.php';
 
 if (is_logged_in()) {
     redirect('/index.php');
@@ -22,12 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($identifier === '' || $password === '') {
         $error = 'Please fill in all fields.';
     } else {
-        $db   = getDB();
-        $stmt = $db->prepare(
-            'SELECT * FROM Users WHERE (username = :id OR email = :id) AND is_active = 1 LIMIT 1'
-        );
-        $stmt->execute([':id' => $identifier]);
-        $user = $stmt->fetch();
+        $user = find_active_user_by_identifier($identifier);
 
         if ($user && password_verify($password, $user['password_hash'])) {
             session_regenerate_id(true);
@@ -38,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'username'  => $user['username'],
                 'full_name' => $user['full_name'],
                 'role'      => $user['role'],
-                'photo'     => $user['photo'],
             ];
 
             flash_set('success', 'Welcome back, ' . $user['full_name'] . '!');

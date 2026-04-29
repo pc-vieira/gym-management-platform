@@ -54,14 +54,14 @@ function current_role(): string {
 }
 
 /** Redirect to login if user is not authenticated */
-function require_login(string $redirect = 'login.php'): void {
+function require_login(string $redirect = '/auth/login.php'): void {
     if (!is_logged_in()) {
         header('Location: ' . $redirect);
         exit;
     }
 }
 
-function require_role(string $role, string $redirect = 'index.php'): void {
+function require_role(string $role, string $redirect = '/index.php'): void {
     require_login();
     if (current_role() !== $role) {
         header('Location: ' . $redirect . '?error=unauthorized');

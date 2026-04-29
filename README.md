@@ -8,7 +8,7 @@
 - [ ] Edit their profile, including name, username, password, and profile photo.
 
 **Members:**
-- [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
+- [ ] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
 - [x] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
 - [ ] View trainer profiles, including their specializations and the classes they teach.
 - [x] Check the current availability of equipment in the main training area.
@@ -28,8 +28,11 @@
 
 **Extra:**
 - [x] **Waitlist logic:** Members are automatically waitlisted when a class reaches capacity.
-- [x] **Role-based Dashboards:** Custom dashboard views for Members, Trainers, and Admins.
-- [x] **Security:** CSRF protection tokens on all state-changing POST requests.
+- [x] **Role-based dashboards:** Members, trainers, and admins are routed to separate dashboard views.
+- [x] **Role protection:** Dashboard pages and booking actions enforce authenticated roles.
+- [x] **CSRF protection:** State-changing POST requests require CSRF tokens.
+- [x] **Equipment filtering:** Equipment can be filtered by category, status, and search text.
+- [x] **Flash messages:** Login, registration, booking, and cancellation flows show one-time feedback messages.
 
 ---
 
