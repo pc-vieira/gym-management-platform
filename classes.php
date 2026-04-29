@@ -165,6 +165,7 @@ require __DIR__ . '/includes/header.php';
           $statusLabel = null;
           $statusClass = '';
           $actionHtml = '';
+          $cardStatus = '';
 
           if (!is_logged_in()) {
               $actionHtml = '<a href="/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
@@ -174,12 +175,15 @@ require __DIR__ . '/includes/header.php';
           } elseif ($isMember && $myStatus !== null) {
               $statusLabel = enrollment_status_label($myStatus);
               $statusClass = enrollment_status_class($myStatus);
+              $cardStatus = $myStatus;
           } elseif ($isMember) {
-              $buttonLabel = $isFull ? 'Waitlist' : 'Book';
+              $buttonLabel = $isFull ? 'Join Waitlist' : 'Book';
+              $buttonClass = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
+              $cardStatus = $isFull ? 'waitlist-available' : '';
               $actionHtml = '<form action="/actions/enroll.php" method="POST" class="inline-form">'
                   . csrf_field()
                   . '<input type="hidden" name="class_id" value="' . $classId . '">'
-                  . '<button type="submit" class="btn btn-outline btn-sm">' . $buttonLabel . '</button>'
+                  . '<button type="submit" class="' . $buttonClass . '">' . $buttonLabel . '</button>'
                   . '</form>';
           }
 
@@ -195,6 +199,7 @@ require __DIR__ . '/includes/header.php';
               'meta' => $meta,
               'show_description' => true,
               'action_html' => $actionHtml,
+              'enrollment_status' => $cardStatus,
           ]); ?>
         </li>
         <?php endforeach; ?>

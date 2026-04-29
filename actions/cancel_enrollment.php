@@ -17,11 +17,19 @@ csrf_verify();
 $class_id = (int)($_POST['class_id'] ?? 0);
 $user_id  = current_user()['id'];
 
-$deletedRows = delete_member_enrollment((int)$user_id, $class_id);
+try {
+    $result = cancel_member_enrollment_and_promote((int)$user_id, $class_id);
+} catch (Throwable $e) {
+    flash_set('error', 'An error occurred while cancelling your enrollment.');
+    redirect('/dashboard.php');
+}
 
-flash_set(
-    $deletedRows > 0 ? 'success' : 'error',
-    $deletedRows > 0 ? 'Your enrollment was successfully cancelled.' : 'Could not find your enrollment.'
-);
+if (!$result['cancelled']) {
+    flash_set('error', 'Could not find your enrollment.');
+} elseif ($result['promoted']) {
+    flash_set('success', 'Your enrollment was cancelled. The first waitlisted member was moved into the class.');
+} else {
+    flash_set('success', 'Your enrollment was successfully cancelled.');
+}
 
 redirect('/dashboard.php');

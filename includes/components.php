@@ -14,8 +14,12 @@ function render_class_card(array $class, array $options = []): void {
     $showDescription = $options['show_description'] ?? false;
     $actionHtml = $options['action_html'] ?? '';
     $metaItems = $options['meta'] ?? default_class_meta($class);
+    $enrollmentStatus = $options['enrollment_status'] ?? '';
     ?>
-    <article class="card class-card">
+    <article
+      class="card class-card"
+      <?= $enrollmentStatus !== '' ? 'data-enrollment-status="' . attr($enrollmentStatus) . '"' : '' ?>
+    >
       <div class="card-header">
         <div>
           <span class="badge"><?= e(category_label($class['category'])) ?></span>
@@ -98,4 +102,11 @@ function class_roster_meta(int $enrolledCount, int $capacity, int $waitlistCount
     }
 
     return $items;
+}
+
+function waitlist_position_meta(?int $position): array {
+    return [
+        'label' => 'Waitlist position',
+        'html'  => 'Waitlist position: <strong>' . e((string)max(1, (int)$position)) . '</strong>',
+    ];
 }

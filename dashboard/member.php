@@ -41,6 +41,16 @@ require __DIR__ . '/../includes/header.php';
         <?php foreach ($enrollments as $class): ?>
         <li>
           <?php
+            $meta = default_class_meta($class);
+            $meta[] = [
+                'label' => 'Capacity',
+                'html' => 'Capacity: <strong>' . (int)$class['capacity'] . '</strong>',
+            ];
+
+            if ($class['enroll_status'] === 'waitlist') {
+                $meta[] = waitlist_position_meta((int)($class['waitlist_position'] ?? 1));
+            }
+
             $actionHtml = '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form">'
                 . csrf_field()
                 . '<input type="hidden" name="class_id" value="' . (int)$class['id'] . '">'
@@ -50,7 +60,10 @@ require __DIR__ . '/../includes/header.php';
             render_class_card($class, [
                 'status_label' => enrollment_status_label($class['enroll_status']),
                 'status_class' => enrollment_status_class($class['enroll_status']),
+                'meta' => $meta,
+                'show_description' => true,
                 'action_html' => $actionHtml,
+                'enrollment_status' => $class['enroll_status'],
             ]);
           ?>
         </li>

@@ -3,9 +3,9 @@
     display: inline-block;
     padding: 0.25rem 0.75rem;
     border-radius: 4px;
-    border: 1px solid rgba(163, 22, 33, 0.2);
-    background: rgba(163, 22, 33, 0.1);
-    color: #A31621;
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary);
     font-size: 0.7rem;
     font-weight: 800;
     font-family: 'Outfit', sans-serif;
@@ -41,24 +41,35 @@
 .btn-primary {
     background-color: var(--primary);
     color: #fff;
-    box-shadow: 0 4px 15px rgba(109, 7, 26, 0.2);
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.2);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(109, 7, 26, 0.3);
+    box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.3);
 }
 
 .btn-outline {
+    --btn-outline-hover-bg: transparent;
+    --btn-outline-hover-border: var(--primary);
+    --btn-outline-hover-color: var(--primary);
+
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text);
 }
 
 .btn-outline:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: var(--btn-outline-hover-bg);
+    border-color: var(--btn-outline-hover-border);
+    color: var(--btn-outline-hover-color);
+}
+
+.btn-waitlist {
+    --btn-outline-hover-bg: transparent;
+    --btn-outline-hover-border: var(--warning);
+    --btn-outline-hover-color: var(--warning);
 }
 
 .btn-disabled,
@@ -100,8 +111,17 @@
 }
 
 .card:hover {
-    border-color: rgba(109, 7, 26, 0.3);
+    border-color: rgba(var(--primary-rgb), 0.3);
     transform: translateY(-4px);
+}
+
+.class-card[data-enrollment-status="enrolled"]:hover {
+    border-color: rgba(var(--success-rgb), 0.3);
+}
+
+.class-card[data-enrollment-status="waitlist"]:hover,
+.class-card[data-enrollment-status="waitlist-available"]:hover {
+    border-color: rgba(var(--warning-rgb), 0.35);
 }
 
 .card-centered {
@@ -196,21 +216,27 @@
 }
 
 .status-available {
-    background: rgba(74, 222, 128, 0.12);
-    color: #4ade80;
-    border: 1px solid rgba(74, 222, 128, 0.25);
+    background: rgba(var(--success-rgb), 0.12);
+    color: var(--success);
+    border: 1px solid rgba(var(--success-rgb), 0.25);
 }
 
 .status-in-use {
-    background: rgba(250, 204, 21, 0.12);
-    color: #facc15;
-    border: 1px solid rgba(250, 204, 21, 0.25);
+    background: rgba(var(--warning-rgb), 0.12);
+    color: var(--warning);
+    border: 1px solid rgba(var(--warning-rgb), 0.25);
+}
+
+.status-waitlist {
+    background: rgba(var(--warning-rgb), 0.16);
+    color: var(--warning);
+    border: 1px solid rgba(var(--warning-rgb), 0.4);
 }
 
 .status-maintenance {
-    background: rgba(109, 7, 26, 0.15);
-    color: #f87171;
-    border: 1px solid rgba(109, 7, 26, 0.35);
+    background: rgba(var(--primary-rgb), 0.15);
+    color: var(--danger);
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
 }
 
 .card-footer {
@@ -281,7 +307,7 @@
 
 .input:focus {
     outline: none;
-    border-color: rgba(109, 7, 26, 0.5);
+    border-color: rgba(var(--primary-rgb), 0.5);
 }
 
 .checkbox-group,
@@ -328,7 +354,7 @@
 }
 
 .text-warning {
-    color: #facc15;
+    color: var(--warning);
 }
 
 .empty-state {
@@ -349,34 +375,34 @@
 }
 
 .flash--success {
-    background: rgba(74, 222, 128, 0.12);
-    color: #4ade80;
-    border-bottom: 1px solid rgba(74, 222, 128, 0.25);
+    background: rgba(var(--success-rgb), 0.12);
+    color: var(--success);
+    border-bottom: 1px solid rgba(var(--success-rgb), 0.25);
 }
 
 .flash--error {
-    background: rgba(109, 7, 26, 0.15);
-    color: #f87171;
-    border-bottom: 1px solid rgba(109, 7, 26, 0.35);
+    background: rgba(var(--primary-rgb), 0.15);
+    color: var(--danger);
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.35);
 }
 
 /* ─── Form validation ────────────────────────────────────────── */
 .input-error {
-    border-color: rgba(248, 113, 113, 0.6) !important;
+    border-color: rgba(var(--danger-rgb), 0.6) !important;
 }
 
 .field-error {
     display: block;
     margin-top: 0.35rem;
     font-size: 0.78rem;
-    color: #f87171;
+    color: var(--danger);
 }
 
 .form-error {
-    background: rgba(109, 7, 26, 0.12);
-    border: 1px solid rgba(109, 7, 26, 0.3);
+    background: rgba(var(--primary-rgb), 0.12);
+    border: 1px solid rgba(var(--primary-rgb), 0.3);
     border-radius: var(--radius);
-    color: #f87171;
+    color: var(--danger);
     padding: var(--space-s);
     margin-bottom: var(--space-s);
     font-size: 0.9rem;

@@ -47,7 +47,7 @@ function enrollment_status_label(string $status): string {
 }
 
 function enrollment_status_class(string $status): string {
-    return $status === 'waitlist' ? 'status-in-use' : 'status-available';
+    return $status === 'waitlist' ? 'status-waitlist' : 'status-available';
 }
 
 function equipment_status_label(string $status): string {

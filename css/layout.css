@@ -71,12 +71,21 @@ section {
 .grid {
     display: grid;
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--grid-card-min), 1fr));
+}
+
+.grid > li {
+    min-width: 0;
+    display: flex;
+}
+
+.grid > li > .card {
+    width: 100%;
 }
 
 .sidebar-layout {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     gap: var(--space-l);
     align-items: start;
 }
@@ -119,5 +128,9 @@ section {
 
     section {
         padding: var(--space-m) 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
     }
 }

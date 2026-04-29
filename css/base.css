@@ -3,13 +3,22 @@
 /* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
     /* Colors */
-    --primary:        #6D071A;
-    --primary-hover:  #800020;
+    --primary:        #971427;
+    --primary-hover:  #A71930;
+    --primary-rgb:    151, 20, 39;
     --bg:             #0F0F0F;
     --bg-card:        #181818;
     --border:         rgba(255, 255, 255, 0.05);
     --text:           #F0F0F0;
     --text-muted:     #888888;
+    --success:        #4ade80;
+    --success-rgb:    74, 222, 128;
+    --warning:        #facc15;
+    --warning-rgb:    250, 204, 21;
+    --danger:         #f87171;
+    --danger-rgb:     248, 113, 113;
+    --info:           #60a5fa;
+    --info-rgb:       96, 165, 250;
 
     /* Spacing scale */
     --space-xs: 0.5rem;   /*  8px */
@@ -27,6 +36,11 @@
     /* Misc */
     --radius:     8px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Layout */
+    --content-max: 1680px;
+    --grid-card-min: 320px;
+    --sidebar-width: 260px;
 }
 
 /* ─── Base Styles ────────────────────────────────────────────── */
@@ -76,6 +90,12 @@ a {
     max-width: 1200px;
     margin-inline: auto;
     padding-inline: var(--space-m);
+}
+
+main.container,
+main .container {
+    width: 100%;
+    max-width: var(--content-max);
 }
 
 /* ─── Accessibility ──────────────────────────────────────────── */
