@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <div class="grid">
         <article class="card card-centered">
-          <span class="badge">Starter</span>
+          <h3 class="badge">Starter</h3>
           <p class="price-text">€39<small>/mo</small></p>
           <ul>
             <li>Basic Equipment Access</li>
@@ -82,7 +82,7 @@ require __DIR__ . '/includes/header.php';
           <a href="/auth/register.php" class="btn btn-outline btn-full">Choose Plan</a>
         </article>
         <article class="card card-centered card-featured">
-          <span class="badge">Pro Member</span>
+          <h3 class="badge">Pro Member</h3>
           <p class="price-text">€59<small>/mo</small></p>
           <ul>
             <li>All Starter Benefits</li>
@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
           <a href="/auth/register.php" class="btn btn-primary btn-full">Most Popular</a>
         </article>
         <article class="card card-centered">
-          <span class="badge">Elite Club</span>
+          <h3 class="badge">Elite Club</h3>
           <p class="price-text">€99<small>/mo</small></p>
           <ul>
             <li>Unlimited Access 24/7</li>

@@ -48,18 +48,18 @@ require __DIR__ . '/includes/header.php';
   <!-- Stats Bar -->
   <dl class="equipment-stats" aria-label="Equipment overview">
     <div class="stat-item">
-      <dd class="stat-number" id="stat-available"><?= e($stats['available'] ?? 0) ?></dd>
       <dt class="stat-label">Available</dt>
+      <dd class="stat-number"><?= e($stats['available'] ?? 0) ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
-      <dd class="stat-number stat-number--in-use" id="stat-in-use"><?= e($stats['in_use'] ?? 0) ?></dd>
       <dt class="stat-label">In Use</dt>
+      <dd class="stat-number stat-number--in-use"><?= e($stats['in_use'] ?? 0) ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
-      <dd class="stat-number stat-number--maintenance" id="stat-maintenance"><?= e($stats['maintenance'] ?? 0) ?></dd>
       <dt class="stat-label">Maintenance</dt>
+      <dd class="stat-number stat-number--maintenance"><?= e($stats['maintenance'] ?? 0) ?></dd>
     </div>
   </dl>
 
@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Filter Sidebar -->
     <aside class="filters-sidebar" aria-label="Equipment filters">
-      <form action="/equipment.php" method="GET" class="filters-form" id="equipment-filter-form">
+      <form action="/equipment.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Equipment</legend>
 

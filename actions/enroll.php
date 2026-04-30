@@ -27,29 +27,24 @@ if ($class_id <= 0) {
     redirect('/classes.php');
 }
 
-$class = get_active_class_for_booking($class_id);
-
-if (!$class || !$class['is_active']) {
-    flash_set('error', 'This class is no longer available.');
-    redirect('/classes.php');
-}
-
-if (member_has_class_enrollment((int)$user_id, $class_id)) {
-    flash_set('error', 'You are already enrolled or waitlisted for this class.');
-    redirect('/classes.php');
-}
-
-$enrolled_count = count_enrolled_members($class_id);
-$status = ($enrolled_count < $class['capacity']) ? 'enrolled' : 'waitlist';
-
 try {
-    create_class_enrollment((int)$user_id, $class_id, $status);
+    $result = book_member_class((int)$user_id, $class_id);
 
-    flash_set('success', $status === 'enrolled'
+    if (!$result['success']) {
+        if ($result['reason'] === 'duplicate') {
+            flash_set('error', 'You are already enrolled or waitlisted for this class.');
+        } else {
+            flash_set('error', 'This class is no longer available.');
+        }
+
+        redirect('/classes.php');
+    }
+
+    flash_set('success', $result['status'] === 'enrolled'
         ? 'Successfully booked the class!'
         : 'Class is full. You have been added to the waitlist.'
     );
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     flash_set('error', 'An error occurred while booking the class.');
 }
 

@@ -25,23 +25,23 @@ require __DIR__ . '/../includes/header.php';
 
   <dl class="equipment-stats dashboard-stats" aria-label="Gym overview">
     <div class="stat-item">
-      <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
       <dt class="stat-label">Members</dt>
+      <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
-      <dd class="stat-number stat-number--primary"><?= (int)$stats['trainers'] ?></dd>
       <dt class="stat-label">Trainers</dt>
+      <dd class="stat-number stat-number--primary"><?= (int)$stats['trainers'] ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
-      <dd class="stat-number stat-number--warning"><?= (int)$stats['classes'] ?></dd>
       <dt class="stat-label">Active Classes</dt>
+      <dd class="stat-number stat-number--warning"><?= (int)$stats['classes'] ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
-      <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>
       <dt class="stat-label">Equipment</dt>
+      <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>
     </div>
   </dl>
 
@@ -50,21 +50,21 @@ require __DIR__ . '/../includes/header.php';
       <article class="card card-centered">
         <h2 class="card-title card-title-spaced">Manage Users</h2>
         <p class="card-body">View, edit, or deactivate members and trainers.</p>
-        <span class="btn btn-outline btn-full btn-disabled mt-s" aria-disabled="true">Not implemented</span>
+        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
       </article>
     </li>
     <li>
       <article class="card card-centered">
         <h2 class="card-title card-title-spaced">Manage Classes</h2>
         <p class="card-body">Create new classes or assign trainers.</p>
-        <span class="btn btn-outline btn-full btn-disabled mt-s" aria-disabled="true">Not implemented</span>
+        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
       </article>
     </li>
     <li>
       <article class="card card-centered">
         <h2 class="card-title card-title-spaced">Manage Equipment</h2>
         <p class="card-body">Update equipment status and details.</p>
-        <span class="btn btn-outline btn-full btn-disabled mt-s" aria-disabled="true">Not implemented</span>
+        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
       </article>
     </li>
   </ul>

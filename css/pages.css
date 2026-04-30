@@ -139,6 +139,7 @@
 }
 
 .stat-number {
+    order: 1;
     font-family: 'Outfit', sans-serif;
     font-size: 2.5rem;
     font-weight: 800;
@@ -153,6 +154,7 @@
 .stat-number--info { color: var(--info); }
 
 .stat-label {
+    order: 2;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
