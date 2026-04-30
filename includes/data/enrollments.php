@@ -63,23 +63,27 @@ function get_member_schedule(int $memberId): array {
 
 function book_member_class(int $memberId, int $classId): array {
     $db = getDB();
+    $transactionOpen = false;
 
     try {
         $db->exec('BEGIN IMMEDIATE TRANSACTION');
+        $transactionOpen = true;
 
         $stmt = $db->prepare('SELECT id, capacity, is_active FROM Classes WHERE id = ? LIMIT 1');
         $stmt->execute([$classId]);
         $class = $stmt->fetch();
 
         if (!$class || !(bool)$class['is_active']) {
-            $db->rollBack();
+            $db->exec('ROLLBACK');
+            $transactionOpen = false;
             return ['success' => false, 'reason' => 'unavailable'];
         }
 
         $stmt = $db->prepare('SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? LIMIT 1');
         $stmt->execute([$memberId, $classId]);
         if ($stmt->fetchColumn()) {
-            $db->rollBack();
+            $db->exec('ROLLBACK');
+            $transactionOpen = false;
             return ['success' => false, 'reason' => 'duplicate'];
         }
 
@@ -91,12 +95,13 @@ function book_member_class(int $memberId, int $classId): array {
         $stmt = $db->prepare('INSERT INTO ClassEnrollments (member_id, class_id, status) VALUES (?, ?, ?)');
         $stmt->execute([$memberId, $classId, $status]);
 
-        $db->commit();
+        $db->exec('COMMIT');
+        $transactionOpen = false;
 
         return ['success' => true, 'status' => $status];
     } catch (Throwable $e) {
-        if ($db->inTransaction()) {
-            $db->rollBack();
+        if ($transactionOpen) {
+            $db->exec('ROLLBACK');
         }
 
         throw $e;
