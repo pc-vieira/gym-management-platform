@@ -11,8 +11,9 @@ require_once __DIR__ . '/../includes/components.php';
 
 require_role('member', '/dashboard.php');
 
-$user = current_user();
-$enrollments = get_member_schedule((int)$user['id']);
+$user        = current_user();
+$enrollments  = get_member_schedule((int)$user['id']);
+$enrollCounts = get_enrollment_counts();
 
 $pageTitle  = 'Dashboard | LTW Gym';
 $activePage = 'dashboard';
@@ -41,21 +42,15 @@ require __DIR__ . '/../includes/header.php';
         <?php foreach ($enrollments as $class): ?>
         <li>
           <?php
-            $meta = default_class_meta($class);
-            $meta[] = [
-                'label' => 'Capacity',
-                'html' => 'Capacity: <strong>' . (int)$class['capacity'] . '</strong>',
-            ];
+            $enrolled = $enrollCounts[(int)$class['id']] ?? 0;
+            $meta     = default_class_meta($class);
+            $meta[]   = class_availability_meta($enrolled, (int)$class['capacity']);
 
             if ($class['enroll_status'] === 'waitlist') {
                 $meta[] = waitlist_position_meta((int)($class['waitlist_position'] ?? 1));
             }
 
-            $actionHtml = '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form">'
-                . csrf_field()
-                . '<input type="hidden" name="class_id" value="' . (int)$class['id'] . '">'
-                . '<button type="submit" class="btn btn-outline btn-sm">Cancel</button>'
-                . '</form>';
+            $actionHtml = cancel_action_html((int)$class['id']);
 
             render_class_card($class, [
                 'status_label' => enrollment_status_label($class['enroll_status']),

@@ -76,14 +76,42 @@ function default_class_meta(array $class): array {
     return $items;
 }
 
-function class_availability_meta(int $spotsLeft, bool $isFull): array {
-    $class = $spotsLeft <= 3 && !$isFull ? ' class="text-primary"' : '';
-    $label = $isFull ? 'Full' : $spotsLeft . ' left';
+function class_availability_meta(int $enrolled, int $capacity): array {
+    $isFull    = $enrolled >= $capacity;
+    $spotsLeft = $capacity - $enrolled;
+    $ratio     = $enrolled . ' / ' . $capacity;
+
+    if ($isFull) {
+        $inner = '<strong class="text-danger">' . $ratio . '</strong> &mdash; Full';
+    } elseif ($spotsLeft <= 3) {
+        $inner = '<strong class="text-primary">' . $ratio . '</strong> &mdash; Almost full';
+    } else {
+        $inner = '<strong>' . $ratio . '</strong>';
+    }
 
     return [
-        'label' => 'Availability',
-        'html'  => 'Spots: <strong' . $class . '>' . e($label) . '</strong>',
+        'label' => 'Spots',
+        'html'  => 'Spots: ' . $inner,
     ];
+}
+
+function enroll_action_html(int $classId, bool $isFull): string {
+    $label = $isFull ? 'Join Waitlist' : 'Book';
+    $class = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
+
+    return '<form action="/actions/enroll.php" method="POST" class="inline-form">'
+        . csrf_field()
+        . '<input type="hidden" name="class_id" value="' . $classId . '">'
+        . '<button type="submit" class="' . $class . '">' . $label . '</button>'
+        . '</form>';
+}
+
+function cancel_action_html(int $classId): string {
+    return '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form">'
+        . csrf_field()
+        . '<input type="hidden" name="class_id" value="' . $classId . '">'
+        . '<button type="submit" class="btn btn-outline btn-sm">Cancel</button>'
+        . '</form>';
 }
 
 function class_roster_meta(int $enrolledCount, int $capacity, int $waitlistCount): array {

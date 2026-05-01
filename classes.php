@@ -48,6 +48,16 @@ if ($isMember) {
     $myEnrollments = get_member_enrollments((int)$currentUser['id']);
 }
 
+// ─── Show enrolled/waitlisted toggle ─────────────────────────
+// By default, classes the member already joined are hidden.
+$showEnrolled = $isMember && isset($_GET['show_enrolled']);
+
+if ($isMember && !$showEnrolled) {
+    $classes = array_filter($classes, function (array $c) use ($myEnrollments): bool {
+        return ($myEnrollments[(int)$c['id']] ?? null) === null;
+    });
+}
+
 $dayLabels = day_labels();
 
 require __DIR__ . '/includes/header.php';
@@ -129,11 +139,23 @@ require __DIR__ . '/includes/header.php';
             </div>
           </div>
 
+          <?php if ($isMember): ?>
+            <div class="input-group mt-s">
+              <div class="checkbox-group">
+                <label>
+                  <input type="checkbox" name="show_enrolled" value="1"
+                    <?= $showEnrolled ? 'checked' : '' ?> />
+                  Show enrolled &amp; waitlisted
+                </label>
+              </div>
+            </div>
+          <?php endif; ?>
+
           <button type="submit" class="btn btn-primary btn-full btn-sm mt-s">
             Apply Filters
           </button>
 
-          <?php if ($filterType || $filterTrainerId || $filterDay || $filterLevel): ?>
+          <?php if ($filterType || $filterTrainerId || $filterDay || $filterLevel || $showEnrolled): ?>
             <a href="/classes.php" class="btn btn-outline btn-full btn-sm mt-s">
               Clear Filters
             </a>
@@ -152,20 +174,20 @@ require __DIR__ . '/includes/header.php';
         </p>
       <?php endif; ?>
 
+
       <ul class="grid" role="list">
         <?php foreach ($classes as $class):
-          $classId   = (int)$class['id'];
-          $enrolled  = $enrollCounts[$classId] ?? 0;
-          $spotsLeft = (int)$class['capacity'] - $enrolled;
-          $isFull    = $spotsLeft <= 0;
+          $classId  = (int)$class['id'];
+          $enrolled = $enrollCounts[$classId] ?? 0;
+          $isFull   = $enrolled >= (int)$class['capacity'];
           // Determine what this user can do with this class
-          $myStatus      = $myEnrollments[$classId] ?? null;  // null | 'enrolled' | 'waitlist'
-          $isOwnClass    = $isTrainer && (int)$class['trainer_id'] === (int)$currentUser['id'];
+          $myStatus   = $myEnrollments[$classId] ?? null;  // null | 'enrolled' | 'waitlist'
+          $isOwnClass = $isTrainer && (int)$class['trainer_id'] === (int)$currentUser['id'];
 
           $statusLabel = null;
           $statusClass = '';
-          $actionHtml = '';
-          $cardStatus = '';
+          $actionHtml  = '';
+          $cardStatus  = '';
 
           if (!is_logged_in()) {
               $actionHtml = '<a href="/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
@@ -173,23 +195,19 @@ require __DIR__ . '/includes/header.php';
               $statusLabel = 'Your Class';
               $statusClass = 'status-available';
           } elseif ($isMember && $myStatus !== null) {
+              // Already enrolled or waitlisted — badge + cancel only, never Book
               $statusLabel = enrollment_status_label($myStatus);
               $statusClass = enrollment_status_class($myStatus);
-              $cardStatus = $myStatus;
+              $cardStatus  = $myStatus;
+              $actionHtml  = cancel_action_html($classId);
           } elseif ($isMember) {
-              $buttonLabel = $isFull ? 'Join Waitlist' : 'Book';
-              $buttonClass = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
+              $actionHtml = enroll_action_html($classId, $isFull);
               $cardStatus = $isFull ? 'waitlist-available' : '';
-              $actionHtml = '<form action="/actions/enroll.php" method="POST" class="inline-form">'
-                  . csrf_field()
-                  . '<input type="hidden" name="class_id" value="' . $classId . '">'
-                  . '<button type="submit" class="' . $buttonClass . '">' . $buttonLabel . '</button>'
-                  . '</form>';
           }
 
           $meta = array_merge(
               default_class_meta($class),
-              [class_availability_meta($spotsLeft, $isFull)]
+              [class_availability_meta($enrolled, (int)$class['capacity'])]
           );
         ?>
         <li>
