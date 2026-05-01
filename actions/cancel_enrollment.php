@@ -9,7 +9,11 @@ require_once __DIR__ . '/../includes/data.php';
 require_login();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('/dashboard.php');
+    $redirect = $_POST['redirect_to'] ?? '/dashboard.php';
+    if (!str_starts_with($redirect, '/')) {
+        $redirect = '/dashboard.php';
+    }
+    redirect($redirect);
 }
 
 csrf_verify();
@@ -17,11 +21,16 @@ csrf_verify();
 $class_id = (int)($_POST['class_id'] ?? 0);
 $user_id  = current_user()['id'];
 
+$redirect = $_POST['redirect_to'] ?? '/dashboard.php';
+if (!str_starts_with($redirect, '/')) {
+    $redirect = '/dashboard.php';
+}
+
 try {
     $result = cancel_member_enrollment_and_promote((int)$user_id, $class_id);
 } catch (Throwable $e) {
     flash_set('error', 'An error occurred while cancelling your enrollment.');
-    redirect('/dashboard.php');
+    redirect($redirect);
 }
 
 if (!$result['cancelled']) {
@@ -32,4 +41,4 @@ if (!$result['cancelled']) {
     flash_set('success', 'Your enrollment was successfully cancelled.');
 }
 
-redirect('/dashboard.php');
+redirect($redirect);

@@ -95,21 +95,30 @@ function class_availability_meta(int $enrolled, int $capacity): array {
     ];
 }
 
-function enroll_action_html(int $classId, bool $isFull): string {
+function enroll_action_html(int $classId, bool $isFull, string $redirectTo = ''): string {
     $label = $isFull ? 'Join Waitlist' : 'Book';
     $class = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
+
+    if (!$redirectTo) {
+        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
+    }
 
     return '<form action="/actions/enroll.php" method="POST" class="inline-form">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'
+        . '<input type="hidden" name="redirect_to" value="' . attr($redirectTo) . '">'
         . '<button type="submit" class="' . $class . '">' . $label . '</button>'
         . '</form>';
 }
 
-function cancel_action_html(int $classId): string {
+function cancel_action_html(int $classId, string $redirectTo = ''): string {
+    if (!$redirectTo) {
+        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
+    }
     return '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'
+        . '<input type="hidden" name="redirect_to" value="' . attr($redirectTo) . '">'
         . '<button type="submit" class="btn btn-outline btn-sm">Cancel</button>'
         . '</form>';
 }
@@ -137,4 +146,58 @@ function waitlist_position_meta(?int $position): array {
         'label' => 'Waitlist position',
         'html'  => 'Waitlist position: <strong>' . e((string)max(1, (int)$position)) . '</strong>',
     ];
+}
+
+function render_equipment_card(array $item): void {
+    $status      = $item['status'];
+    $statusClass = equipment_status_class($status);
+    $statusLabel = equipment_status_label($status);
+    $categoryLabel = category_label($item['category']);
+    ?>
+    <article
+      class="card"
+      data-category="<?= attr($item['category']) ?>"
+      data-status="<?= attr($status) ?>"
+    >
+      <div class="card-header">
+        <div>
+          <span class="badge"><?= e($categoryLabel) ?></span>
+          <h3 class="card-title"><?= e($item['name']) ?></h3>
+        </div>
+        <span class="status-badge <?= e($statusClass) ?>"
+              aria-label="Status: <?= attr($statusLabel) ?>">
+          <?= e($statusLabel) ?>
+        </span>
+      </div>
+      <p class="card-body"><?= e($item['description'] ?? '') ?></p>
+    </article>
+    <?php
+}
+
+function equipment_status_label(string $status): string {
+    return match($status) {
+        'available'   => 'Available',
+        'in-use'      => 'In Use',
+        'maintenance' => 'Maintenance',
+        default       => ucfirst($status),
+    };
+}
+
+function equipment_status_class(string $status): string {
+    return match($status) {
+        'available'   => 'status-available',
+        'in-use'      => 'status-in-use',
+        'maintenance' => 'status-maintenance',
+        default       => '',
+    };
+}
+
+function equipment_zone_icon(string $zoneName): string {
+    return match(true) {
+        str_contains($zoneName, 'Cardio')     => '🏃',
+        str_contains($zoneName, 'Strength')   => '🏋️',
+        str_contains($zoneName, 'Functional') => '⚡',
+        str_contains($zoneName, 'Recovery')   => '🧘',
+        default                               => '🔧',
+    };
 }
