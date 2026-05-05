@@ -5,10 +5,10 @@
 **All users:**
 - [x] Register a new account.
 - [x] Log in and out.
-- [ ] Edit their profile, including name, username, password, and profile photo.
+- [x] Edit their profile, including name, username, password, and profile photo.
 
 **Members:**
-- [ ] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
+- [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
 - [x] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
 - [ ] View trainer profiles, including their specializations and the classes they teach.
 - [x] Check the current availability of equipment in the main training area.
@@ -33,6 +33,9 @@
 - [x] **CSRF protection:** State-changing POST requests require CSRF tokens.
 - [x] **Equipment filtering:** Equipment can be filtered by category, status, and search text.
 - [x] **Flash messages:** Login, registration, booking, and cancellation flows show one-time feedback messages.
+- [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and size, and safely stored.
+- [x] **Dynamic UI State:** Forms (like the profile page) toggle between read-only and editable states without page reloads.
+- [x] **Auto-hiding Notifications:** Flash messages automatically fade out and disappear after 3.5 seconds to improve UX.
 
 ---
 
@@ -56,3 +59,36 @@
 
 **For the First Delivery (Static HTML/CSS):**
 Simply open `index.html` in your browser. You can navigate through all pages using the provided links.
+
+---
+
+## Final Delivery Details (PHP & SQLite)
+
+### 1. Requirements
+- PHP 8.0 or higher
+- SQLite3 extension enabled
+
+### 2. Initializing the Database
+Before running the application for the first time, you need to create the database and seed it with the initial testing data.
+Run the following command from the root folder of the project:
+
+```bash
+sqlite3 database/gym.db < database/schema.sql
+```
+
+*(If you ever want to reset the database to its default state, just delete `database/gym.db` and run the command again).*
+
+### 3. Running the Server
+Start the built-in PHP development server by running this command in the project root:
+
+```bash
+php -S localhost:8000
+```
+
+### 4. Testing the Application
+Open your browser and navigate to `http://localhost:8000`.
+
+You can test the different role-based dashboards and permissions using the following seed accounts (all passwords are `12345678`):
+- **Admin:** `admin` (or `admin@ltwgym.com`)
+- **Trainer:** `treinador` (or `treinador@ltwgym.com`)
+- **Member:** `membro` (or `membro@ltwgym.com`)

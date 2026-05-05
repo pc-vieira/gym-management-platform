@@ -1,0 +1,22 @@
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded Files
+/uploads/profiles/*
+!/uploads/profiles/.gitkeep
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+
+# Composer
+/vendor/
