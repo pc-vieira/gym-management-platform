@@ -78,12 +78,21 @@ $flash = flash_get();
       <?php endif; ?>
     </ul>
   </nav>
-</header>
-
-<?php if ($flash): ?>
-  <div class="flash flash--<?= e($flash['type']) ?>" role="alert" aria-live="polite">
-    <div class="container">
-      <?= e($flash['message']) ?>
+  <?php if ($flash): ?>
+    <div id="global-flash" class="flash flash--<?= e($flash['type']) ?>" role="alert" aria-live="polite">
+      <div class="container">
+        <?= e($flash['message']) ?>
+      </div>
     </div>
-  </div>
-<?php endif; ?>
+    <script>
+      setTimeout(() => {
+          const flash = document.getElementById('global-flash');
+          if (flash) {
+              flash.style.transition = 'opacity 0.4s ease-out';
+              flash.style.opacity = '0';
+              setTimeout(() => flash.remove(), 400);
+          }
+      }, 3500);
+    </script>
+  <?php endif; ?>
+</header>
