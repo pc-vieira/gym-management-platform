@@ -9,7 +9,7 @@
     text-align: center;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-        url('../images/homepage.jpg');
+        url('../images/homepage.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -45,21 +45,6 @@
 }
 
 /* ─── Classes Page ───────────────────────────────────────────── */
-.classes-layout {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: var(--space-l);
-    align-items: start;
-}
-
-.filters-sidebar {
-    position: sticky;
-    top: 100px;
-    background: var(--bg-card);
-    padding: var(--space-m);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-}
 
 .filters-form fieldset {
     display: flex;
@@ -74,8 +59,8 @@
     color: var(--text);
 }
 
-/* ─── Auth Page ──────────────────────────────────────────────── */
-.auth-page {
+/* ─── Standalone Page (Auth, Profile, etc.) ─────────────────────── */
+.standalone-page {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -83,22 +68,27 @@
     padding: var(--space-m) 0;
 }
 
-.auth-card {
+.standalone-card-sm {
     width: 100%;
     max-width: 450px;
 }
 
-.auth-card-header {
+.standalone-card-lg {
+    width: 100%;
+    max-width: 600px;
+}
+
+.standalone-card-header {
     margin-bottom: var(--space-m);
     padding-bottom: var(--space-m);
     border-bottom: 1px solid var(--border);
 }
 
-.auth-card-header h1 {
+.standalone-card-header h1 {
     margin-bottom: 0;
 }
 
-.auth-card-footer {
+.standalone-card-footer {
     margin-top: var(--space-m);
     padding-top: var(--space-s);
     border-top: 1px solid var(--border);
@@ -107,14 +97,48 @@
     text-align: center;
 }
 
-.auth-card-footer a {
+.standalone-card-footer a:not(.btn) {
     color: var(--primary);
     font-weight: 700;
 }
 
-.auth-card-footer a:hover {
+.standalone-card-footer a:not(.btn):hover {
     color: var(--primary-hover);
 }
+
+
+/* ─── Equipment Page ─────────────────────────────────────────── */
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: calc(-1 * var(--space-s));
+    max-width: 560px;
+}
+
+/* Zone sections */
+.equipment-zone {
+    margin-bottom: var(--space-l);
+}
+
+.zone-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.zone-icon {
+    font-style: normal;
+}
+
+
 
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
@@ -128,12 +152,68 @@
         font-size: 3rem;
     }
 
-    .classes-layout {
+    .sidebar-layout {
         grid-template-columns: 1fr;
         gap: var(--space-m);
     }
 
-    .filters-sidebar {
-        position: static;
-    }
+}
+
+/* ─── Profile Editable Fields ────────────────────────────────── */
+.profile-input:disabled {
+    background: transparent;
+    border-color: transparent;
+    padding-left: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    color: var(--text);
+    opacity: 1;
+    cursor: default;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+/* ─── Profile Page ───────────────────────────────────────────── */
+.profile-photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: 0;
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(var(--primary-rgb), 0.1);
+    border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-placeholder {
+    font-size: 3rem;
+    color: var(--primary);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+}
+
+.profile-photo-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.profile-photo-input {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    max-width: 250px;
 }

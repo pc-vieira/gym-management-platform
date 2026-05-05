@@ -63,15 +63,40 @@ section {
 }
 
 .page-header {
-    padding: var(--space-l) 0;
+    padding: var(--space-s) 0;
     text-align: left;
 }
 
-/* ─── Grid ───────────────────────────────────────────────────── */
+/* ─── Grid & Layout Utilities ──────────────────────────────────── */
 .grid {
     display: grid;
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--grid-card-min), 1fr));
+}
+
+.grid > li {
+    min-width: 0;
+    display: flex;
+}
+
+.grid > li > .card {
+    width: 100%;
+}
+
+.sidebar-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: start;
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: 100px;
+    background: var(--bg-card);
+    padding: var(--space-m);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
 }
 
 /* ─── Footer ─────────────────────────────────────────────────── */
@@ -112,5 +137,13 @@ section {
 
     section {
         padding: var(--space-m) 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-sticky {
+        position: static;
     }
 }

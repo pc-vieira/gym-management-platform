@@ -1,0 +1,71 @@
+<?php
+// dashboard/member.php — Member dashboard view
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/session.php';
+require_once __DIR__ . '/../includes/sanitize.php';
+require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/data.php';
+require_once __DIR__ . '/../includes/components.php';
+
+require_role('member', '/dashboard.php');
+
+$user        = current_user();
+$enrollments  = get_member_schedule((int)$user['id']);
+$enrollCounts = get_enrollment_counts();
+
+$pageTitle  = 'Dashboard | LTW Gym';
+$activePage = 'dashboard';
+
+require __DIR__ . '/../includes/header.php';
+?>
+
+<main class="container">
+  <header class="page-header">
+    <span class="badge">Dashboard</span>
+    <h1>Welcome, <br/><span><?= e($user['full_name']) ?></span></h1>
+  </header>
+
+  <section aria-labelledby="enrolled-heading">
+    <h2 id="enrolled-heading">
+      Your Schedule
+    </h2>
+
+    <?php if (empty($enrollments)): ?>
+      <p class="text-muted">
+        You have no upcoming classes.
+        <a href="/classes.php" class="text-primary">Browse the schedule</a>.
+      </p>
+    <?php else: ?>
+      <ul class="grid" role="list">
+        <?php foreach ($enrollments as $class): ?>
+        <li>
+          <?php
+            $enrolled = $enrollCounts[(int)$class['id']] ?? 0;
+            $meta     = default_class_meta($class);
+            $meta[]   = class_availability_meta($enrolled, (int)$class['capacity']);
+
+            if ($class['enroll_status'] === 'waitlist') {
+                $meta[] = waitlist_position_meta((int)($class['waitlist_position'] ?? 1));
+            }
+
+            $actionHtml = cancel_action_html((int)$class['id']);
+
+            render_class_card($class, [
+                'status_label' => enrollment_status_label($class['enroll_status']),
+                'status_class' => enrollment_status_class($class['enroll_status']),
+                'meta' => $meta,
+                'show_description' => true,
+                'action_html' => $actionHtml,
+                'enrollment_status' => $class['enroll_status'],
+            ]);
+          ?>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
+  </section>
+</main>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>
