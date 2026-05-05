@@ -66,8 +66,9 @@ $user = current_user();
                     <input type="email" id="email" name="email" class="input profile-input" value="<?= e($user['email']) ?>" required disabled>
                 </div>
                 
-                <div class="mt-s">
-                    <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm hidden">Save Changes</button>
+                <div class="mt-s hidden" id="profile-action-btns">
+                    <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>
+                    <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm" style="margin-left: 8px;">Cancel</button>
                 </div>
             </div>
         </form>
@@ -81,14 +82,19 @@ $user = current_user();
 document.addEventListener('DOMContentLoaded', () => {
     const editBtn = document.getElementById('edit-profile-btn');
     const inputs = document.querySelectorAll('.profile-input');
-    const saveBtn = document.getElementById('save-profile-btn');
+    const actionBtns = document.getElementById('profile-action-btns');
+    const cancelBtn = document.getElementById('cancel-profile-btn');
     const photoForm = document.getElementById('photo-form');
     const photoInput = document.getElementById('photo');
     const removeBtn = document.getElementById('remove-photo-btn');
     const removeInput = document.getElementById('remove_photo_input');
+    const form = document.getElementById('profile-info-form');
     
     const previewContainer = document.getElementById('photo-preview-container');
-    const initialPlaceholder = `
+    const initialPhotoHTML = previewContainer.innerHTML;
+    const initialRemoveBtnDisabled = removeBtn.disabled;
+    
+    const fallbackPlaceholder = `
         <span class="profile-photo-placeholder" id="photo-preview-placeholder">
             <?= e(strtoupper(substr($user['username'], 0, 1))) ?>
         </span>
@@ -100,11 +106,27 @@ document.addEventListener('DOMContentLoaded', () => {
         removeInput.disabled = false;
         
         // Unhide controls
-        saveBtn.classList.remove('hidden');
+        actionBtns.classList.remove('hidden');
         photoForm.classList.remove('hidden');
         editBtn.classList.add('hidden');
         
         document.getElementById('username').focus();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        // Revert form values and HTML
+        form.reset();
+        previewContainer.innerHTML = initialPhotoHTML;
+        removeBtn.disabled = initialRemoveBtnDisabled;
+        
+        // Disable fields again
+        inputs.forEach(input => input.disabled = true);
+        removeInput.disabled = true;
+        
+        // Hide controls and show edit button
+        actionBtns.classList.add('hidden');
+        photoForm.classList.add('hidden');
+        editBtn.classList.remove('hidden');
     });
 
     // Handle photo preview
@@ -125,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         photoInput.value = ''; 
         removeInput.checked = true; 
         removeBtn.disabled = true; 
-        previewContainer.innerHTML = initialPlaceholder;
+        previewContainer.innerHTML = fallbackPlaceholder;
     });
 });
 </script>
