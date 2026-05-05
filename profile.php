@@ -15,14 +15,12 @@ require_once __DIR__ . '/includes/header.php';
 $user = current_user();
 ?>
 
-<main class="container">
-    <header class="page-header">
-        <span class="badge">Profile</span>
-        <h1>Your <span>Profile</span></h1>
-    </header>
-
-    <section>
-        <div class="card profile-card">
+<main class="standalone-page">
+    <div class="standalone-card-lg card">
+        <div class="standalone-card-header">
+            <span class="badge">Profile</span>
+            <h1>Your<br /><span>Profile</span></h1>
+        </div>
         <div class="card-header">
             <h2 class="card-title">Personal Information</h2>
             <button type="button" id="edit-profile-btn" class="btn btn-outline btn-sm">Edit Profile</button>
@@ -73,11 +71,10 @@ $user = current_user();
                 </div>
             </div>
         </form>
-        <div class="card-footer">
-            <span></span>
+        <div class="standalone-card-footer">
             <a href="/auth/logout.php" class="btn btn-outline btn-sm">Logout</a>
         </div>
-    </section>
+    </div>
 </main>
 
 <script>

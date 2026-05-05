@@ -22,9 +22,14 @@ csrf_verify();
 $class_id = (int)($_POST['class_id'] ?? 0);
 $user_id  = current_user()['id'];
 
+$redirect = $_POST['redirect_to'] ?? '/dashboard.php';
+if (!str_starts_with($redirect, '/')) {
+    $redirect = '/dashboard.php';
+}
+
 if ($class_id <= 0) {
     flash_set('error', 'Invalid class selected.');
-    redirect('/classes.php');
+    redirect($redirect);
 }
 
 try {
@@ -37,7 +42,7 @@ try {
             flash_set('error', 'This class is no longer available.');
         }
 
-        redirect('/classes.php');
+        redirect($redirect);
     }
 
     flash_set('success', $result['status'] === 'enrolled'
@@ -48,4 +53,4 @@ try {
     flash_set('error', 'An error occurred while booking the class.');
 }
 
-redirect('/dashboard.php');
+redirect($redirect);

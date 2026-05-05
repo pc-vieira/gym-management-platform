@@ -60,9 +60,9 @@ $activePage      = 'register';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<main class="auth-page">
-  <div class="auth-card card">
-    <div class="card-header">
+<main class="standalone-page">
+  <div class="standalone-card-sm card">
+    <div class="standalone-card-header">
       <span class="badge">Join Us</span>
       <h1>Create your<br /><span>Account</span></h1>
     </div>
@@ -142,7 +142,7 @@ require __DIR__ . '/../includes/header.php';
       </button>
     </form>
 
-    <div class="card-footer">
+    <div class="standalone-card-footer">
       <p>Already have an account? <a href="/auth/login.php">Log in here</a></p>
     </div>
   </div>

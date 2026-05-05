@@ -6,6 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
 require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/components.php';
 require_once __DIR__ . '/includes/data.php';
 
 $pageTitle       = 'Equipment | LTW Gym';
@@ -154,30 +155,9 @@ require __DIR__ . '/includes/header.php';
             <?= e($zoneName) ?>
           </h3>
           <ul class="grid" role="list">
-            <?php foreach ($items as $item):
-              $status      = $item['status'];
-              $statusClass = equipment_status_class($status);
-              $statusLabel = equipment_status_label($status);
-              $categoryLabel = category_label($item['category']);
-            ?>
+            <?php foreach ($items as $item): ?>
             <li>
-              <article
-                class="card"
-                data-category="<?= attr($item['category']) ?>"
-                data-status="<?= attr($status) ?>"
-              >
-                <div class="card-header">
-                  <div>
-                    <span class="badge"><?= e($categoryLabel) ?></span>
-                    <h3 class="card-title"><?= e($item['name']) ?></h3>
-                  </div>
-                  <span class="status-badge <?= $statusClass ?>"
-                        aria-label="Status: <?= attr($statusLabel) ?>">
-                    <?= e($statusLabel) ?>
-                  </span>
-                </div>
-                <p class="card-body"><?= e($item['description'] ?? '') ?></p>
-              </article>
+              <?php render_equipment_card($item); ?>
             </li>
             <?php endforeach; ?>
           </ul>

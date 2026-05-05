@@ -59,8 +59,8 @@
     color: var(--text);
 }
 
-/* ─── Auth Page ──────────────────────────────────────────────── */
-.auth-page {
+/* ─── Standalone Page (Auth, Profile, etc.) ─────────────────────── */
+.standalone-page {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -68,18 +68,42 @@
     padding: var(--space-m) 0;
 }
 
-.auth-card {
+.standalone-card-sm {
     width: 100%;
     max-width: 450px;
 }
 
-.auth-card .card-header {
-    justify-content: center;
-    border-bottom: 0;
+.standalone-card-lg {
+    width: 100%;
+    max-width: 600px;
 }
 
-.auth-card .card-footer {
-    justify-content: center;
+.standalone-card-header {
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--border);
+}
+
+.standalone-card-header h1 {
+    margin-bottom: 0;
+}
+
+.standalone-card-footer {
+    margin-top: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.standalone-card-footer a:not(.btn) {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.standalone-card-footer a:not(.btn):hover {
+    color: var(--primary-hover);
 }
 
 
@@ -149,15 +173,10 @@
     font-size: 1.1rem;
 }
 /* ─── Profile Page ───────────────────────────────────────────── */
-.profile-card {
-    max-width: 800px;
-    margin-inline: auto;
-}
-
 .profile-photo-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-xs);
     margin-bottom: 0;
 }
