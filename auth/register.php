@@ -62,7 +62,7 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="auth-page">
   <div class="auth-card card">
-    <div class="auth-card-header">
+    <div class="card-header">
       <span class="badge">Join Us</span>
       <h1>Create your<br /><span>Account</span></h1>
     </div>
@@ -142,7 +142,7 @@ require __DIR__ . '/../includes/header.php';
       </button>
     </form>
 
-    <div class="auth-card-footer">
+    <div class="card-footer">
       <p>Already have an account? <a href="/auth/login.php">Log in here</a></p>
     </div>
   </div>

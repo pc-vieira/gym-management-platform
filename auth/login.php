@@ -29,10 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user']    = [
-                'id'        => $user['id'],
-                'username'  => $user['username'],
-                'full_name' => $user['full_name'],
-                'role'      => $user['role'],
+                'id'              => $user['id'],
+                'username'        => $user['username'],
+                'email'           => $user['email'],
+                'full_name'       => $user['full_name'],
+                'role'            => $user['role'],
+                'profile_picture' => $user['profile_picture'] ?? null,
             ];
 
             flash_set('success', 'Welcome back, ' . $user['full_name'] . '!');
@@ -52,7 +54,7 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="auth-page">
   <div class="auth-card card">
-    <div class="auth-card-header">
+    <div class="card-header">
       <span class="badge">Members Area</span>
       <h1>Welcome<br /><span>Back</span></h1>
     </div>
@@ -94,7 +96,7 @@ require __DIR__ . '/../includes/header.php';
       </button>
     </form>
 
-    <div class="auth-card-footer">
+    <div class="card-footer">
       <p>Don't have an account? <a href="/auth/register.php">Register here</a></p>
     </div>
   </div>

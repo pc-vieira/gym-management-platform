@@ -17,57 +17,61 @@ $activePage = 'dashboard';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<main class="container dashboard-page">
+<main class="container">
   <header class="page-header">
     <span class="badge">Management</span>
     <h1>Admin <br/><span>Dashboard</span></h1>
   </header>
 
-  <dl class="equipment-stats dashboard-stats" aria-label="Gym overview">
-    <div class="stat-item">
-      <dt class="stat-label">Members</dt>
-      <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
-    </div>
-    <div class="stat-divider" aria-hidden="true"></div>
-    <div class="stat-item">
-      <dt class="stat-label">Trainers</dt>
-      <dd class="stat-number stat-number--primary"><?= (int)$stats['trainers'] ?></dd>
-    </div>
-    <div class="stat-divider" aria-hidden="true"></div>
-    <div class="stat-item">
-      <dt class="stat-label">Active Classes</dt>
-      <dd class="stat-number stat-number--warning"><?= (int)$stats['classes'] ?></dd>
-    </div>
-    <div class="stat-divider" aria-hidden="true"></div>
-    <div class="stat-item">
-      <dt class="stat-label">Equipment</dt>
-      <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>
-    </div>
-  </dl>
+  <section>
+    <dl class="equipment-stats" aria-label="Gym overview">
+      <div class="stat-item">
+        <dt class="stat-label">Members</dt>
+        <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <dt class="stat-label">Trainers</dt>
+        <dd class="stat-number stat-number--primary"><?= (int)$stats['trainers'] ?></dd>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <dt class="stat-label">Active Classes</dt>
+        <dd class="stat-number stat-number--warning"><?= (int)$stats['classes'] ?></dd>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <dt class="stat-label">Equipment</dt>
+        <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>
+      </div>
+    </dl>
+  </section>
 
-  <ul class="grid dashboard-actions" role="list">
-    <li>
-      <article class="card card-centered">
-        <h2 class="card-title card-title-spaced">Manage Users</h2>
-        <p class="card-body">View, edit, or deactivate members and trainers.</p>
-        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
-      </article>
-    </li>
-    <li>
-      <article class="card card-centered">
-        <h2 class="card-title card-title-spaced">Manage Classes</h2>
-        <p class="card-body">Create new classes or assign trainers.</p>
-        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
-      </article>
-    </li>
-    <li>
-      <article class="card card-centered">
-        <h2 class="card-title card-title-spaced">Manage Equipment</h2>
-        <p class="card-body">Update equipment status and details.</p>
-        <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
-      </article>
-    </li>
-  </ul>
+  <section>
+    <ul class="grid" role="list">
+      <li>
+        <article class="card card-centered">
+          <h2 class="card-title">Manage Users</h2>
+          <p class="card-body">View, edit, or deactivate members and trainers.</p>
+          <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
+        </article>
+      </li>
+      <li>
+        <article class="card card-centered">
+          <h2 class="card-title">Manage Classes</h2>
+          <p class="card-body">Create new classes or assign trainers.</p>
+          <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
+        </article>
+      </li>
+      <li>
+        <article class="card card-centered">
+          <h2 class="card-title">Manage Equipment</h2>
+          <p class="card-body">Update equipment status and details.</p>
+          <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled>Not implemented</button>
+        </article>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

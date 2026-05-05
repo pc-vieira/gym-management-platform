@@ -20,14 +20,14 @@ $activePage = 'dashboard';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<main class="container dashboard-page">
+<main class="container">
   <header class="page-header">
     <span class="badge">Dashboard</span>
     <h1>Welcome, <br/><span><?= e($user['full_name']) ?></span></h1>
   </header>
 
-  <section aria-labelledby="enrolled-heading" class="dashboard-section">
-    <h2 id="enrolled-heading" class="dashboard-section-title">
+  <section aria-labelledby="enrolled-heading">
+    <h2 id="enrolled-heading">
       Your Schedule
     </h2>
 

@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS Users (
     role          TEXT    NOT NULL DEFAULT 'member'
                           CHECK(role IN ('member','trainer','admin')),
     is_active     INTEGER NOT NULL DEFAULT 1,
-    created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    profile_picture TEXT    DEFAULT NULL
 );
 
 -- category: 'mobility' | 'strength' | 'cardio' | 'functional'

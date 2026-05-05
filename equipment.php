@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
   </header>
 
   <!-- Stats Bar -->
-  <dl class="equipment-stats" aria-label="Equipment overview">
+  <dl class="stats-bar" aria-label="Equipment overview">
     <div class="stat-item">
       <dt class="stat-label">Available</dt>
       <dd class="stat-number"><?= e($stats['available'] ?? 0) ?></dd>
@@ -66,7 +66,7 @@ require __DIR__ . '/includes/header.php';
   <div class="sidebar-layout">
 
     <!-- Filter Sidebar -->
-    <aside class="filters-sidebar" aria-label="Equipment filters">
+    <aside class="sidebar-sticky" aria-label="Equipment filters">
       <form action="/equipment.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Equipment</legend>
@@ -153,7 +153,7 @@ require __DIR__ . '/includes/header.php';
             <span class="zone-icon" aria-hidden="true"><?= $icon ?></span>
             <?= e($zoneName) ?>
           </h3>
-          <ul class="equipment-grid" role="list">
+          <ul class="grid" role="list">
             <?php foreach ($items as $item):
               $status      = $item['status'];
               $statusClass = equipment_status_class($status);

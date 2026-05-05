@@ -62,10 +62,12 @@ $flash = flash_get();
           </a>
         </li>
         <li>
-          <a href="/auth/logout.php">
-            Log Out
+          <a href="/profile.php"
+             <?= $activePage === 'profile' ? 'class="active" aria-current="page"' : '' ?>>
+            Profile
           </a>
         </li>
+
       <?php else: ?>
         <li>
           <a href="/auth/login.php"

@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../database/database.php';
 
 function find_active_user_by_identifier(string $identifier): ?array {
     $stmt = getDB()->prepare(
-        'SELECT id, username, email, password_hash, full_name, role
+        'SELECT id, username, email, password_hash, full_name, role, profile_picture
          FROM Users
          WHERE (username = :id OR email = :id) AND is_active = 1
          LIMIT 1'
@@ -43,4 +43,19 @@ function get_trainers(): array {
     return getDB()
         ->query("SELECT id, full_name FROM Users WHERE role = 'trainer' AND is_active = 1 ORDER BY full_name")
         ->fetchAll();
+}
+
+function update_profile_picture(int $userId, string $path): void {
+    $stmt = getDB()->prepare('UPDATE Users SET profile_picture = :path WHERE id = :id');
+    $stmt->execute([':path' => $path, ':id' => $userId]);
+}
+
+function update_user_profile(int $userId, string $username, string $fullName, string $email): void {
+    $stmt = getDB()->prepare('UPDATE Users SET username = :u, full_name = :f, email = :e WHERE id = :id');
+    $stmt->execute([
+        ':u'  => $username,
+        ':f'  => $fullName,
+        ':e'  => $email,
+        ':id' => $userId
+    ]);
 }
