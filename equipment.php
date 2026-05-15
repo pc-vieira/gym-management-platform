@@ -68,7 +68,7 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Filter Sidebar -->
     <aside class="sidebar-sticky" aria-label="Equipment filters">
-      <form action="/equipment.php" method="GET" class="filters-form">
+      <form id="equipment-filter-form" action="/equipment.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Equipment</legend>
 
@@ -139,33 +139,31 @@ require __DIR__ . '/includes/header.php';
     <section aria-labelledby="equipment-heading">
       <h2 id="equipment-heading" class="sr-only">Equipment List</h2>
 
-      <?php if (empty($zones)): ?>
-        <p class="empty-state">
-          No equipment matches your filters. <a href="/equipment.php">Clear filters</a>
-        </p>
-      <?php endif; ?>
-
-      <?php foreach ($zones as $zoneName => $items): ?>
-        <div class="equipment-zone">
-          <h3 class="zone-title">
-            <?php
-              $icon = equipment_zone_icon($zoneName);
-            ?>
-            <span class="zone-icon" aria-hidden="true"><?= $icon ?></span>
-            <?= e($zoneName) ?>
-          </h3>
-          <ul class="grid" role="list">
-            <?php foreach ($items as $item): ?>
-            <li>
-              <?php render_equipment_card($item); ?>
-            </li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-      <?php endforeach; ?>
+      <div id="equipment-region">
+        <?php if (empty($zones)): ?>
+          <p class="empty-state">
+            No equipment matches your filters. <a href="/equipment.php">Clear filters</a>
+          </p>
+        <?php else: ?>
+          <?php foreach ($zones as $zoneName => $items): ?>
+            <div class="equipment-zone">
+              <h3 class="zone-title">
+                <span class="zone-icon" aria-hidden="true"><?= equipment_zone_icon($zoneName) ?></span>
+                <?= e($zoneName) ?>
+              </h3>
+              <ul class="grid" role="list">
+                <?php foreach ($items as $item): ?>
+                  <li><?php render_equipment_card($item); ?></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
     </section>
 
   </div><!-- .sidebar-layout -->
 </main>
 
+<script src="/js/equipment.js"></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

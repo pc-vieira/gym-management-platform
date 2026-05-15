@@ -59,54 +59,6 @@
     color: var(--text);
 }
 
-/* ─── Standalone Page (Auth, Profile, etc.) ─────────────────────── */
-.standalone-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 160px);
-    padding: var(--space-m) 0;
-}
-
-.standalone-card-sm {
-    width: 100%;
-    max-width: 450px;
-}
-
-.standalone-card-lg {
-    width: 100%;
-    max-width: 600px;
-}
-
-.standalone-card-header {
-    margin-bottom: var(--space-m);
-    padding-bottom: var(--space-m);
-    border-bottom: 1px solid var(--border);
-}
-
-.standalone-card-header h1 {
-    margin-bottom: 0;
-}
-
-.standalone-card-footer {
-    margin-top: var(--space-m);
-    padding-top: var(--space-s);
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-align: center;
-}
-
-.standalone-card-footer a:not(.btn) {
-    color: var(--primary);
-    font-weight: 700;
-}
-
-.standalone-card-footer a:not(.btn):hover {
-    color: var(--primary-hover);
-}
-
-
 /* ─── Equipment Page ─────────────────────────────────────────── */
 .page-subtitle {
     color: var(--text-muted);
@@ -151,12 +103,6 @@
     .hero-content h1 {
         font-size: 3rem;
     }
-
-    .sidebar-layout {
-        grid-template-columns: 1fr;
-        gap: var(--space-m);
-    }
-
 }
 
 /* ─── Profile Editable Fields ────────────────────────────────── */

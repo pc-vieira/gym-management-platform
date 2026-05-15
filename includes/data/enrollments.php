@@ -108,6 +108,16 @@ function book_member_class(int $memberId, int $classId): array {
     }
 }
 
+function get_class_enrollment_info(int $classId): array {
+    $stmt = getDB()->prepare(
+        "SELECT c.capacity,
+                (SELECT COUNT(*) FROM ClassEnrollments WHERE class_id = c.id AND status = 'enrolled') AS enrolled
+         FROM Classes c WHERE c.id = ? LIMIT 1"
+    );
+    $stmt->execute([$classId]);
+    return $stmt->fetch() ?: ['capacity' => 0, 'enrolled' => 0];
+}
+
 function cancel_member_enrollment_and_promote(int $memberId, int $classId): array {
     $db = getDB();
     $db->beginTransaction();

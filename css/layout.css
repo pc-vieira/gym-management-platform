@@ -143,6 +143,11 @@ section {
         grid-template-columns: 1fr;
     }
 
+    .sidebar-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-m);
+    }
+
     .sidebar-sticky {
         position: static;
     }

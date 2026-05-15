@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
 
     <!-- ─── Filters sidebar ──────────────────────────────────── -->
     <aside class="sidebar-sticky" aria-label="Class filters">
-      <form action="/classes.php" method="GET" class="filters-form">
+      <form id="class-filter-form" action="/classes.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Classes</legend>
 
@@ -168,62 +168,62 @@ require __DIR__ . '/includes/header.php';
     <section aria-labelledby="classes-heading">
       <h2 id="classes-heading" class="sr-only">Available Classes</h2>
 
-      <?php if (empty($classes)): ?>
-        <p class="empty-state">
-          No classes match your filters. <a href="/classes.php">Clear filters</a>
-        </p>
-      <?php endif; ?>
+      <div id="classes-region">
+        <?php if (empty($classes)): ?>
+          <p class="empty-state">
+            No classes match your filters. <a href="/classes.php">Clear filters</a>
+          </p>
+        <?php else: ?>
+          <ul class="grid" role="list">
+            <?php foreach ($classes as $class):
+              $classId  = (int)$class['id'];
+              $enrolled = $enrollCounts[$classId] ?? 0;
+              $isFull   = $enrolled >= (int)$class['capacity'];
+              $myStatus   = $myEnrollments[$classId] ?? null;
+              $isOwnClass = $isTrainer && (int)$class['trainer_id'] === (int)$currentUser['id'];
 
+              $statusLabel = null;
+              $statusClass = '';
+              $actionHtml  = '';
+              $cardStatus  = '';
 
-      <ul class="grid" role="list">
-        <?php foreach ($classes as $class):
-          $classId  = (int)$class['id'];
-          $enrolled = $enrollCounts[$classId] ?? 0;
-          $isFull   = $enrolled >= (int)$class['capacity'];
-          // Determine what this user can do with this class
-          $myStatus   = $myEnrollments[$classId] ?? null;  // null | 'enrolled' | 'waitlist'
-          $isOwnClass = $isTrainer && (int)$class['trainer_id'] === (int)$currentUser['id'];
+              if (!is_logged_in()) {
+                  $actionHtml = '<a href="/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
+              } elseif ($isOwnClass) {
+                  $statusLabel = 'Your Class';
+                  $statusClass = 'status-available';
+              } elseif ($isMember && $myStatus !== null) {
+                  $statusLabel = enrollment_status_label($myStatus);
+                  $statusClass = enrollment_status_class($myStatus);
+                  $cardStatus  = $myStatus;
+                  $actionHtml  = cancel_action_html($classId);
+              } elseif ($isMember) {
+                  $actionHtml = enroll_action_html($classId, $isFull);
+                  $cardStatus = $isFull ? 'waitlist-available' : '';
+              }
 
-          $statusLabel = null;
-          $statusClass = '';
-          $actionHtml  = '';
-          $cardStatus  = '';
-
-          if (!is_logged_in()) {
-              $actionHtml = '<a href="/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
-          } elseif ($isOwnClass) {
-              $statusLabel = 'Your Class';
-              $statusClass = 'status-available';
-          } elseif ($isMember && $myStatus !== null) {
-              // Already enrolled or waitlisted — badge + cancel only, never Book
-              $statusLabel = enrollment_status_label($myStatus);
-              $statusClass = enrollment_status_class($myStatus);
-              $cardStatus  = $myStatus;
-              $actionHtml  = cancel_action_html($classId);
-          } elseif ($isMember) {
-              $actionHtml = enroll_action_html($classId, $isFull);
-              $cardStatus = $isFull ? 'waitlist-available' : '';
-          }
-
-          $meta = array_merge(
-              default_class_meta($class),
-              [class_availability_meta($enrolled, (int)$class['capacity'])]
-          );
-        ?>
-        <li>
-          <?php render_class_card($class, [
-              'status_label' => $statusLabel,
-              'status_class' => $statusClass,
-              'meta' => $meta,
-              'show_description' => true,
-              'action_html' => $actionHtml,
-              'enrollment_status' => $cardStatus,
-          ]); ?>
-        </li>
-        <?php endforeach; ?>
-      </ul>
+              $meta = array_merge(
+                  default_class_meta($class),
+                  [class_availability_meta($enrolled, (int)$class['capacity'])]
+              );
+            ?>
+            <li>
+              <?php render_class_card($class, [
+                  'status_label'      => $statusLabel,
+                  'status_class'      => $statusClass,
+                  'meta'              => $meta,
+                  'show_description'  => true,
+                  'action_html'       => $actionHtml,
+                  'enrollment_status' => $cardStatus,
+              ]); ?>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </div>
     </section>
   </div>
 </main>
 
+<script src="/js/classes.js"></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -103,7 +103,8 @@ function enroll_action_html(int $classId, bool $isFull, string $redirectTo = '')
         $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
     }
 
-    return '<form action="/actions/enroll.php" method="POST" class="inline-form">'
+    return '<form action="/actions/enroll.php" method="POST" class="inline-form"'
+        . ' data-action="enroll" data-class-id="' . $classId . '">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'
         . '<input type="hidden" name="redirect_to" value="' . attr($redirectTo) . '">'
@@ -115,7 +116,8 @@ function cancel_action_html(int $classId, string $redirectTo = ''): string {
     if (!$redirectTo) {
         $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
     }
-    return '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form">'
+    return '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form"'
+        . ' data-action="cancel" data-class-id="' . $classId . '">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'
         . '<input type="hidden" name="redirect_to" value="' . attr($redirectTo) . '">'
