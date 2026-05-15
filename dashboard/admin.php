@@ -24,7 +24,7 @@ require __DIR__ . '/../includes/header.php';
   </header>
 
   <section>
-    <dl class="equipment-stats" aria-label="Gym overview">
+    <dl class="stats-bar" aria-label="Gym overview">
       <div class="stat-item">
         <dt class="stat-label">Members</dt>
         <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
