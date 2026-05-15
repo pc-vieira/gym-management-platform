@@ -26,6 +26,10 @@ if (!$class) {
 $enrolled  = get_class_roster($classId, 'enrolled');
 $waitlist  = get_class_roster($classId, 'waitlist');
 
+$from      = ($_GET['from'] ?? '') === 'classes' ? 'classes' : 'dashboard';
+$backUrl   = $from === 'classes' ? '/classes.php' : '/dashboard.php';
+$backLabel = $from === 'classes' ? '← Classes' : '← Your Classes';
+
 $pageTitle  = e($class['name']) . ' Roster | LTW Gym';
 $activePage = 'dashboard';
 
@@ -33,7 +37,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="container">
-  <a class="btn btn-outline btn-sm" href="/dashboard.php" style="margin-top:var(--space-s)">← Your Classes</a>
+  <a class="btn btn-outline btn-sm" href="<?= attr($backUrl) ?>" style="margin-top:var(--space-s)"><?= e($backLabel) ?></a>
   <header class="page-header">
     <span class="badge"><?= e(ucfirst($class['category'])) ?></span>
     <h1><?= e($class['name']) ?><br /><span>Roster</span></h1>

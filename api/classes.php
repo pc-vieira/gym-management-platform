@@ -20,12 +20,14 @@ $filters = [
     'trainer_id' => positive_int_filter($_GET['trainer'] ?? 0),
 ];
 
-$classes      = get_active_classes($filters);
-$enrollCounts = get_enrollment_counts();
-
 $currentUser = current_user();
 $isMember    = $currentUser && $currentUser['role'] === 'member';
 $isTrainer   = $currentUser && $currentUser['role'] === 'trainer';
+
+$showMyClasses = $isTrainer && isset($_GET['my_classes']);
+
+$classes      = get_active_classes($filters);
+$enrollCounts = get_enrollment_counts();
 
 $myEnrollments = [];
 if ($isMember) {
@@ -43,6 +45,9 @@ foreach ($classes as $class) {
     $isOwn    = $isTrainer && (int)$class['trainer_id'] === (int)($currentUser['id'] ?? 0);
 
     if ($isMember && !$showEnrolled && $myStatus !== null) {
+        continue;
+    }
+    if ($isTrainer && !$showMyClasses && $isOwn) {
         continue;
     }
 

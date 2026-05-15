@@ -63,6 +63,7 @@
             actionHtml = '<a href="/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
         } else if (cls.is_own_class) {
             statusBadge = '<span class="status-badge status-available">Your Class</span>';
+            actionHtml  = `<a href="/roster.php?class_id=${cls.id}&from=classes" class="btn btn-outline btn-sm">View Roster</a>`;
         } else if (isMember && cls.my_status) {
             const label = cls.my_status === 'waitlist' ? 'Waitlisted' : 'Enrolled';
             const bc    = cls.my_status === 'waitlist'  ? 'status-waitlist' : 'status-available';
@@ -87,9 +88,10 @@
   <dl class="class-meta">
     <div class="meta-item"><dt class="sr-only">Trainer</dt><dd>Trainer: <strong>${escHtml(cls.trainer_name ?? 'TBA')}</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Level</dt><dd>Level: <strong>${escHtml(ucfirst(cls.level))}</strong></dd></div>
+    <div class="meta-item"><dt class="sr-only">Duration</dt><dd>Duration: <strong>${escHtml(cls.duration_min)} min</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Spots</dt><dd>Spots: ${spotsInner(cls.enrolled, cls.capacity)}</dd></div>
   </dl>
-  <p class="class-desc">${escHtml(cls.description)}</p>
+  <p class="card-body">${escHtml(cls.description)}</p>
   <footer class="card-footer">
     <div class="schedule-info">
       <span class="day-label">${escHtml(DAY_LABELS[cls.day_of_week] ?? cls.day_of_week)}</span>

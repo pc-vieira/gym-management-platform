@@ -41,11 +41,9 @@ $user = current_user();
                             <?php endif; ?>
                         </div>
                         
-                        <div id="photo-form" class="hidden mt-s">
+                        <div id="photo-form" class="profile-photo-form hidden mt-s">
                             <input type="file" name="photo" id="photo" accept="image/jpeg, image/png, image/webp, image/gif" class="input profile-photo-input profile-input" disabled>
-                            <div class="mt-s">
-                                <button type="button" id="remove-photo-btn" class="btn btn-outline btn-sm" <?= empty($user['profile_picture']) ? 'disabled' : '' ?>>Remove Photo</button>
-                            </div>
+                            <button type="button" id="remove-photo-btn" class="btn btn-outline btn-sm" <?= empty($user['profile_picture']) ? 'disabled' : '' ?>>Remove Photo</button>
                             <input type="checkbox" name="remove_photo" id="remove_photo_input" value="1" class="hidden" disabled>
                         </div>
                     </div>
