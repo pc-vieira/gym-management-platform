@@ -51,12 +51,22 @@ function get_active_classes(array $filters = []): array {
     return $stmt->fetchAll();
 }
 
+function get_class_for_trainer(int $classId, int $trainerId): ?array {
+    $stmt = getDB()->prepare(
+        'SELECT * FROM Classes WHERE id = ? AND trainer_id = ? AND is_active = 1 LIMIT 1'
+    );
+    $stmt->execute([$classId, $trainerId]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
 function get_trainer_classes(int $trainerId): array {
     $stmt = getDB()->prepare(
-        "SELECT c.*,
+        "SELECT c.*, 
                 (SELECT COUNT(*) FROM ClassEnrollments ce WHERE ce.class_id = c.id AND ce.status = 'enrolled') AS enrolled_count,
                 (SELECT COUNT(*) FROM ClassEnrollments ce WHERE ce.class_id = c.id AND ce.status = 'waitlist') AS waitlist_count
          FROM Classes c
+         LEFT JOIN Users u ON c.trainer_id = u.id
          WHERE c.trainer_id = :trainer_id AND c.is_active = 1
          ORDER BY " . weekday_order_sql('c.day_of_week') . ', c.start_time'
     );

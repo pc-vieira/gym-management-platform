@@ -55,19 +55,19 @@ require __DIR__ . '/includes/header.php';
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
       <dt class="stat-label">In Use</dt>
-      <dd class="stat-number stat-number--in-use"><?= e($stats['in_use'] ?? 0) ?></dd>
+      <dd class="stat-number stat-number--warning"><?= e($stats['in_use'] ?? 0) ?></dd>
     </div>
     <div class="stat-divider" aria-hidden="true"></div>
     <div class="stat-item">
       <dt class="stat-label">Maintenance</dt>
-      <dd class="stat-number stat-number--maintenance"><?= e($stats['maintenance'] ?? 0) ?></dd>
+      <dd class="stat-number stat-number--primary"><?= e($stats['maintenance'] ?? 0) ?></dd>
     </div>
   </dl>
 
   <div class="sidebar-layout">
 
     <!-- Filter Sidebar -->
-    <aside class="sidebar-sticky" aria-label="Equipment filters">
+    <aside class="card sidebar-sticky" aria-label="Equipment filters">
       <form id="equipment-filter-form" action="/equipment.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Equipment</legend>

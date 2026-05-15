@@ -93,10 +93,6 @@ section {
 .sidebar-sticky {
     position: sticky;
     top: 100px;
-    background: var(--bg-card);
-    padding: var(--space-m);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
 }
 
 /* ─── Footer ─────────────────────────────────────────────────── */

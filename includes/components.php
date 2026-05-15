@@ -44,7 +44,7 @@ function render_class_card(array $class, array $options = []): void {
       <?php endif; ?>
 
       <?php if ($showDescription): ?>
-        <p class="class-desc"><?= e($class['description'] ?? '') ?></p>
+        <p class="card-body"><?= e($class['description'] ?? '') ?></p>
       <?php endif; ?>
 
       <footer class="card-footer">
@@ -72,6 +72,13 @@ function default_class_meta(array $class): array {
         'label' => 'Level',
         'html'  => 'Level: <strong>' . e(category_label($class['level'])) . '</strong>',
     ];
+
+    if (!empty($class['duration_min'])) {
+        $items[] = [
+            'label' => 'Duration',
+            'html'  => 'Duration: <strong>' . (int)$class['duration_min'] . ' min</strong>',
+        ];
+    }
 
     return $items;
 }

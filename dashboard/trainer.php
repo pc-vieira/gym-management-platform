@@ -43,7 +43,11 @@ require __DIR__ . '/../includes/header.php';
                 class_roster_meta((int)$class['enrolled_count'], (int)$class['capacity'], (int)$class['waitlist_count'])
             );
 
-            render_class_card($class, ['meta' => $meta]);
+            render_class_card($class, [
+                'meta'             => $meta,
+                'show_description' => true,
+                'action_html'      => '<a href="/roster.php?class_id=' . (int)$class['id'] . '" class="btn btn-outline btn-sm">View Roster</a>',
+            ]);
           ?>
         </li>
         <?php endforeach; ?>

@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
   <div class="sidebar-layout">
 
     <!-- ─── Filters sidebar ──────────────────────────────────── -->
-    <aside class="sidebar-sticky" aria-label="Class filters">
+    <aside class="card sidebar-sticky" aria-label="Class filters">
       <form id="class-filter-form" action="/classes.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Classes</legend>

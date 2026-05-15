@@ -168,15 +168,14 @@
     line-height: 1;
 }
 
-.stat-number--in-use    { color: var(--warning); }
-.stat-number--maintenance { color: var(--primary); }
-.stat-number--primary { color: var(--primary); }
-.stat-number--warning { color: var(--warning); }
-.stat-number--info { color: var(--info); }
+.stat-number--primary     { color: var(--primary); }
+.stat-number--warning     { color: var(--warning); }
+.stat-number--info        { color: var(--info); }
 
 .stat-label {
     order: 2;
     font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--text-muted);
@@ -234,12 +233,6 @@
     color: var(--text);
 }
 
-.class-desc {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: var(--space-m);
-}
 
 .card-header {
     display: flex;

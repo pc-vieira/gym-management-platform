@@ -108,6 +108,18 @@ function book_member_class(int $memberId, int $classId): array {
     }
 }
 
+function get_class_roster(int $classId, string $status = 'enrolled'): array {
+    $stmt = getDB()->prepare(
+        "SELECT u.id, u.full_name, u.username, u.profile_picture, ce.enrolled_at
+         FROM ClassEnrollments ce
+         JOIN Users u ON ce.member_id = u.id
+         WHERE ce.class_id = ? AND ce.status = ?
+         ORDER BY ce.enrolled_at ASC, ce.id ASC"
+    );
+    $stmt->execute([$classId, $status]);
+    return $stmt->fetchAll();
+}
+
 function get_class_enrollment_info(int $classId): array {
     $stmt = getDB()->prepare(
         "SELECT c.capacity,
