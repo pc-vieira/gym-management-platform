@@ -5,7 +5,7 @@
 **All users:**
 - [x] Register a new account.
 - [x] Log in and out.
-- [x] Edit their profile, including name, username, password, and profile photo.
+- [ ] Edit their profile, including name, username, password, and profile photo.
 
 **Members:**
 - [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
@@ -16,7 +16,7 @@
 
 **Trainers:**
 - [ ] Manage their public profile, including bio, specializations, and certifications.
-- [ ] View the roster of members enrolled in their classes.
+- [x] View the roster of members enrolled in their classes.
 - [x] Track and manage their assigned class schedule.
 
 **Admins:**
@@ -36,6 +36,12 @@
 - [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and size, and safely stored.
 - [x] **Dynamic UI State:** Forms (like the profile page) toggle between read-only and editable states without page reloads.
 - [x] **Auto-hiding Notifications:** Flash messages automatically fade out and disappear after 3.5 seconds to improve UX.
+- [ ] **Horario Trainers**
+- [ ] **Avaliações físicas**
+- [ ] **Aulas privadas**
+- [ ] **Admins definem membership plan de users**
+- [ ] **Cards da homepage de memberships refletem subscrição atual**
+- [ ] **Indicador de tier de subscrição e opção de upgrade no perfil**
 
 ---
 
