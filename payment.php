@@ -97,7 +97,8 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Payment / confirmation card -->
     <div class="standalone-card-lg card mt-m"
-         data-current-tier="<?= $tiers[$currentPlan] ?? 0 ?>">
+         data-current-tier="<?= $tiers[$currentPlan] ?? 0 ?>"
+         data-current-plan="<?= attr($currentPlan) ?>">
         <div class="card-header">
             <h2 class="card-title" id="form-title">
                 <?= $isInitialDowngrade ? 'Confirm Downgrade' : 'Payment Details' ?>
@@ -116,11 +117,14 @@ require __DIR__ . '/includes/header.php';
                 <input type="hidden" name="plan" id="downgrade-plan-input" value="<?= attr($selectedPlan) ?>">
                 <input type="hidden" name="is_downgrade" value="1">
                 <input type="hidden" name="use_saved" value="1">
+                <?php if ($hasSaved): ?>
                 <div class="card-body">
-                    <?php if ($hasSaved): ?>
-                    <p style="font-size:.85rem;margin-bottom:.75rem;">Billing method: <strong><?= e(ucfirst($savedMethod)) ?> — <?= e($savedSummary) ?></strong></p>
-                    <button type="button" id="downgrade-change-method-btn" class="btn btn-outline btn-sm" style="margin-bottom:.75rem;">Change method</button>
-                    <?php endif; ?>
+                    <p class="label">Saved Payment Method</p>
+                    <p style="margin:0 0 .75rem;font-size:.9rem;"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
+                    <button type="button" id="downgrade-change-method-btn" class="btn btn-outline btn-sm">Change method</button>
+                </div>
+                <?php endif; ?>
+                <div class="card-body">
                     <p class="text-muted">You're switching to a lower plan. No payment is needed — your new plan takes effect immediately.</p>
                 </div>
                 <div class="card-body">

@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const formCard    = document.querySelector('[data-current-tier]');
     const currentTier = parseInt(formCard?.dataset.currentTier ?? '0', 10);
+    const currentPlan = formCard?.dataset.currentPlan ?? '';
     const sectionPay  = document.getElementById('section-payment');
     const sectionDown = document.getElementById('section-downgrade');
     const formTitle   = document.getElementById('form-title');
@@ -84,6 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (savedMethodSection) savedMethodSection.classList.add('hidden');
         if (newPaymentFields)   newPaymentFields.classList.remove('hidden');
         if (useSavedInput)      useSavedInput.value = '0';
+
+        if (mode === 'standalone' && currentPlan) {
+            document.querySelectorAll('[data-plan-card]').forEach(c => c.classList.remove('card-selected'));
+            document.querySelector(`[data-plan-card="${currentPlan}"]`)?.classList.add('card-selected');
+        }
 
         formCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         errorEl.classList.add('hidden');
