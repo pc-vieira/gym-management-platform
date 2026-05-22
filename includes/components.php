@@ -20,7 +20,7 @@ function render_class_card(array $class, array $options = []): void {
       class="card class-card"
       <?= $enrollmentStatus !== '' ? 'data-enrollment-status="' . attr($enrollmentStatus) . '"' : '' ?>
     >
-      <div class="card-header">
+      <header class="card-header">
         <div>
           <span class="badge"><?= e(category_label($class['category'])) ?></span>
           <h3 class="card-title"><?= e($class['name']) ?></h3>
@@ -30,7 +30,7 @@ function render_class_card(array $class, array $options = []): void {
             <?= e($statusLabel) ?>
           </span>
         <?php endif; ?>
-      </div>
+      </header>
 
       <?php if (!empty($metaItems)): ?>
         <dl class="class-meta">
@@ -168,7 +168,7 @@ function render_equipment_card(array $item): void {
       data-category="<?= attr($item['category']) ?>"
       data-status="<?= attr($status) ?>"
     >
-      <div class="card-header">
+      <header class="card-header">
         <div>
           <span class="badge"><?= e($categoryLabel) ?></span>
           <h3 class="card-title"><?= e($item['name']) ?></h3>
@@ -177,7 +177,7 @@ function render_equipment_card(array $item): void {
               aria-label="Status: <?= attr($statusLabel) ?>">
           <?= e($statusLabel) ?>
         </span>
-      </div>
+      </header>
       <p class="card-body"><?= e($item['description'] ?? '') ?></p>
     </article>
     <?php

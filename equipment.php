@@ -145,9 +145,9 @@ require __DIR__ . '/includes/header.php';
             No equipment matches your filters. <a href="/equipment.php">Clear filters</a>
           </p>
         <?php else: ?>
-          <?php foreach ($zones as $zoneName => $items): ?>
-            <div class="equipment-zone">
-              <h3 class="zone-title">
+          <?php $zoneIndex = 0; foreach ($zones as $zoneName => $items): $zoneIndex++; $zoneHeadingId = 'zone-' . $zoneIndex; ?>
+            <section class="equipment-zone" aria-labelledby="<?= $zoneHeadingId ?>">
+              <h3 class="zone-title" id="<?= $zoneHeadingId ?>">
                 <span class="zone-icon" aria-hidden="true"><?= equipment_zone_icon($zoneName) ?></span>
                 <?= e($zoneName) ?>
               </h3>
@@ -156,7 +156,7 @@ require __DIR__ . '/includes/header.php';
                   <li><?php render_equipment_card($item); ?></li>
                 <?php endforeach; ?>
               </ul>
-            </div>
+            </section>
           <?php endforeach; ?>
         <?php endif; ?>
       </div>

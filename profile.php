@@ -17,10 +17,10 @@ $user = current_user();
 
 <main class="standalone-page">
     <div class="standalone-card-lg card">
-        <div class="standalone-card-header">
+        <header class="standalone-card-header">
             <span class="badge">Profile</span>
             <h1>Your<br /><span>Profile</span></h1>
-        </div>
+        </header>
         <div class="card-header">
             <h2 class="card-title">Personal Information</h2>
             <button type="button" id="edit-profile-btn" class="btn btn-outline btn-sm">Edit Profile</button>
@@ -69,10 +69,10 @@ $user = current_user();
                 </div>
             </div>
 
-            <div id="password-section" class="hidden mt-m">
-                <div class="card-header">
+            <section id="password-section" class="hidden mt-m">
+                <header class="card-header">
                     <h3 class="card-title">Change Password</h3>
-                </div>
+                </header>
                 <div class="card-body">
                     <p id="password-error" class="form-error hidden"></p>
 
@@ -90,7 +90,7 @@ $user = current_user();
                         <input type="password" id="confirm_password" name="confirm_password" class="input profile-input" disabled>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <div class="card-body hidden" id="profile-action-btns">
                 <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>

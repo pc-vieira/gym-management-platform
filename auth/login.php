@@ -57,10 +57,10 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="standalone-page">
   <div class="standalone-card-sm card">
-    <div class="standalone-card-header">
+    <header class="standalone-card-header">
       <span class="badge">Members Area</span>
       <h1>Welcome<br /><span>Back</span></h1>
-    </div>
+    </header>
 
     <?php if ($error): ?>
       <p class="form-error" role="alert"><?= e($error) ?></p>

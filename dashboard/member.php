@@ -36,22 +36,19 @@ require __DIR__ . '/../includes/header.php';
     <h1>Welcome,<br /><span><?= e($user['full_name']) ?></span></h1>
   </header>
 
-  <div class="mt-l">
-    <dl class="stats-bar" aria-label="Membership overview">
-      <div class="stat-item">
-        <dt class="stat-label">Enrolled</dt>
-        <dd class="stat-number"><?= $enrolledCount ?></dd>
-      </div>
-      <div class="stat-divider" aria-hidden="true"></div>
-      <div class="stat-item">
-        <dt class="stat-label">Waitlisted</dt>
-        <dd class="stat-number stat-number--warning"><?= $waitlistCount ?></dd>
-      </div>
-    </dl>
-  </div>
+  <dl class="stats-bar mt-l" aria-label="Membership overview">
+    <div class="stat-item">
+      <dt class="stat-label">Enrolled</dt>
+      <dd class="stat-number"><?= $enrolledCount ?></dd>
+    </div>
+    <div class="stat-divider" aria-hidden="true"></div>
+    <div class="stat-item">
+      <dt class="stat-label">Waitlisted</dt>
+      <dd class="stat-number stat-number--warning"><?= $waitlistCount ?></dd>
+    </div>
+  </dl>
 
-  <div class="mt-l">
-    <ul class="grid" role="list">
+  <ul class="grid mt-l" role="list">
 
       <li>
         <article class="card card-centered">
@@ -89,11 +86,10 @@ require __DIR__ . '/../includes/header.php';
         </article>
       </li>
 
-    </ul>
-  </div>
+  </ul>
 
   <?php if ($tier >= 1): ?>
-  <div id="schedule" class="mt-l" aria-labelledby="schedule-heading">
+  <section id="schedule" aria-labelledby="schedule-heading">
     <h2 id="schedule-heading" class="mt-m">Your Schedule</h2>
 
     <?php if (empty($enrollments)): ?>
@@ -127,7 +123,7 @@ require __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
-  </div>
+  </section>
   <?php endif; ?>
 
 </main>

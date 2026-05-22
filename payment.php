@@ -47,43 +47,45 @@ require __DIR__ . '/includes/header.php';
     </header>
 
     <!-- Plans grid -->
-    <div class="grid mt-m">
+    <ul class="grid mt-m" role="list">
         <?php foreach ($plans as $key => $plan):
             $isCurrent   = $key === $currentPlan;
             $isSelected  = $key === $selectedPlan;
             $isDowngrade = ($tiers[$key] ?? 0) < ($tiers[$currentPlan] ?? 0);
             $featured    = $currentPlan === 'none' ? $key === 'pro' : $isCurrent;
         ?>
-            <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isSelected ? 'card-selected' : '' ?>"
-                     data-plan-card="<?= $key ?>" data-plan-tier="<?= $tiers[$key] ?>">
-                <h3 class="badge"><?= e($plan['label']) ?></h3>
-                <p class="price-text"><?= e($plan['price']) ?><small>/mo</small></p>
-                <ul>
-                    <?php foreach ($plan['perks'] as $perk): ?>
-                        <li><?= e($perk) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-                <?php if ($isCurrent): ?>
-                    <span class="status-badge status-available card-plan-status">Current Plan</span>
-                    <button type="button"
-                            class="btn btn-outline btn-full mt-xs current-plan-select-btn"
-                            data-plan="<?= $key ?>"
-                            data-label="<?= attr($plan['label']) ?>"
-                            data-price="<?= attr($plan['price']) ?>">
-                        Choose
-                    </button>
-                <?php else: ?>
-                    <button type="button"
-                            class="btn <?= $isSelected ? 'btn-primary' : 'btn-outline' ?> btn-full plan-select-btn"
-                            data-plan="<?= $key ?>"
-                            data-label="<?= attr($plan['label']) ?>"
-                            data-price="<?= attr($plan['price']) ?>">
-                        <?= $isSelected ? 'Selected' : 'Choose' ?>
-                    </button>
-                <?php endif; ?>
-            </article>
+            <li>
+                <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isSelected ? 'card-selected' : '' ?>"
+                         data-plan-card="<?= $key ?>" data-plan-tier="<?= $tiers[$key] ?>">
+                    <h2 class="badge"><?= e($plan['label']) ?></h2>
+                    <p class="price-text"><?= e($plan['price']) ?><small>/mo</small></p>
+                    <ul>
+                        <?php foreach ($plan['perks'] as $perk): ?>
+                            <li><?= e($perk) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <?php if ($isCurrent): ?>
+                        <span class="status-badge status-available card-plan-status">Current Plan</span>
+                        <button type="button"
+                                class="btn btn-outline btn-full mt-xs current-plan-select-btn"
+                                data-plan="<?= $key ?>"
+                                data-label="<?= attr($plan['label']) ?>"
+                                data-price="<?= attr($plan['price']) ?>">
+                            Choose
+                        </button>
+                    <?php else: ?>
+                        <button type="button"
+                                class="btn <?= $isSelected ? 'btn-primary' : 'btn-outline' ?> btn-full plan-select-btn"
+                                data-plan="<?= $key ?>"
+                                data-label="<?= attr($plan['label']) ?>"
+                                data-price="<?= attr($plan['price']) ?>">
+                            <?= $isSelected ? 'Selected' : 'Choose' ?>
+                        </button>
+                    <?php endif; ?>
+                </article>
+            </li>
         <?php endforeach; ?>
-    </div>
+    </ul>
 
     <?php if ($currentPlan !== 'none'): ?>
     <div class="text-right mt-m">

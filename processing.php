@@ -14,10 +14,10 @@ require __DIR__ . '/includes/header.php';
 
 <main class="standalone-page">
     <div class="standalone-card-lg card text-center">
-        <div class="standalone-card-header">
+        <header class="standalone-card-header">
             <span class="badge" id="proc-badge">Payment</span>
             <h1 id="proc-heading">Payment <span>Processing</span></h1>
-        </div>
+        </header>
         <div class="card-body">
 
             <div id="state-processing">

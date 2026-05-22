@@ -1,49 +1,73 @@
 /* ─── Roster Page ────────────────────────────────────────────── */
-.roster-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+.table-wrap {
+    overflow-x: auto;
+}
+
+.roster-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--space-xs);
     margin-top: var(--space-xs);
 }
 
-.roster-item {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-s);
+.roster-table th,
+.roster-table td {
+    text-align: left;
+    vertical-align: middle;
 }
 
-.roster-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
+/* Column labels: muted, no card background (matches former header row) */
+.roster-table thead th {
     padding: 0 var(--space-m) var(--space-xs);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
 }
 
-.roster-header .profile-photo--sm { background: none; border: none; }
-.roster-header .roster-cell,
-.roster-header .meta-item { font-size: inherit; font-weight: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+/* Body rows styled as cards (preserves the former per-row card look) */
+.roster-table tbody th,
+.roster-table tbody td {
+    padding: var(--space-m);
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
 
-.roster-item .meta-item { white-space: nowrap; flex-shrink: 0; }
+.roster-table tbody tr > :first-child {
+    border-left: 1px solid var(--border);
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+}
 
-.roster-cell {
-    font-size: 0.9rem;
+.roster-table tbody tr > :last-child {
+    border-right: 1px solid var(--border);
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.roster-photo-cell { width: 56px; }
+
+.roster-name-cell {
     font-weight: 600;
     color: var(--text);
+}
+
+.roster-muted {
+    color: var(--text-muted);
     white-space: nowrap;
-    flex-shrink: 0;
 }
 
-.roster-name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.roster-position {
-    color: var(--warning);
-    width: 1.5rem;
+.roster-table .roster-position-cell {
+    width: 2.5rem;
     text-align: center;
+}
+
+.roster-table tbody .roster-position-cell {
+    color: var(--warning);
+    font-weight: 700;
 }
 
 
@@ -116,9 +140,10 @@
     max-width: 560px;
 }
 
-/* Zone sections */
+/* Zone sections — neutralize the global section padding, keep margin only */
 .equipment-zone {
     margin-bottom: var(--space-l);
+    padding: 0;
 }
 
 .zone-title {
@@ -168,6 +193,12 @@
     font-size: 1.1rem;
 }
 /* ─── Profile Page ───────────────────────────────────────────── */
+/* Password area is a <section>; cancel the global section padding (spacing
+   comes from its .mt-m margin and the inner card-body). */
+#password-section {
+    padding: 0;
+}
+
 .profile-photo-container {
     display: flex;
     flex-direction: column;
