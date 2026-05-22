@@ -10,12 +10,12 @@
 **Members:**
 - [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
 - [x] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
-- [ ] View trainer profiles, including their specializations and the classes they teach.
+- [x] View trainer profiles, including their specializations and the classes they teach.
 - [x] Check the current availability of equipment in the main training area.
 - [ ] Leave ratings and reviews for classes they have attended.
 
 **Trainers:**
-- [ ] Manage their public profile, including bio, specializations, and certifications.
+- [x] Manage their public profile, including bio, specializations, and certifications.
 - [x] View the roster of members enrolled in their classes.
 - [x] Track and manage their assigned class schedule.
 
