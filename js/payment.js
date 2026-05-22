@@ -42,16 +42,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.querySelectorAll('.plan-select-btn').forEach(b => {
                 const isThis = b.dataset.plan === plan;
-                b.textContent = isThis ? 'Selected' : (parseInt(b.closest('[data-plan-card]').dataset.planTier, 10) < currentTier ? 'Downgrade' : 'Choose');
+                b.textContent = isThis ? 'Selected' : 'Choose';
                 b.classList.toggle('btn-primary', isThis);
                 b.classList.toggle('btn-outline',  !isThis);
             });
+
+            const curPlanBtn = document.querySelector('.current-plan-select-btn');
+            if (curPlanBtn) {
+                curPlanBtn.textContent = 'Choose';
+                curPlanBtn.classList.remove('btn-primary');
+                curPlanBtn.classList.add('btn-outline');
+            }
 
             errorEl.classList.add('hidden');
         });
     });
 
+    document.querySelector('.current-plan-select-btn')?.addEventListener('click', function () {
+        isCurrentPlanMode = true;
+        removeInjectedFlags();
+        injectFlag('change_method_only', 'injected-change-method-only');
+
+        document.querySelectorAll('.plan-select-btn').forEach(b => {
+            const tier = parseInt(b.closest('[data-plan-card]').dataset.planTier, 10);
+            b.textContent = 'Choose';
+            b.classList.remove('btn-primary');
+            b.classList.add('btn-outline');
+        });
+
+        this.textContent = 'Selected';
+        this.classList.remove('btn-outline');
+        this.classList.add('btn-primary');
+
+        formTitle.textContent = 'Payment Details';
+        planBadge.textContent = `${this.dataset.label} — ${this.dataset.price}/mo`;
+        planBadge.classList.remove('hidden');
+        sectionDown.classList.add('hidden');
+        sectionPay.classList.remove('hidden');
+
+        if (hasSaved) {
+            if (savedMethodSection) savedMethodSection.classList.remove('hidden');
+            if (newPaymentFields)   newPaymentFields.classList.add('hidden');
+            if (useSavedInput)      useSavedInput.value = '1';
+            if (payBtn)             payBtn.classList.add('hidden');
+        } else {
+            if (payBtn) { payBtn.classList.remove('hidden'); payBtn.textContent = 'Save Method'; }
+        }
+
+        document.querySelectorAll('[data-plan-card]').forEach(c => c.classList.remove('card-selected'));
+        document.querySelector(`[data-plan-card="${currentPlan}"]`)?.classList.add('card-selected');
+        formCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        errorEl.classList.add('hidden');
+    });
+
     // ─── Change method mode ───────────────────────────────────────
+
+    let isCurrentPlanMode = false;
 
     const useSavedInput      = document.getElementById('use-saved-input');
     const savedMethodSection = document.getElementById('saved-method-section');
@@ -101,8 +147,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function exitChangeMethodMode() {
+        isCurrentPlanMode = false;
         removeInjectedFlags();
         planBadge.classList.remove('hidden');
+        if (payBtn) payBtn.classList.remove('hidden');
         if (hasSaved) {
             if (savedMethodSection) savedMethodSection.classList.remove('hidden');
             if (newPaymentFields)   newPaymentFields.classList.add('hidden');
@@ -119,15 +167,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (savedMethodSection) savedMethodSection.classList.add('hidden');
         if (newPaymentFields)   newPaymentFields.classList.remove('hidden');
         if (useSavedInput)      useSavedInput.value = '0';
+        if (isCurrentPlanMode && payBtn) {
+            payBtn.classList.remove('hidden');
+            payBtn.textContent = 'Save Method';
+        }
     });
 
     document.getElementById('use-saved-btn')?.addEventListener('click', () => {
         removeInjectedFlags();
-        planBadge.classList.remove('hidden');
         if (savedMethodSection) savedMethodSection.classList.remove('hidden');
         if (newPaymentFields)   newPaymentFields.classList.add('hidden');
         if (useSavedInput)      useSavedInput.value = '1';
-        if (payBtn) payBtn.textContent = `Pay ${planBadge.textContent.split('—')[1]?.trim() ?? ''}`;
+
+        if (isCurrentPlanMode) {
+            injectFlag('change_method_only', 'injected-change-method-only');
+            if (payBtn) payBtn.classList.add('hidden');
+        } else {
+            if (payBtn) {
+                payBtn.classList.remove('hidden');
+                payBtn.textContent = `Pay ${planBadge.textContent.split('—')[1]?.trim() ?? ''}`;
+            }
+        }
     });
 
     // ─── Payment method toggle ────────────────────────────────────

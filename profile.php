@@ -98,9 +98,9 @@ $user = current_user();
             </div>
         </form>
 
-        <?php
-            $planLabels = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
-            $planPrices = ['none' => null, 'starter' => '€39/mo', 'pro' => '€59/mo', 'elite' => '€99/mo'];
+        <?php if (($user['role'] ?? 'member') === 'member'):
+            $planLabels  = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
+            $planPrices  = ['none' => null, 'starter' => '€39/mo', 'pro' => '€59/mo', 'elite' => '€99/mo'];
             $currentPlan = $user['plan'] ?? 'none';
         ?>
         <div class="card-header mt-m">
@@ -117,6 +117,7 @@ $user = current_user();
                 <?= $currentPlan === 'none' ? 'Choose a Plan' : 'Manage Plan' ?>
             </a>
         </div>
+        <?php endif; ?>
 
         <div class="standalone-card-footer">
             <a href="/auth/logout.php" class="btn btn-outline btn-sm">Logout</a>

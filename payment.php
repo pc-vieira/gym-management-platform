@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
 require_once __DIR__ . '/includes/helpers.php';
 
-require_login('/auth/login.php');
+require_role('member', '/index.php');
 
 $pageTitle  = 'Choose a Plan | LTW Gym';
 $activePage = 'payment';
@@ -65,13 +65,21 @@ require __DIR__ . '/includes/header.php';
                 </ul>
                 <?php if ($isCurrent): ?>
                     <span class="status-badge status-available" style="display:block;text-align:center;margin-top:auto;">Current Plan</span>
+                    <button type="button"
+                            class="btn btn-outline btn-full current-plan-select-btn"
+                            style="margin-top:.5rem;"
+                            data-plan="<?= $key ?>"
+                            data-label="<?= attr($plan['label']) ?>"
+                            data-price="<?= attr($plan['price']) ?>">
+                        Choose
+                    </button>
                 <?php else: ?>
                     <button type="button"
                             class="btn <?= $isSelected ? 'btn-primary' : 'btn-outline' ?> btn-full plan-select-btn"
                             data-plan="<?= $key ?>"
                             data-label="<?= attr($plan['label']) ?>"
                             data-price="<?= attr($plan['price']) ?>">
-                        <?= $isSelected ? 'Selected' : ($isDowngrade ? 'Downgrade' : 'Choose') ?>
+                        <?= $isSelected ? 'Selected' : 'Choose' ?>
                     </button>
                 <?php endif; ?>
             </article>
@@ -80,9 +88,6 @@ require __DIR__ . '/includes/header.php';
 
     <?php if ($currentPlan !== 'none'): ?>
     <div class="mt-m" style="text-align:right;">
-        <?php if ($hasSaved): ?>
-        <button type="button" id="change-method-btn" class="btn btn-outline btn-sm" style="margin-right:.5rem;">Change method</button>
-        <?php endif; ?>
         <form action="/actions/cancel_plan.php" method="POST" style="display:inline;">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-outline btn-sm"

@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
 
-require_login('/auth/login.php');
+require_role('member', '/index.php');
 
 $pageTitle  = 'Processing Payment | LTW Gym';
 $activePage = '';
@@ -15,8 +15,8 @@ require __DIR__ . '/includes/header.php';
 <main class="standalone-page">
     <div class="standalone-card-lg card" style="text-align:center;">
         <div class="standalone-card-header">
-            <span class="badge">Payment</span>
-            <h1>Payment <span>Processing</span></h1>
+            <span class="badge" id="proc-badge">Payment</span>
+            <h1 id="proc-heading">Payment <span>Processing</span></h1>
         </div>
         <div class="card-body">
 
@@ -48,15 +48,30 @@ require __DIR__ . '/includes/header.php';
     sessionStorage.removeItem('pending_payment');
 
     const paymentData = JSON.parse(pending);
+
+    const isChangeMethod = paymentData.change_method_only === '1';
+    const isDowngrade    = paymentData.is_downgrade === '1';
+
+    if (isChangeMethod) {
+        document.getElementById('proc-badge').textContent       = 'Payment Method';
+        document.getElementById('proc-heading').innerHTML       = 'Updating <span>Method</span>';
+        document.getElementById('success-detail').textContent   = 'Payment method saved!';
+    } else if (isDowngrade) {
+        document.getElementById('proc-badge').textContent       = 'Plan Change';
+        document.getElementById('proc-heading').innerHTML       = 'Changing <span>Plan</span>';
+        document.getElementById('success-detail').textContent   = 'Plan changed!';
+    }
+
     const formData = new FormData();
     for (const [k, v] of Object.entries(paymentData)) formData.append(k, v);
     formData.append('ajax', '1');
 
-    const messages = [
-        'Contacting your bank...',
-        'Verifying payment details...',
-        'Confirming your plan...',
-    ];
+    const messages = isChangeMethod
+        ? ['Saving your payment method...']
+        : isDowngrade
+        ? ['Processing your request...', 'Updating your plan...']
+        : ['Contacting your bank...', 'Verifying payment details...', 'Confirming your plan...'];
+
     let msgIdx = 0;
     const msgEl  = document.getElementById('processing-msg');
     const ticker = setInterval(() => {

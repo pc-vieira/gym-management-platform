@@ -63,7 +63,8 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Membership -->
+  <!-- Membership — hidden for staff accounts -->
+  <?php if (!is_logged_in() || current_role() === 'member'): ?>
   <?php
     $homePlans = [
       'starter' => ['label' => 'Starter',    'price' => '€39', 'perks' => ['Basic Equipment Access', 'Standard Group Classes', 'Locker Room Access'],           'cta' => 'Choose Plan'],
@@ -104,6 +105,7 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
   </section>
+  <?php endif; ?>
 </main>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
