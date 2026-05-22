@@ -39,9 +39,9 @@
 - [ ] **Horario Trainers**
 - [ ] **Avaliações físicas**
 - [ ] **Aulas privadas**
-- [ ] **Pagina de simulação de pagamento para memberships**
-- [ ] **Cards da homepage de memberships refletem subscrição atual**
-- [ ] **Indicador de tier de subscrição e opção de upgrade no perfil**
+- [x] **Pagina de simulação de pagamento para memberships**
+- [x] **Cards da homepage de memberships refletem subscrição atual**
+- [x] **Indicador de tier de subscrição e opção de upgrade no perfil**
 
 ---
 
