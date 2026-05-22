@@ -5,7 +5,7 @@
 **All users:**
 - [x] Register a new account.
 - [x] Log in and out.
-- [ ] Edit their profile, including name, username, password, and profile photo.
+- [x] Edit their profile, including name, username, password, and profile photo.
 
 **Members:**
 - [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
@@ -39,7 +39,7 @@
 - [ ] **Horario Trainers**
 - [ ] **Avaliações físicas**
 - [ ] **Aulas privadas**
-- [ ] **Admins definem membership plan de users**
+- [ ] **Pagina de simulação de pagamento para memberships**
 - [ ] **Cards da homepage de memberships refletem subscrição atual**
 - [ ] **Indicador de tier de subscrição e opção de upgrade no perfil**
 
