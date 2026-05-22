@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const editBtn         = document.getElementById('edit-profile-btn');
-    const inputs          = document.querySelectorAll('.profile-input');
+    const trainerprofileBtn = document.getElementById('trainer-profile-btn');
     const actionBtns      = document.getElementById('profile-action-btns');
     const cancelBtn       = document.getElementById('cancel-profile-btn');
     const photoForm       = document.getElementById('photo-form');
@@ -16,13 +16,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fallbackPlaceholder = `<span class="profile-photo-placeholder" id="photo-preview-placeholder">${previewContainer.dataset.initial}</span>`;
 
+    // ── Repeatable fields (trainer specializations / certifications) ──
+    const repeatables     = form.querySelectorAll('.repeatable');
+    const repeatSnapshots = new Map();
+    repeatables.forEach(r => repeatSnapshots.set(r, r.querySelector('.repeatable-list').innerHTML));
+
+    function setProfileEditing(on) {
+        form.querySelectorAll('.profile-input').forEach(i => { i.disabled = !on; });
+        form.querySelectorAll('.repeatable-add, .repeatable-remove')
+            .forEach(b => b.classList.toggle('hidden', !on));
+        // Swap read-only bullet lists for the input editors (and back).
+        form.querySelectorAll('.repeatable').forEach(r => r.classList.toggle('hidden', !on));
+        form.querySelectorAll('[data-readonly]').forEach(el => el.classList.toggle('hidden', on));
+    }
+
+    function addRepeatableRow(rep) {
+        const name = rep.dataset.name;
+        const row  = document.createElement('div');
+        row.className = 'repeatable-row';
+        row.innerHTML =
+            `<input type="text" name="${name}[]" class="input profile-input" value="">` +
+            `<button type="button" class="btn btn-outline btn-sm repeatable-remove" aria-label="Remove">&times;</button>`;
+        rep.querySelector('.repeatable-list').appendChild(row);
+        row.querySelector('input').focus();
+    }
+
+    repeatables.forEach(rep => {
+        rep.addEventListener('click', e => {
+            if (e.target.closest('.repeatable-add')) {
+                addRepeatableRow(rep);
+            } else if (e.target.closest('.repeatable-remove')) {
+                e.target.closest('.repeatable-row').remove();
+            }
+        });
+    });
+
     editBtn.addEventListener('click', () => {
-        inputs.forEach(input => input.disabled = false);
+        setProfileEditing(true);
         removeInput.disabled = false;
         actionBtns.classList.remove('hidden');
         photoForm.classList.remove('hidden');
         passwordSection.classList.remove('hidden');
         editBtn.classList.add('hidden');
+        trainerprofileBtn?.classList.add('hidden');
         document.getElementById('username').focus();
     });
 
@@ -30,12 +66,14 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
         previewContainer.innerHTML = initialPhotoHTML;
         removeBtn.disabled = initialRemoveBtnDisabled;
-        inputs.forEach(input => input.disabled = true);
+        repeatables.forEach(r => { r.querySelector('.repeatable-list').innerHTML = repeatSnapshots.get(r); });
+        setProfileEditing(false);
         removeInput.disabled = true;
         actionBtns.classList.add('hidden');
         photoForm.classList.add('hidden');
         passwordSection.classList.add('hidden');
         editBtn.classList.remove('hidden');
+        trainerprofileBtn?.classList.remove('hidden');
     });
 
     photoInput.addEventListener('change', function () {

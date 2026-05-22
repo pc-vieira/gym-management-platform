@@ -56,6 +56,7 @@ foreach ($classes as $class) {
         'name'         => $class['name'],
         'category'     => $class['category'],
         'level'        => $class['level'],
+        'trainer_id'   => $class['trainer_id'] !== null ? (int)$class['trainer_id'] : null,
         'trainer_name' => $class['trainer_name'] ?? null,
         'day_of_week'  => $class['day_of_week'],
         'start_time'   => $class['start_time'],

@@ -13,6 +13,10 @@ $activePage = 'profile';
 require_once __DIR__ . '/includes/header.php';
 
 $user = current_user();
+
+$isTrainer    = ($user['role'] ?? 'member') === 'trainer';
+$trainerSpecs = $isTrainer ? get_trainer_attributes((int)$user['id'], 'specialization') : [];
+$trainerCerts = $isTrainer ? get_trainer_attributes((int)$user['id'], 'certification') : [];
 ?>
 
 <main class="standalone-page">
@@ -68,6 +72,60 @@ $user = current_user();
                     <p id="email-error" class="form-error hidden"></p>
                 </div>
             </div>
+
+            <?php if ($isTrainer): ?>
+                <section class="card-section mt-m">
+                    <header class="card-header">
+                        <h2 class="card-title">Professional Information</h2>
+                    </header>
+                    <div class="card-body">
+                        <label for="bio" class="label">Bio</label>
+                        <textarea id="bio" name="bio" rows="4" class="input profile-input textarea" placeholder="Tell members about your coaching style and experience…" required disabled><?= e($user['bio'] ?? '') ?></textarea>
+
+                        <p class="label mt-m">Specializations</p>
+                        <?php if (empty($trainerSpecs)): ?>
+                            <p class="text-muted" data-readonly>Not specified.</p>
+                        <?php else: ?>
+                            <ul class="profile-list" data-readonly>
+                                <?php foreach ($trainerSpecs as $spec): ?><li><?= e($spec) ?></li><?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                        <div class="repeatable hidden" data-name="specializations">
+                            <div class="repeatable-list">
+                                <?php foreach ($trainerSpecs as $spec): ?>
+                                    <div class="repeatable-row">
+                                        <input type="text" name="specializations[]" class="input profile-input" value="<?= e($spec) ?>" disabled>
+                                        <button type="button" class="btn btn-outline btn-sm repeatable-remove hidden" aria-label="Remove specialization">&times;</button>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm repeatable-add hidden mt-xs">+ Add specialization</button>
+                        </div>
+
+                        <p class="label mt-m">Certifications</p>
+                        <?php if (empty($trainerCerts)): ?>
+                            <p class="text-muted" data-readonly>Not specified.</p>
+                        <?php else: ?>
+                            <ul class="profile-list" data-readonly>
+                                <?php foreach ($trainerCerts as $cert): ?><li><?= e($cert) ?></li><?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                        <div class="repeatable hidden" data-name="certifications">
+                            <div class="repeatable-list">
+                                <?php foreach ($trainerCerts as $cert): ?>
+                                    <div class="repeatable-row">
+                                        <input type="text" name="certifications[]" class="input profile-input" value="<?= e($cert) ?>" disabled>
+                                        <button type="button" class="btn btn-outline btn-sm repeatable-remove hidden" aria-label="Remove certification">&times;</button>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm repeatable-add hidden mt-xs">+ Add certification</button>
+                        </div>
+
+                        <a href="/trainer.php?id=<?= (int)$user['id'] ?>" id="trainer-profile-btn" class="btn btn-outline btn-sm mt-s">View Public Profile</a>
+                    </div>
+                </section>
+            <?php endif; ?>
 
             <section id="password-section" class="hidden mt-m">
                 <header class="card-header">

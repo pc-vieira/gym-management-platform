@@ -8,19 +8,30 @@ PRAGMA foreign_keys = ON;
 -- role: 'member' | 'trainer' | 'admin'
 CREATE TABLE IF NOT EXISTS Users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
-    username      TEXT    NOT NULL UNIQUE,
-    email         TEXT    NOT NULL UNIQUE,
-    password_hash TEXT    NOT NULL,
-    full_name     TEXT    NOT NULL,
-    role          TEXT    NOT NULL DEFAULT 'member'
-                          CHECK(role IN ('member','trainer','admin')),
-    plan          TEXT    NOT NULL DEFAULT 'none'
-                          CHECK(plan IN ('none','starter','pro','elite')),
-    is_active     INTEGER NOT NULL DEFAULT 1,
+    username        TEXT    NOT NULL UNIQUE,
+    email           TEXT    NOT NULL UNIQUE,
+    password_hash   TEXT    NOT NULL,
+    full_name       TEXT    NOT NULL,
+    role            TEXT    NOT NULL DEFAULT 'member'
+                                CHECK(role IN ('member','trainer','admin')),
+    plan            TEXT    NOT NULL DEFAULT 'none'
+                                CHECK(plan IN ('none','starter','pro','elite')),
+    is_active       INTEGER NOT NULL DEFAULT 1,
     created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
     profile_picture TEXT    DEFAULT NULL,
     payment_method  TEXT    DEFAULT NULL,
-    payment_summary TEXT    DEFAULT NULL
+    payment_summary TEXT    DEFAULT NULL,
+    bio             TEXT    DEFAULT NULL
+);
+
+-- Multi-valued trainer attributes (specializations, certifications).
+-- type: 'specialization' | 'certification'
+CREATE TABLE IF NOT EXISTS TrainerAttributes (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    trainer_id INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    type       TEXT    NOT NULL
+                       CHECK(type IN ('specialization','certification')),
+    value      TEXT    NOT NULL
 );
 
 -- category: 'mobility' | 'strength' | 'cardio' | 'functional'
@@ -98,6 +109,43 @@ INSERT OR IGNORE INTO Users (username, email, password_hash, full_name, role) VA
     ('miguel', 'miguel@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
      'Miguel Silva', 'member');
+
+-- Give the test member an active plan so booking/waitlist can be demoed.
+UPDATE Users SET plan = 'elite' WHERE username = 'membro';
+
+-- Public profile bios for the seeded trainers.
+UPDATE Users SET
+    bio = 'Strength and conditioning coach with over a decade on the gym floor. I focus on solid technique, progressive overload, and helping members move pain-free.'
+WHERE username = 'treinador';
+
+UPDATE Users SET
+    bio = 'Mobility and recovery specialist. My sessions blend yoga, breathwork, and functional range training to keep you flexible and resilient.'
+WHERE username = 'coachana';
+
+-- Specializations & certifications (one row per value).
+INSERT OR IGNORE INTO TrainerAttributes (trainer_id, type, value)
+SELECT u.id, 'specialization', v.value
+FROM Users u
+JOIN (SELECT 'Strength Training' AS value UNION ALL SELECT 'Olympic Lifting' UNION ALL SELECT 'Conditioning') v
+WHERE u.username = 'treinador';
+
+INSERT OR IGNORE INTO TrainerAttributes (trainer_id, type, value)
+SELECT u.id, 'certification', v.value
+FROM Users u
+JOIN (SELECT 'NSCA-CSCS' AS value UNION ALL SELECT 'CrossFit Level 2') v
+WHERE u.username = 'treinador';
+
+INSERT OR IGNORE INTO TrainerAttributes (trainer_id, type, value)
+SELECT u.id, 'specialization', v.value
+FROM Users u
+JOIN (SELECT 'Yoga' AS value UNION ALL SELECT 'Mobility' UNION ALL SELECT 'Recovery') v
+WHERE u.username = 'coachana';
+
+INSERT OR IGNORE INTO TrainerAttributes (trainer_id, type, value)
+SELECT u.id, 'certification', v.value
+FROM Users u
+JOIN (SELECT 'RYT-500' AS value UNION ALL SELECT 'FRC Mobility Specialist') v
+WHERE u.username = 'coachana';
 
 INSERT OR IGNORE INTO Classes (name, description, category, level, trainer_id, day_of_week, start_time, duration_min, capacity) VALUES
     ('Yoga Flow', 'Enhance your range of motion and mental focus in this guided session.',

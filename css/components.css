@@ -237,6 +237,18 @@
     color: var(--text);
 }
 
+/* Trainer name link inside a class card — clearly clickable. */
+.trainer-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.trainer-link:hover {
+    color: var(--primary-hover);
+}
+
 
 .card-header {
     display: flex;
@@ -352,6 +364,9 @@
 }
 
 /* ─── Forms ──────────────────────────────────────────────────── */
+.textarea{
+    resize: none;
+}
 .input-group {
     margin-bottom: var(--space-s);
     text-align: left;

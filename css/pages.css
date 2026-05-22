@@ -199,6 +199,48 @@
     padding: 0;
 }
 
+/* A <section> nested inside a card — cancel the global section padding. */
+.card-section {
+    padding: 0;
+}
+
+/* Repeatable input rows (trainer specializations / certifications editor) */
+.repeatable-row {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+    margin-bottom: var(--space-xs);
+}
+
+.repeatable-row .input {
+    flex: 1;
+}
+
+.repeatable-remove {
+    flex-shrink: 0;
+}
+
+/* Read-only single-value field — matches a disabled .profile-input. */
+.field-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Read-only bullet list (specializations / certifications) — used on the
+   public profile and in the profile page's read-only state. */
+ul.profile-list {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-s);
+    color: var(--text);
+}
+
+ul.profile-list li {
+    margin-bottom: 0.35rem;
+}
+
 .profile-photo-container {
     display: flex;
     flex-direction: column;

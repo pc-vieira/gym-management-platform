@@ -62,9 +62,14 @@ function default_class_meta(array $class): array {
     $items = [];
 
     if (array_key_exists('trainer_name', $class)) {
+        $trainerId   = $class['trainer_id'] ?? null;
+        $trainerName = e($class['trainer_name'] ?? 'TBA');
+        $trainerHtml = $trainerId
+            ? '<a class="trainer-link" href="/trainer.php?id=' . (int)$trainerId . '">' . $trainerName . '</a>'
+            : $trainerName;
         $items[] = [
             'label' => 'Trainer',
-            'html'  => 'Trainer: <strong>' . e($class['trainer_name'] ?? 'TBA') . '</strong>',
+            'html'  => 'Trainer: <strong>' . $trainerHtml . '</strong>',
         ];
     }
 

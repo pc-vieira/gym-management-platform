@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../database/database.php';
 function find_active_user_by_identifier(string $identifier): ?array {
     $stmt = getDB()->prepare(
         'SELECT id, username, email, password_hash, full_name, role, plan, profile_picture,
-                payment_method, payment_summary
+                payment_method, payment_summary, bio
          FROM Users
          WHERE (username = :id OR email = :id) AND is_active = 1
          LIMIT 1'
@@ -58,6 +58,35 @@ function get_trainers(): array {
         ->fetchAll();
 }
 
+function get_trainer_profile(int $trainerId): ?array {
+    $stmt = getDB()->prepare(
+        "SELECT id, full_name, profile_picture, bio
+         FROM Users
+         WHERE id = :id
+           AND role = 'trainer'
+           AND is_active = 1
+         LIMIT 1"
+    );
+
+    $stmt->execute([':id' => $trainerId]);
+
+    $trainer = $stmt->fetch();
+
+    return $trainer ?: null;
+}
+
+// Returns a flat list of values for one attribute type ('specialization'|'certification').
+function get_trainer_attributes(int $trainerId, string $type): array {
+    $stmt = getDB()->prepare(
+        'SELECT value FROM TrainerAttributes
+         WHERE trainer_id = :id AND type = :type
+         ORDER BY id'
+    );
+    $stmt->execute([':id' => $trainerId, ':type' => $type]);
+
+    return array_column($stmt->fetchAll(), 'value');
+}
+
 function update_profile_picture(int $userId, string $path): void {
     $stmt = getDB()->prepare('UPDATE Users SET profile_picture = :path WHERE id = :id');
     $stmt->execute([':path' => $path, ':id' => $userId]);
@@ -71,6 +100,34 @@ function update_user_profile(int $userId, string $username, string $fullName, st
         ':e'  => $email,
         ':id' => $userId
     ]);
+}
+
+function update_trainer_bio(int $userId, string $bio): void {
+    $stmt = getDB()->prepare('UPDATE Users SET bio = :bio WHERE id = :id');
+    $stmt->execute([':bio' => $bio, ':id' => $userId]);
+}
+
+// Replaces all values of one attribute type for a trainer. Empty values are skipped.
+function set_trainer_attributes(int $userId, string $type, array $values): void {
+    $db = getDB();
+    $db->beginTransaction();
+    try {
+        $del = $db->prepare('DELETE FROM TrainerAttributes WHERE trainer_id = :id AND type = :type');
+        $del->execute([':id' => $userId, ':type' => $type]);
+
+        $ins = $db->prepare(
+            'INSERT INTO TrainerAttributes (trainer_id, type, value) VALUES (:id, :type, :value)'
+        );
+        foreach ($values as $value) {
+            $value = trim((string)$value);
+            if ($value === '') continue;
+            $ins->execute([':id' => $userId, ':type' => $type, ':value' => $value]);
+        }
+        $db->commit();
+    } catch (PDOException $e) {
+        $db->rollBack();
+        throw $e;
+    }
 }
 
 function update_user_plan(int $userId, string $plan): void {

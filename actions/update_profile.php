@@ -39,6 +39,9 @@ $userId = (int)$user['id'];
 $username = trim($_POST['username'] ?? '');
 $fullName = trim($_POST['full_name'] ?? '');
 $email    = trim($_POST['email'] ?? '');
+$bio      = trim($_POST['bio'] ?? '');
+$specializations = is_array($_POST['specializations'] ?? null) ? $_POST['specializations'] : [];
+$certifications  = is_array($_POST['certifications'] ?? null)  ? $_POST['certifications']  : [];
 
 if ($username === '' || $fullName === '' || $email === '') {
     $fail('All fields are required.');
@@ -46,6 +49,11 @@ if ($username === '' || $fullName === '' || $email === '') {
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $fail('Invalid email address.');
+}
+
+$isTrainer = ($user['role'] ?? '') === 'trainer';
+if ($isTrainer && $bio === '') {
+    $fail('Bio is required.');
 }
 
 // Handle optional photo upload
@@ -123,6 +131,14 @@ if (email_taken_by_other($userId, $email)) {
 
 try {
     update_user_profile($userId, $username, $fullName, $email);
+
+    if ($isTrainer) {
+        update_trainer_bio($userId, $bio);
+        set_trainer_attributes($userId, 'specialization', $specializations);
+        set_trainer_attributes($userId, 'certification', $certifications);
+
+        $_SESSION['user']['bio'] = $bio;
+    }
 
     if ($changingPassword) {
         update_user_password($userId, password_hash($newPassword, PASSWORD_DEFAULT));

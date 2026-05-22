@@ -77,16 +77,21 @@
 
         const enrollAttr = enrollStatus ? ` data-enrollment-status="${enrollStatus}"` : '';
 
+        const trainerName = escHtml(cls.trainer_name ?? 'TBA');
+        const trainerHtml = cls.trainer_id
+            ? `<a class="trainer-link" href="/trainer.php?id=${cls.trainer_id}">${trainerName}</a>`
+            : trainerName;
+
         return `<li><article class="card class-card"${enrollAttr}>
-  <div class="card-header">
+  <header class="card-header">
     <div>
       <span class="badge">${escHtml(ucfirst(cls.category))}</span>
       <h3 class="card-title">${escHtml(cls.name)}</h3>
     </div>
     ${statusBadge}
-  </div>
+  </header>
   <dl class="class-meta">
-    <div class="meta-item"><dt class="sr-only">Trainer</dt><dd>Trainer: <strong>${escHtml(cls.trainer_name ?? 'TBA')}</strong></dd></div>
+    <div class="meta-item"><dt class="sr-only">Trainer</dt><dd>Trainer: <strong>${trainerHtml}</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Level</dt><dd>Level: <strong>${escHtml(ucfirst(cls.level))}</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Duration</dt><dd>Duration: <strong>${escHtml(cls.duration_min)} min</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Spots</dt><dd>Spots: ${spotsInner(cls.enrolled, cls.capacity)}</dd></div>
