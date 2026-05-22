@@ -26,6 +26,7 @@ $filterTrainerId = positive_int_filter($_GET['trainer'] ?? 0);
 // ─── Current user ────────────────────────────────────────────
 $currentUser   = current_user();
 $isMember      = $currentUser && $currentUser['role'] === 'member';
+$memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
 $isTrainer     = $currentUser && $currentUser['role'] === 'trainer';
 
 // ─── Trainers for dropdown ────────────────────────────────────
@@ -213,9 +214,11 @@ require __DIR__ . '/includes/header.php';
                   $statusClass = enrollment_status_class($myStatus);
                   $cardStatus  = $myStatus;
                   $actionHtml  = cancel_action_html($classId);
-              } elseif ($isMember) {
+              } elseif ($isMember && $memberHasPlan) {
                   $actionHtml = enroll_action_html($classId, $isFull);
                   $cardStatus = $isFull ? 'waitlist-available' : '';
+              } elseif ($isMember) {
+                  $actionHtml = '<a href="/payment.php" class="btn btn-outline btn-sm">Get a Plan</a>';
               }
 
               $meta = array_merge(

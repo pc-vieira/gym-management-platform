@@ -93,7 +93,7 @@ require __DIR__ . '/includes/header.php';
             <?php foreach ($plan['perks'] as $perk): ?><li><?= $perk ?></li><?php endforeach; ?>
           </ul>
           <?php if ($isCurrent): ?>
-            <span class="status-badge status-available" style="display:block;text-align:center;margin-top:auto;">Current Plan</span>
+            <span class="status-badge status-available card-plan-status">Current Plan</span>
           <?php elseif (!$isDowngrade): ?>
             <a href="<?= is_logged_in() ? '/payment.php?plan=' . $key : '/auth/register.php' ?>"
                class="btn <?= $featured ? 'btn-primary' : 'btn-outline' ?> btn-full">

@@ -64,10 +64,9 @@ require __DIR__ . '/includes/header.php';
                     <?php endforeach; ?>
                 </ul>
                 <?php if ($isCurrent): ?>
-                    <span class="status-badge status-available" style="display:block;text-align:center;margin-top:auto;">Current Plan</span>
+                    <span class="status-badge status-available card-plan-status">Current Plan</span>
                     <button type="button"
-                            class="btn btn-outline btn-full current-plan-select-btn"
-                            style="margin-top:.5rem;"
+                            class="btn btn-outline btn-full mt-xs current-plan-select-btn"
                             data-plan="<?= $key ?>"
                             data-label="<?= attr($plan['label']) ?>"
                             data-price="<?= attr($plan['price']) ?>">
@@ -87,8 +86,8 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <?php if ($currentPlan !== 'none'): ?>
-    <div class="mt-m" style="text-align:right;">
-        <form action="/actions/cancel_plan.php" method="POST" style="display:inline;">
+    <div class="text-right mt-m">
+        <form action="/actions/cancel_plan.php" method="POST">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-outline btn-sm"
                     onclick="return confirm('Cancel your current plan?')">
@@ -113,7 +112,7 @@ require __DIR__ . '/includes/header.php';
             </span>
         </div>
 
-        <p id="payment-error" class="form-error hidden" style="margin: 0 1.5rem;"></p>
+        <p id="payment-error" class="form-error card-inset-error hidden"></p>
 
         <!-- Downgrade confirmation (no payment needed) -->
         <div id="section-downgrade" class="<?= $isInitialDowngrade ? '' : 'hidden' ?>">
@@ -125,7 +124,7 @@ require __DIR__ . '/includes/header.php';
                 <?php if ($hasSaved): ?>
                 <div class="card-body">
                     <p class="label">Saved Payment Method</p>
-                    <p style="margin:0 0 .75rem;font-size:.9rem;"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
+                    <p class="text-muted"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
                     <button type="button" id="downgrade-change-method-btn" class="btn btn-outline btn-sm">Change method</button>
                 </div>
                 <?php endif; ?>
@@ -149,7 +148,7 @@ require __DIR__ . '/includes/header.php';
                 <!-- Saved payment method -->
                 <div id="saved-method-section" class="card-body">
                     <p class="label">Saved Payment Method</p>
-                    <p style="margin:0 0 .75rem;font-size:.9rem;"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
+                    <p class="text-muted"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
                     <button type="button" id="use-different-btn" class="btn btn-outline btn-sm">Change method</button>
                 </div>
                 <?php endif; ?>
@@ -157,7 +156,7 @@ require __DIR__ . '/includes/header.php';
                 <!-- New payment fields (always in DOM; hidden when saved method is active) -->
                 <div id="new-payment-fields"<?= $hasSaved ? ' class="hidden"' : '' ?>>
                     <?php if ($hasSaved): ?>
-                    <div class="card-body" style="padding-bottom:0;">
+                    <div class="card-body">
                         <button type="button" id="use-saved-btn" class="btn btn-outline btn-sm">← Use saved method</button>
                     </div>
                     <?php endif; ?>
@@ -165,7 +164,7 @@ require __DIR__ . '/includes/header.php';
                         <!-- Payment method toggle -->
                         <div class="input-group">
                             <p class="label">Payment Method</p>
-                            <div style="display:flex;gap:.5rem;">
+                            <div class="btn-row">
                                 <button type="button" class="btn btn-primary btn-sm method-btn" data-method="card">Credit / Debit Card</button>
                                 <button type="button" class="btn btn-outline btn-sm method-btn" data-method="mbway">MBWay</button>
                             </div>
@@ -183,12 +182,12 @@ require __DIR__ . '/includes/header.php';
                                 <input type="text" id="card_number" name="card_number" class="input" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19">
                                 <small class="text-muted">Test fail: 4000 0000 0000 0002</small>
                             </div>
-                            <div style="display:flex;gap:1rem;">
-                                <div class="input-group" style="flex:1;">
+                            <div class="expiry-cvv-row">
+                                <div class="input-group">
                                     <label for="card_expiry" class="label">Expiry</label>
                                     <input type="text" id="card_expiry" name="card_expiry" class="input" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
                                 </div>
-                                <div class="input-group" style="flex:1;">
+                                <div class="input-group">
                                     <label for="card_cvv" class="label">CVV</label>
                                     <input type="text" id="card_cvv" name="card_cvv" class="input" autocomplete="cc-csc" placeholder="123" maxlength="4">
                                 </div>

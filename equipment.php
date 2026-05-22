@@ -64,7 +64,7 @@ require __DIR__ . '/includes/header.php';
     </div>
   </dl>
 
-  <div class="sidebar-layout">
+  <div class="sidebar-layout mt-m">
 
     <!-- Filter Sidebar -->
     <aside class="card sidebar-sticky" aria-label="Equipment filters">

@@ -94,7 +94,7 @@ $user = current_user();
 
             <div class="card-body hidden" id="profile-action-btns">
                 <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>
-                <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm" style="margin-left: 8px;">Cancel</button>
+                <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm ml-xs">Cancel</button>
             </div>
         </form>
 

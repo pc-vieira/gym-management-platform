@@ -13,7 +13,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="standalone-page">
-    <div class="standalone-card-lg card" style="text-align:center;">
+    <div class="standalone-card-lg card text-center">
         <div class="standalone-card-header">
             <span class="badge" id="proc-badge">Payment</span>
             <h1 id="proc-heading">Payment <span>Processing</span></h1>
@@ -21,19 +21,19 @@ require __DIR__ . '/includes/header.php';
         <div class="card-body">
 
             <div id="state-processing">
-                <div class="processing-spinner" style="margin-bottom:1rem;"></div>
+                <div class="processing-spinner"></div>
                 <p class="text-muted" id="processing-msg">Contacting your bank...</p>
             </div>
 
             <div id="state-success" class="hidden">
-                <p style="font-size:2.5rem;color:var(--success);line-height:1;margin-bottom:.75rem;">✓</p>
-                <p style="font-weight:700;margin-bottom:.25rem;" id="success-detail">Plan updated!</p>
-                <p class="text-muted" style="font-size:.85rem;">Redirecting to your profile...</p>
+                <p class="proc-icon text-success">✓</p>
+                <p class="proc-result-title" id="success-detail">Plan updated!</p>
+                <p class="text-muted">Redirecting to your profile...</p>
             </div>
 
             <div id="state-error" class="hidden">
-                <p style="font-size:2.5rem;color:var(--danger);line-height:1;margin-bottom:.75rem;">✗</p>
-                <p style="font-weight:700;color:var(--danger);margin-bottom:1rem;" id="error-msg-el"></p>
+                <p class="proc-icon text-danger">✗</p>
+                <p class="proc-result-title text-danger" id="error-msg-el"></p>
                 <a href="/payment.php" class="btn btn-outline btn-sm">Try again</a>
             </div>
 

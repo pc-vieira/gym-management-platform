@@ -23,7 +23,7 @@ require __DIR__ . '/../includes/header.php';
     <h1>Admin <br/><span>Dashboard</span></h1>
   </header>
 
-  <section>
+  <div class="mt-l">
     <dl class="stats-bar" aria-label="Gym overview">
       <div class="stat-item">
         <dt class="stat-label">Members</dt>
@@ -45,9 +45,9 @@ require __DIR__ . '/../includes/header.php';
         <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>
       </div>
     </dl>
-  </section>
+  </div>
 
-  <section>
+  <div class="mt-l">
     <ul class="grid" role="list">
       <li>
         <article class="card card-centered">
@@ -71,7 +71,7 @@ require __DIR__ . '/../includes/header.php';
         </article>
       </li>
     </ul>
-  </section>
+  </div>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

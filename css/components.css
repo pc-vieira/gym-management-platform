@@ -153,7 +153,6 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: var(--space-m);
-    margin-bottom: var(--space-l);
 }
 
 .stat-item {
@@ -263,6 +262,13 @@
     line-height: 1.6;
     flex: 1;
     margin-bottom: var(--space-s);
+}
+
+/* Current plan badge displayed as a block at the bottom of a plan card */
+.card-plan-status {
+    display: block;
+    text-align: center;
+    margin-top: auto;
 }
 
 /* Status badges */
@@ -410,7 +416,7 @@
     border: 4px solid var(--border);
     border-top-color: var(--primary);
     border-radius: 50%;
-    margin: 0 auto;
+    margin: 0 auto 1rem;
     animation: spin 0.8s linear infinite;
 }
 
@@ -426,21 +432,17 @@
 }
 
 /* ─── Small utilities ────────────────────────────────────────── */
-.text-muted {
-    color: var(--text-muted);
-}
+.text-muted    { color: var(--text-muted); }
+.text-primary  { color: var(--primary); }
+.text-success  { color: var(--success); }
+.text-warning  { color: var(--warning); }
+.text-danger   { color: var(--danger); }
+.text-center   { text-align: center; }
+.text-right    { text-align: right; }
 
-.text-primary {
-    color: var(--primary);
-}
-
-.text-warning {
-    color: var(--warning);
-}
-
-.text-danger {
-    color: var(--danger);
-}
+.mt-xs { margin-top: var(--space-xs); }
+.mt-l  { margin-top: var(--space-l); }
+.ml-xs { margin-left: var(--space-xs); }
 
 .empty-state {
     padding: var(--space-l) 0;
@@ -449,6 +451,13 @@
 
 .inline-form {
     margin: 0;
+}
+
+/* Row of adjacent buttons */
+.btn-row {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
 }
 
 .hidden {
