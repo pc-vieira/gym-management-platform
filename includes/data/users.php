@@ -26,6 +26,18 @@ function username_or_email_exists(string $username, string $email): bool {
     return (bool)$stmt->fetchColumn();
 }
 
+function username_taken_by_other(int $userId, string $username): bool {
+    $stmt = getDB()->prepare('SELECT 1 FROM Users WHERE username = :u AND id != :id LIMIT 1');
+    $stmt->execute([':u' => $username, ':id' => $userId]);
+    return (bool)$stmt->fetchColumn();
+}
+
+function email_taken_by_other(int $userId, string $email): bool {
+    $stmt = getDB()->prepare('SELECT 1 FROM Users WHERE email = :e AND id != :id LIMIT 1');
+    $stmt->execute([':e' => $email, ':id' => $userId]);
+    return (bool)$stmt->fetchColumn();
+}
+
 function create_member_user(string $fullName, string $username, string $email, string $passwordHash): void {
     $stmt = getDB()->prepare(
         'INSERT INTO Users (full_name, username, email, password_hash, role)
@@ -58,4 +70,9 @@ function update_user_profile(int $userId, string $username, string $fullName, st
         ':e'  => $email,
         ':id' => $userId
     ]);
+}
+
+function update_user_password(int $userId, string $newHash): void {
+    $stmt = getDB()->prepare('UPDATE Users SET password_hash = :hash WHERE id = :id');
+    $stmt->execute([':hash' => $newHash, ':id' => $userId]);
 }

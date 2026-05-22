@@ -395,6 +395,10 @@
     margin-top: var(--space-s);
 }
 
+.mt-m {
+    margin-top: var(--space-m);
+}
+
 .btn:focus-visible,
 .input:focus-visible,
 .nav-links a:focus-visible {

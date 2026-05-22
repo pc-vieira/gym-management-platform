@@ -120,6 +120,7 @@ require __DIR__ . '/../includes/header.php';
           class="input <?= isset($errors['password']) ? 'input-error' : '' ?>"
           autocomplete="new-password" required
         />
+        <small class="text-muted">At least 8 characters.</small>
         <?php if (isset($errors['password'])): ?>
           <span class="field-error"><?= e($errors['password']) ?></span>
         <?php endif; ?>
