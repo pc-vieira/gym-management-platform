@@ -14,9 +14,13 @@ CREATE TABLE IF NOT EXISTS Users (
     full_name     TEXT    NOT NULL,
     role          TEXT    NOT NULL DEFAULT 'member'
                           CHECK(role IN ('member','trainer','admin')),
+    plan          TEXT    NOT NULL DEFAULT 'none'
+                          CHECK(plan IN ('none','starter','pro','elite')),
     is_active     INTEGER NOT NULL DEFAULT 1,
     created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
-    profile_picture TEXT    DEFAULT NULL
+    profile_picture TEXT    DEFAULT NULL,
+    payment_method  TEXT    DEFAULT NULL,
+    payment_summary TEXT    DEFAULT NULL
 );
 
 -- category: 'mobility' | 'strength' | 'cardio' | 'functional'

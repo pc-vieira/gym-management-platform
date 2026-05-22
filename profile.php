@@ -98,6 +98,26 @@ $user = current_user();
             </div>
         </form>
 
+        <?php
+            $planLabels = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
+            $planPrices = ['none' => null, 'starter' => '€39/mo', 'pro' => '€59/mo', 'elite' => '€99/mo'];
+            $currentPlan = $user['plan'] ?? 'none';
+        ?>
+        <div class="card-header mt-m">
+            <h2 class="card-title">Membership</h2>
+        </div>
+        <div class="card-body">
+            <?php if ($currentPlan === 'none'): ?>
+                <p class="text-muted">You don't have an active plan.</p>
+            <?php else: ?>
+                <p><strong><?= e($planLabels[$currentPlan]) ?></strong>
+                <span class="text-muted"> — <?= e($planPrices[$currentPlan]) ?></span></p>
+            <?php endif; ?>
+            <a href="/payment.php" class="btn btn-primary btn-sm mt-s">
+                <?= $currentPlan === 'none' ? 'Choose a Plan' : 'Manage Plan' ?>
+            </a>
+        </div>
+
         <div class="standalone-card-footer">
             <a href="/auth/logout.php" class="btn btn-outline btn-sm">Logout</a>
         </div>

@@ -64,6 +64,15 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <!-- Membership -->
+  <?php
+    $homePlans = [
+      'starter' => ['label' => 'Starter',    'price' => '€39', 'perks' => ['Basic Equipment Access', 'Standard Group Classes', 'Locker Room Access'],           'cta' => 'Choose Plan'],
+      'pro'     => ['label' => 'Pro Member', 'price' => '€59', 'perks' => ['All Starter Benefits', 'Advanced Workshop Access', 'Personalised Goals Track'],      'cta' => 'Most Popular'],
+      'elite'   => ['label' => 'Elite Club', 'price' => '€99', 'perks' => ['Unlimited Access 24/7', 'Private Coaching Sessions', 'Premium Wellness Suite'],      'cta' => 'Go Elite'],
+    ];
+    $userPlan = is_logged_in() ? (current_user()['plan'] ?? 'none') : 'none';
+    $homeTiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
+  ?>
   <section class="membership-section" aria-labelledby="membership-heading">
     <div class="container">
       <div class="section-header">
@@ -71,36 +80,27 @@ require __DIR__ . '/includes/header.php';
         <h2 id="membership-heading">Find the right plan<br /><span>for you</span></h2>
       </div>
       <div class="grid">
-        <article class="card card-centered">
-          <h3 class="badge">Starter</h3>
-          <p class="price-text">€39<small>/mo</small></p>
+        <?php foreach ($homePlans as $key => $plan):
+          $isCurrent   = $key === $userPlan;
+          $isDowngrade = ($homeTiers[$key] ?? 0) < ($homeTiers[$userPlan] ?? 0);
+          $featured    = $userPlan === 'none' ? $key === 'pro' : $isCurrent;
+        ?>
+        <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isCurrent ? 'card-selected' : '' ?>">
+          <h3 class="badge"><?= $plan['label'] ?></h3>
+          <p class="price-text"><?= $plan['price'] ?><small>/mo</small></p>
           <ul>
-            <li>Basic Equipment Access</li>
-            <li>Standard Group Classes</li>
-            <li>Locker Room Access</li>
+            <?php foreach ($plan['perks'] as $perk): ?><li><?= $perk ?></li><?php endforeach; ?>
           </ul>
-          <a href="/auth/register.php" class="btn btn-outline btn-full">Choose Plan</a>
+          <?php if ($isCurrent): ?>
+            <span class="status-badge status-available" style="display:block;text-align:center;margin-top:auto;">Current Plan</span>
+          <?php elseif (!$isDowngrade): ?>
+            <a href="<?= is_logged_in() ? '/payment.php?plan=' . $key : '/auth/register.php' ?>"
+               class="btn <?= $featured ? 'btn-primary' : 'btn-outline' ?> btn-full">
+              <?= $userPlan === 'none' ? $plan['cta'] : 'Upgrade' ?>
+            </a>
+          <?php endif; ?>
         </article>
-        <article class="card card-centered card-featured">
-          <h3 class="badge">Pro Member</h3>
-          <p class="price-text">€59<small>/mo</small></p>
-          <ul>
-            <li>All Starter Benefits</li>
-            <li>Advanced Workshop Access</li>
-            <li>Personalised Goals Track</li>
-          </ul>
-          <a href="/auth/register.php" class="btn btn-primary btn-full">Most Popular</a>
-        </article>
-        <article class="card card-centered">
-          <h3 class="badge">Elite Club</h3>
-          <p class="price-text">€99<small>/mo</small></p>
-          <ul>
-            <li>Unlimited Access 24/7</li>
-            <li>Private Coaching Sessions</li>
-            <li>Premium Wellness Suite</li>
-          </ul>
-          <a href="/auth/register.php" class="btn btn-outline btn-full">Go Elite</a>
-        </article>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>

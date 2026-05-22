@@ -34,7 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'email'           => $user['email'],
                 'full_name'       => $user['full_name'],
                 'role'            => $user['role'],
+                'plan'            => $user['plan'] ?? 'none',
                 'profile_picture' => $user['profile_picture'] ?? null,
+                'payment_method'  => $user['payment_method'] ?? null,
+                'payment_summary' => $user['payment_summary'] ?? null,
             ];
 
             flash_set('success', 'Welcome back, ' . $user['full_name'] . '!');

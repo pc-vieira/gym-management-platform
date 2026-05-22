@@ -8,7 +8,8 @@ require_once __DIR__ . '/../../database/database.php';
 
 function find_active_user_by_identifier(string $identifier): ?array {
     $stmt = getDB()->prepare(
-        'SELECT id, username, email, password_hash, full_name, role, profile_picture
+        'SELECT id, username, email, password_hash, full_name, role, plan, profile_picture,
+                payment_method, payment_summary
          FROM Users
          WHERE (username = :id OR email = :id) AND is_active = 1
          LIMIT 1'
@@ -72,7 +73,17 @@ function update_user_profile(int $userId, string $username, string $fullName, st
     ]);
 }
 
+function update_user_plan(int $userId, string $plan): void {
+    $stmt = getDB()->prepare('UPDATE Users SET plan = :plan WHERE id = :id');
+    $stmt->execute([':plan' => $plan, ':id' => $userId]);
+}
+
 function update_user_password(int $userId, string $newHash): void {
     $stmt = getDB()->prepare('UPDATE Users SET password_hash = :hash WHERE id = :id');
     $stmt->execute([':hash' => $newHash, ':id' => $userId]);
+}
+
+function save_payment_method(int $userId, string $method, string $summary): void {
+    $stmt = getDB()->prepare('UPDATE Users SET payment_method = :m, payment_summary = :s WHERE id = :id');
+    $stmt->execute([':m' => $method, ':s' => $summary, ':id' => $userId]);
 }
