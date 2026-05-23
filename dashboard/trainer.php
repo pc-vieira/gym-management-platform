@@ -21,39 +21,42 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="container">
-  <header class="page-header">
-    <span class="badge">Instructor Portal</span>
-    <h1>Welcome, <br/><span><?= e($user['full_name']) ?></span></h1>
-  </header>
+    <header class="page-header">
+        <span class="badge">Instructor Portal</span>
+        <h1>Trainer <br /><span>Dashboard</span></h1>
+    </header>
 
-  <section aria-labelledby="schedule-heading">
-    <h2 id="schedule-heading">
-      Your Assigned Classes
-    </h2>
-
-    <?php if (empty($classes)): ?>
-      <p class="text-muted">You have no classes assigned yet.</p>
-    <?php else: ?>
-      <ul class="grid" role="list">
-        <?php foreach ($classes as $class): ?>
+    <!-- Actions -->
+    <ul class="grid mt-l" role="list">
         <li>
-          <?php
-            $meta = array_merge(
-                default_class_meta($class),
-                class_roster_meta((int)$class['enrolled_count'], (int)$class['capacity'], (int)$class['waitlist_count'])
-            );
-
-            render_class_card($class, [
-                'meta'             => $meta,
-                'show_description' => true,
-                'action_html'      => '<a href="/roster.php?class_id=' . (int)$class['id'] . '" class="btn btn-outline btn-sm">View Roster</a>',
-            ]);
-          ?>
+            <article class="card card-centered">
+                <h2 class="card-title">View Schedule</h2>
+                <p class="card-body">Check your weekly classes and upcoming sessions.</p>
+                <a href="#schedule-heading" class="btn btn-primary btn-full mt-s"> Open Schedule</a>
+            </article>
         </li>
-        <?php endforeach; ?>
-      </ul>
-    <?php endif; ?>
-  </section>
+        <li>
+            <article class="card card-centered">
+                <h2 class="card-title">Physical Assessments</h2>
+                <p class="card-body">Create and manage member fitness evaluations.</p>
+                <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled> Not implemented </button>
+            </article>
+        </li>
+    </ul>
+
+    <!-- Schedule -->
+    <section aria-labelledby="schedule-heading" class="mt-xl">
+        <div class="section-header">
+            <h2 id="schedule-heading">Weekly Schedule</h2>
+        </div>
+        <?php if (empty($classes)): ?>
+            <p class="text-muted">You have no classes assigned yet.</p>
+        <?php else: ?>
+            <?php render_weekly_schedule($classes, [
+                'link_resolver' => fn(array $class): string => '/roster.php?class_id=' . (int)$class['id'],
+            ]); ?>
+        <?php endif; ?>
+    </section>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

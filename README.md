@@ -36,7 +36,7 @@
 - [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and size, and safely stored.
 - [x] **Dynamic UI State:** Forms (like the profile page) toggle between read-only and editable states without page reloads.
 - [x] **Auto-hiding Notifications:** Flash messages automatically fade out and disappear after 3.5 seconds to improve UX.
-- [ ] **Horario Trainers**
+- [x] **Horario Trainers**
 - [ ] **Avaliações físicas**
 - [ ] **Aulas privadas**
 - [x] **Pagina de simulação de pagamento para memberships**

@@ -32,6 +32,46 @@ function get_member_enrollments(int $memberId): array {
     return $enrollments;
 }
 
+function get_member_enrollment_details(int $memberId): array {
+    $stmt = getDB()->prepare(
+        "SELECT ce.class_id,
+                ce.status,
+                CASE
+                    WHEN ce.status = 'waitlist' THEN (
+                        SELECT COUNT(*)
+                        FROM ClassEnrollments earlier
+                        WHERE earlier.class_id = ce.class_id
+                          AND earlier.status = 'waitlist'
+                          AND (
+                              earlier.enrolled_at < ce.enrolled_at
+                              OR (earlier.enrolled_at = ce.enrolled_at AND earlier.id <= ce.id)
+                          )
+                    )
+                    ELSE NULL
+                END AS waitlist_position
+         FROM ClassEnrollments ce
+         WHERE ce.member_id = :member_id"
+    );
+    $stmt->execute([':member_id' => $memberId]);
+
+    $enrollments = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $enrollments[(int)$row['class_id']] = [
+            'status' => $row['status'],
+            'waitlist_position' => $row['waitlist_position'] !== null
+                ? (int)$row['waitlist_position']
+                : null,
+        ];
+    }
+
+    return $enrollments;
+}
+
+function get_member_waitlist_position(int $memberId, int $classId): ?int {
+    $details = get_member_enrollment_details($memberId);
+    return $details[$classId]['waitlist_position'] ?? null;
+}
+
 function get_member_schedule(int $memberId): array {
     $stmt = getDB()->prepare(
         "SELECT c.*,

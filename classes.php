@@ -17,6 +17,7 @@ $activePage      = 'classes';
 $validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
 $validDays   = ['mon','tue','wed','thu','fri','sat','sun'];
 $validLevels = ['beginner','intermediate','advanced'];
+$validEnrollmentStatuses = ['enrolled', 'waitlist'];
 
 $filterType      = valid_filter($_GET['type'] ?? '', $validTypes);
 $filterDay       = valid_filter($_GET['day'] ?? '', $validDays);
@@ -28,13 +29,14 @@ $currentUser   = current_user();
 $isMember      = $currentUser && $currentUser['role'] === 'member';
 $memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
 $isTrainer     = $currentUser && $currentUser['role'] === 'trainer';
+$filterEnrollment = $isMember
+    ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
+    : '';
 
 // ─── Trainers for dropdown ────────────────────────────────────
 $trainers = get_trainers();
 
 // ─── Classes query ────────────────────────────────────────────
-$showMyClasses = $isTrainer && isset($_GET['my_classes']);
-
 $classes = get_active_classes([
     'type'       => $filterType,
     'trainer_id' => $filterTrainerId,
@@ -45,21 +47,17 @@ $classes = get_active_classes([
 // ─── Enrollment counts (all classes) ─────────────────────────
 $enrollCounts = get_enrollment_counts();
 
-// ─── Per-user filters ─────────────────────────────────────────
+// ─── Per-user state ───────────────────────────────────────────
 $myEnrollments = [];
 if ($isMember) {
-    $myEnrollments = get_member_enrollments((int)$currentUser['id']);
+    $myEnrollments = get_member_enrollment_details((int)$currentUser['id']);
 }
 
-// Members: hide already-enrolled by default
-$showEnrolled = $isMember && isset($_GET['show_enrolled']);
-if ($isMember && !$showEnrolled) {
-    $classes = array_filter($classes, fn(array $c) => ($myEnrollments[(int)$c['id']] ?? null) === null);
-}
-
-// Trainers: hide their own classes unless checkbox is on
-if ($isTrainer && !$showMyClasses) {
-    $classes = array_filter($classes, fn(array $c) => (int)$c['trainer_id'] !== (int)$currentUser['id']);
+if ($isMember && $filterEnrollment !== '') {
+    $classes = array_filter($classes, function (array $class) use ($myEnrollments, $filterEnrollment): bool {
+        $classId = (int)$class['id'];
+        return ($myEnrollments[$classId]['status'] ?? null) === $filterEnrollment;
+    });
 }
 
 $dayLabels = day_labels();
@@ -144,24 +142,23 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <?php if ($isMember): ?>
-            <div class="input-group mt-s">
-              <div class="checkbox-group">
+            <div class="input-group">
+              <p class="label" id="enrollment-label">Enrollment</p>
+              <div class="radio-group" role="group" aria-labelledby="enrollment-label">
                 <label>
-                  <input type="checkbox" name="show_enrolled" value="1"
-                    <?= $showEnrolled ? 'checked' : '' ?> />
-                  Show enrolled &amp; waitlisted
+                  <input type="radio" name="enrollment" value=""
+                    <?= $filterEnrollment === '' ? 'checked' : '' ?> />
+                  Any Enrollment
                 </label>
-              </div>
-            </div>
-          <?php endif; ?>
-
-          <?php if ($isTrainer): ?>
-            <div class="input-group mt-s">
-              <div class="checkbox-group">
                 <label>
-                  <input type="checkbox" name="my_classes" value="1"
-                    <?= $showMyClasses ? 'checked' : '' ?> />
-                  Show my classes
+                  <input type="radio" name="enrollment" value="enrolled"
+                    <?= $filterEnrollment === 'enrolled' ? 'checked' : '' ?> />
+                  Enrolled
+                </label>
+                <label>
+                  <input type="radio" name="enrollment" value="waitlist"
+                    <?= $filterEnrollment === 'waitlist' ? 'checked' : '' ?> />
+                  Waitlisted
                 </label>
               </div>
             </div>
@@ -171,11 +168,13 @@ require __DIR__ . '/includes/header.php';
             Apply Filters
           </button>
 
-          <?php if ($filterType || $filterTrainerId || $filterDay || $filterLevel || $showEnrolled || $showMyClasses): ?>
-            <a href="/classes.php" class="btn btn-outline btn-full btn-sm mt-s">
-              Clear Filters
-            </a>
-          <?php endif; ?>
+          <a
+            href="/classes.php"
+            id="class-clear-filters"
+            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterEnrollment) ? '' : ' hidden' ?>"
+          >
+            Clear Filters
+          </a>
         </fieldset>
       </form>
     </aside>
@@ -195,7 +194,8 @@ require __DIR__ . '/includes/header.php';
               $classId  = (int)$class['id'];
               $enrolled = $enrollCounts[$classId] ?? 0;
               $isFull   = $enrolled >= (int)$class['capacity'];
-              $myStatus   = $myEnrollments[$classId] ?? null;
+              $myEnrollment = $myEnrollments[$classId] ?? null;
+              $myStatus = $myEnrollment['status'] ?? null;
               $isOwnClass = $isTrainer && (int)$class['trainer_id'] === (int)$currentUser['id'];
 
               $statusLabel = null;
@@ -225,6 +225,10 @@ require __DIR__ . '/includes/header.php';
                   default_class_meta($class),
                   [class_availability_meta($enrolled, (int)$class['capacity'])]
               );
+
+              if ($myStatus === 'waitlist') {
+                  $meta[] = waitlist_position_meta((int)($myEnrollment['waitlist_position'] ?? 1));
+              }
             ?>
             <li>
               <?php render_class_card($class, [

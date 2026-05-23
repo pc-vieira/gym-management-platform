@@ -32,6 +32,18 @@
         return `<strong>${ratio}</strong>`;
     }
 
+    function hasActiveFilters(form) {
+        return Array.from(new FormData(form).values()).some(value => String(value).trim() !== '');
+    }
+
+    function waitlistPositionMeta(position) {
+        const pos = Math.max(1, Number(position || 1));
+        return `<div class="meta-item" data-meta="waitlist-position">
+            <dt class="sr-only">Waitlist position</dt>
+            <dd>Waitlist position: <strong>${pos}</strong></dd>
+        </div>`;
+    }
+
     // ─── Card builders ────────────────────────────────────────────
 
     function buildEnrollForm(classId, isFull, csrfToken) {
@@ -54,7 +66,7 @@
         </form>`;
     }
 
-    function buildCard(cls, csrfToken, isLoggedIn, isMember) {
+    function buildCard(cls, csrfToken, isLoggedIn, isMember, memberHasPlan) {
         let enrollStatus = '';
         let statusBadge  = '';
         let actionHtml   = '';
@@ -70,9 +82,11 @@
             statusBadge  = `<span class="status-badge ${bc}">${label}</span>`;
             enrollStatus = cls.my_status;
             actionHtml   = buildCancelForm(cls.id, csrfToken);
-        } else if (isMember) {
+        } else if (isMember && memberHasPlan) {
             actionHtml   = buildEnrollForm(cls.id, cls.is_full, csrfToken);
             enrollStatus = cls.is_full ? 'waitlist-available' : '';
+        } else if (isMember) {
+            actionHtml = '<a href="/payment.php" class="btn btn-outline btn-sm">Get a Plan</a>';
         }
 
         const enrollAttr = enrollStatus ? ` data-enrollment-status="${enrollStatus}"` : '';
@@ -94,7 +108,8 @@
     <div class="meta-item"><dt class="sr-only">Trainer</dt><dd>Trainer: <strong>${trainerHtml}</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Level</dt><dd>Level: <strong>${escHtml(ucfirst(cls.level))}</strong></dd></div>
     <div class="meta-item"><dt class="sr-only">Duration</dt><dd>Duration: <strong>${escHtml(cls.duration_min)} min</strong></dd></div>
-    <div class="meta-item"><dt class="sr-only">Spots</dt><dd>Spots: ${spotsInner(cls.enrolled, cls.capacity)}</dd></div>
+    <div class="meta-item" data-meta="spots"><dt class="sr-only">Spots</dt><dd>Spots: ${spotsInner(cls.enrolled, cls.capacity)}</dd></div>
+    ${cls.my_status === 'waitlist' ? waitlistPositionMeta(cls.waitlist_position) : ''}
   </dl>
   <p class="card-body">${escHtml(cls.description)}</p>
   <footer class="card-footer">
@@ -111,6 +126,7 @@
 
     const filterForm  = document.getElementById('class-filter-form');
     const classRegion = document.getElementById('classes-region');
+    const clearFilters = document.getElementById('class-clear-filters');
 
     if (filterForm && classRegion) {
         let timer = null;
@@ -122,15 +138,22 @@
 
         // Filters apply on change — submit button no longer needed
         filterForm.querySelector('button[type="submit"]')?.remove();
+        updateClearFilters();
 
         function applyFilters() {
             const params = new URLSearchParams(new FormData(filterForm));
-            history.replaceState(null, '', `?${params}`);
+            const query = params.toString();
+            history.replaceState(null, '', query ? `?${query}` : location.pathname);
+            updateClearFilters();
 
-            fetch(`/api/classes.php?${params}`)
+            fetch(`/api/classes.php?${query}`)
                 .then(r => r.json())
                 .then(renderGrid)
                 .catch(() => { /* silent fail — page still works without JS */ });
+        }
+
+        function updateClearFilters() {
+            clearFilters?.classList.toggle('hidden', !hasActiveFilters(filterForm));
         }
 
         function renderGrid(data) {
@@ -140,7 +163,7 @@
                 return;
             }
             classRegion.innerHTML = `<ul class="grid" role="list">${
-                data.classes.map(c => buildCard(c, data.csrf_token, data.is_logged_in, data.is_member)).join('')
+                data.classes.map(c => buildCard(c, data.csrf_token, data.is_logged_in, data.is_member, data.member_has_plan)).join('')
             }</ul>`;
         }
     }
@@ -187,29 +210,52 @@
             `<span class="status-badge ${bc}">${label}</span>`);
 
         card.dataset.enrollmentStatus = data.status;
+        syncWaitlistMeta(card, data.waitlist_position);
 
         const footer = card.querySelector('.card-footer');
         footer.querySelector('form')?.remove();
         footer.insertAdjacentHTML('beforeend', buildCancelForm(classId, csrfToken));
 
         updateSpots(card, data.enrolled_count, data.capacity);
+        removeCardIfFilteredOut(card, data.status);
     }
 
     function handleCancelled(card, classId, data, csrfToken) {
         card.querySelector('.card-header .status-badge')?.remove();
         card.removeAttribute('data-enrollment-status');
+        syncWaitlistMeta(card, null);
 
         const footer = card.querySelector('.card-footer');
         footer.querySelector('form')?.remove();
         footer.insertAdjacentHTML('beforeend', buildEnrollForm(classId, data.is_full, csrfToken));
 
         updateSpots(card, data.enrolled_count, data.capacity);
+        removeCardIfFilteredOut(card, null);
     }
 
     function updateSpots(card, enrolled, capacity) {
-        const metaItems = card.querySelectorAll('.meta-item');
-        const last = metaItems[metaItems.length - 1];
-        if (last) last.querySelector('dd').innerHTML = `Spots: ${spotsInner(enrolled, capacity)}`;
+        const spots = card.querySelector('[data-meta="spots"]');
+        if (spots) spots.querySelector('dd').innerHTML = `Spots: ${spotsInner(enrolled, capacity)}`;
+    }
+
+    function syncWaitlistMeta(card, position) {
+        card.querySelector('[data-meta="waitlist-position"]')?.remove();
+        if (!position) return;
+        card.querySelector('.class-meta')?.insertAdjacentHTML('beforeend', waitlistPositionMeta(position));
+    }
+
+    function removeCardIfFilteredOut(card, status) {
+        if (!filterForm || !classRegion) return;
+
+        const activeEnrollment = new FormData(filterForm).get('enrollment');
+        if (!activeEnrollment || status === activeEnrollment) return;
+
+        card.closest('li')?.remove();
+
+        if (!classRegion.querySelector('.class-card')) {
+            classRegion.innerHTML =
+                '<p class="empty-state">No classes match your filters. <a href="/classes.php">Clear filters</a></p>';
+        }
     }
 
     // ─── Flash message ────────────────────────────────────────────

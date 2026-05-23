@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const form            = document.getElementById('profile-info-form');
     const previewContainer = document.getElementById('photo-preview-container');
     const passwordSection = document.getElementById('password-section');
+    const membershipCard = document.getElementById('membership-card');
 
     const initialPhotoHTML       = previewContainer.innerHTML;
     const initialRemoveBtnDisabled = removeBtn.disabled;
@@ -22,12 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     repeatables.forEach(r => repeatSnapshots.set(r, r.querySelector('.repeatable-list').innerHTML));
 
     function setProfileEditing(on) {
+        form.classList.toggle('profile-editing', on);
         form.querySelectorAll('.profile-input').forEach(i => { i.disabled = !on; });
         form.querySelectorAll('.repeatable-add, .repeatable-remove')
             .forEach(b => b.classList.toggle('hidden', !on));
         // Swap read-only bullet lists for the input editors (and back).
         form.querySelectorAll('.repeatable').forEach(r => r.classList.toggle('hidden', !on));
         form.querySelectorAll('[data-readonly]').forEach(el => el.classList.toggle('hidden', on));
+        form.querySelectorAll('[data-editable]').forEach(el => el.classList.toggle('hidden', !on));
     }
 
     function addRepeatableRow(rep) {
@@ -60,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         editBtn.classList.add('hidden');
         trainerprofileBtn?.classList.add('hidden');
         document.getElementById('username').focus();
+        membershipCard?.classList.add('hidden');
     });
 
     cancelBtn.addEventListener('click', () => {
@@ -74,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         passwordSection.classList.add('hidden');
         editBtn.classList.remove('hidden');
         trainerprofileBtn?.classList.remove('hidden');
+        membershipCard?.classList.remove('hidden');
     });
 
     photoInput.addEventListener('change', function () {

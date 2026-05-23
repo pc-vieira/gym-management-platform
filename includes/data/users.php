@@ -60,7 +60,7 @@ function get_trainers(): array {
 
 function get_trainer_profile(int $trainerId): ?array {
     $stmt = getDB()->prepare(
-        "SELECT id, full_name, profile_picture, bio
+        "SELECT id, full_name, username, email, profile_picture, bio
          FROM Users
          WHERE id = :id
            AND role = 'trainer'

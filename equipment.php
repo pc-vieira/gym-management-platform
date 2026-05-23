@@ -126,11 +126,13 @@ require __DIR__ . '/includes/header.php';
             Apply Filters
           </button>
 
-          <?php if ($filterCategory || $filterStatus || $filterSearch): ?>
-            <a href="/equipment.php" class="btn btn-outline btn-full btn-sm mt-s">
-              Clear Filters
-            </a>
-          <?php endif; ?>
+          <a
+            href="/equipment.php"
+            id="equipment-clear-filters"
+            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterCategory || $filterStatus || $filterSearch) ? '' : ' hidden' ?>"
+          >
+            Clear Filters
+          </a>
         </fieldset>
       </form>
     </aside>

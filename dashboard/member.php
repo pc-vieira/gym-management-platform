@@ -19,8 +19,6 @@ $tier  = $tiers[$plan] ?? 0;
 $planLabels = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
 
 $enrollments  = $tier >= 1 ? get_member_schedule((int)$user['id']) : [];
-$enrollCounts = $tier >= 1 ? get_enrollment_counts() : [];
-
 $enrolledCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'enrolled'));
 $waitlistCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'waitlist'));
 
@@ -98,30 +96,12 @@ require __DIR__ . '/../includes/header.php';
         <a href="/classes.php" class="text-primary">Browse the schedule</a>.
       </p>
     <?php else: ?>
-      <ul class="grid" role="list">
-        <?php foreach ($enrollments as $class):
-          $enrolled = $enrollCounts[(int)$class['id']] ?? 0;
-          $meta     = default_class_meta($class);
-          $meta[]   = class_availability_meta($enrolled, (int)$class['capacity']);
-
-          if ($class['enroll_status'] === 'waitlist') {
-              $meta[] = waitlist_position_meta((int)($class['waitlist_position'] ?? 1));
-          }
-
-          $actionHtml = cancel_action_html((int)$class['id']);
-        ?>
-        <li>
-          <?php render_class_card($class, [
-              'status_label'      => enrollment_status_label($class['enroll_status']),
-              'status_class'      => enrollment_status_class($class['enroll_status']),
-              'meta'              => $meta,
-              'show_description'  => true,
-              'action_html'       => $actionHtml,
-              'enrollment_status' => $class['enroll_status'],
-          ]); ?>
-        </li>
-        <?php endforeach; ?>
-      </ul>
+      <?php render_weekly_schedule($enrollments, [
+          'link_resolver' => fn(array $class): string => '/classes.php?' . http_build_query([
+              'enrollment' => (string)$class['enroll_status'],
+          ]),
+          'status_resolver' => fn(array $class): string => (string)$class['enroll_status'],
+      ]); ?>
     <?php endif; ?>
   </section>
   <?php endif; ?>

@@ -58,6 +58,106 @@ function render_class_card(array $class, array $options = []): void {
     <?php
 }
 
+function weekly_schedule_days(): array {
+    return [
+        'mon' => ['label' => 'Mon', 'column' => 2],
+        'tue' => ['label' => 'Tue', 'column' => 3],
+        'wed' => ['label' => 'Wed', 'column' => 4],
+        'thu' => ['label' => 'Thu', 'column' => 5],
+        'fri' => ['label' => 'Fri', 'column' => 6],
+        'sat' => ['label' => 'Sat', 'column' => 7],
+        'sun' => ['label' => 'Sun', 'column' => 8],
+    ];
+}
+
+function render_weekly_schedule(array $classes, array $options = []): void {
+    $days = weekly_schedule_days();
+    $startHour = (int)($options['start_hour'] ?? 6);
+    $endHour = (int)($options['end_hour'] ?? 22);
+    $compact = !empty($options['compact']);
+    $linkResolver = $options['link_resolver'] ?? null;
+    $statusResolver = $options['status_resolver'] ?? null;
+    ?>
+    <div class="schedule-wrapper<?= $compact ? ' schedule-wrapper--compact' : '' ?>">
+      <div class="schedule-grid<?= $compact ? ' schedule-grid--compact' : '' ?>">
+        <div class="schedule-corner"></div>
+
+        <?php foreach ($days as $day): ?>
+          <div class="schedule-day-header"><?= e($day['label']) ?></div>
+        <?php endforeach; ?>
+
+        <?php for ($hour = $startHour; $hour <= $endHour; $hour++): ?>
+          <?php
+          $displayHour = $hour % 12 ?: 12;
+          $period = $hour >= 12 ? 'PM' : 'AM';
+          ?>
+          <div
+            class="schedule-time-label"
+            style="grid-row: <?= ($hour - $startHour) * 2 + 2 ?> / span 2;"
+          >
+            <?= $displayHour . ':00 ' . $period ?>
+          </div>
+        <?php endfor; ?>
+
+        <?php for ($hour = $startHour; $hour <= $endHour; $hour++): ?>
+          <div
+            class="schedule-row-line"
+            style="grid-row: <?= ($hour - $startHour) * 2 + 2 ?>;"
+          ></div>
+        <?php endfor; ?>
+
+        <?php foreach ($classes as $class): ?>
+          <?php
+          if (!isset($days[$class['day_of_week']])) {
+              continue;
+          }
+
+          $hour = (int)substr($class['start_time'], 0, 2);
+          $minute = (int)substr($class['start_time'], 3, 2);
+          $rowStart = (($hour - $startHour) * 2) + ($minute >= 30 ? 3 : 2);
+          $durationBlocks = max(2, (int)ceil(((int)$class['duration_min']) / 30));
+          $column = $days[$class['day_of_week']]['column'];
+          $href = is_callable($linkResolver) ? (string)$linkResolver($class) : '/classes.php';
+          $status = is_callable($statusResolver) ? (string)$statusResolver($class) : '';
+          $details = trim(
+              $class['name'] . ' • '
+              . category_label($class['category'] ?? '') . ' • '
+              . category_label($class['level'] ?? '') . ' • '
+              . (int)$class['duration_min'] . ' min',
+              " •"
+          );
+          ?>
+          <a
+            href="<?= attr($href) ?>"
+            class="schedule-class<?= $status !== '' ? ' schedule-class--' . attr($status) : '' ?>"
+            title="<?= e($details) ?>"
+            style="grid-column: <?= $column ?>; grid-row: <?= $rowStart ?> / span <?= $durationBlocks ?>;"
+          >
+            <div class="schedule-class-top">
+              <span class="schedule-class-time"><?= e(format_class_time($class['start_time'])) ?></span>
+              <span class="schedule-class-duration">· <?= (int)$class['duration_min'] ?>m</span>
+            </div>
+
+            <h3 class="schedule-class-title"><?= e($class['name']) ?></h3>
+
+            <p class="schedule-class-category">
+              <?= e(category_label($class['category'] ?? '')) ?>
+              <?php if ($status !== ''): ?>
+                <span>
+                  <?= e(enrollment_status_label($status)) ?>
+                  <?php if ($status === 'waitlist' && isset($class['waitlist_position'])): ?>
+                    #<?= (int)$class['waitlist_position'] ?>
+                  <?php endif; ?>
+                </span>
+              <?php endif; ?>
+            </p>
+          </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php
+}
+
 function default_class_meta(array $class): array {
     $items = [];
 

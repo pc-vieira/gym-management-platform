@@ -12,6 +12,7 @@ header('Content-Type: application/json');
 $validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
 $validDays   = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 $validLevels = ['beginner', 'intermediate', 'advanced'];
+$validEnrollmentStatuses = ['enrolled', 'waitlist'];
 
 $filters = [
     'type'       => valid_filter($_GET['type'] ?? '', $validTypes),
@@ -23,31 +24,29 @@ $filters = [
 $currentUser = current_user();
 $isMember    = $currentUser && $currentUser['role'] === 'member';
 $isTrainer   = $currentUser && $currentUser['role'] === 'trainer';
-
-$showMyClasses = $isTrainer && isset($_GET['my_classes']);
+$memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
+$filterEnrollment = $isMember
+    ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
+    : '';
 
 $classes      = get_active_classes($filters);
 $enrollCounts = get_enrollment_counts();
 
 $myEnrollments = [];
 if ($isMember) {
-    $myEnrollments = get_member_enrollments((int)$currentUser['id']);
+    $myEnrollments = get_member_enrollment_details((int)$currentUser['id']);
 }
-
-$showEnrolled = $isMember && isset($_GET['show_enrolled']);
 
 $output = [];
 foreach ($classes as $class) {
     $classId  = (int)$class['id'];
     $enrolled = $enrollCounts[$classId] ?? 0;
     $isFull   = $enrolled >= (int)$class['capacity'];
-    $myStatus = $myEnrollments[$classId] ?? null;
+    $myEnrollment = $myEnrollments[$classId] ?? null;
+    $myStatus = $myEnrollment['status'] ?? null;
     $isOwn    = $isTrainer && (int)$class['trainer_id'] === (int)($currentUser['id'] ?? 0);
 
-    if ($isMember && !$showEnrolled && $myStatus !== null) {
-        continue;
-    }
-    if ($isTrainer && !$showMyClasses && $isOwn) {
+    if ($filterEnrollment !== '' && $myStatus !== $filterEnrollment) {
         continue;
     }
 
@@ -66,6 +65,7 @@ foreach ($classes as $class) {
         'enrolled'     => $enrolled,
         'is_full'      => $isFull,
         'my_status'    => $myStatus,
+        'waitlist_position' => $myEnrollment['waitlist_position'] ?? null,
         'is_own_class' => $isOwn,
     ];
 }
@@ -74,5 +74,6 @@ echo json_encode([
     'classes'      => $output,
     'csrf_token'   => csrf_token(),
     'is_member'    => $isMember,
+    'member_has_plan' => $memberHasPlan,
     'is_logged_in' => is_logged_in(),
 ]);

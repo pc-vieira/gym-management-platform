@@ -54,6 +54,9 @@ try {
         echo json_encode([
             'success'        => true,
             'status'         => $result['status'],
+            'waitlist_position' => $result['status'] === 'waitlist'
+                ? get_member_waitlist_position($userId, $classId)
+                : null,
             'enrolled_count' => (int)$info['enrolled'],
             'capacity'       => (int)$info['capacity'],
             'is_full'        => (int)$info['enrolled'] >= (int)$info['capacity'],

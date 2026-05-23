@@ -133,12 +133,6 @@
 }
 
 /* ─── Equipment Page ─────────────────────────────────────────── */
-.page-subtitle {
-    color: var(--text-muted);
-    font-size: 1rem;
-    margin-top: calc(-1 * var(--space-s));
-    max-width: 560px;
-}
 
 /* Zone sections — neutralize the global section padding, keep margin only */
 .equipment-zone {
@@ -180,28 +174,85 @@
 }
 
 /* ─── Profile Editable Fields ────────────────────────────────── */
+/* When enabled, .profile-input inherits .input's box look from components.css.
+   The disabled state strips the chrome so the value reads as plain text. */
+.profile-input:not(:disabled) {
+    min-height: 44px;
+}
+
 .profile-input:disabled {
     background: transparent;
     border-color: transparent;
-    padding-left: 0;
-    padding-top: 0;
-    padding-bottom: 0;
     color: var(--text);
     opacity: 1;
     cursor: default;
     font-weight: 600;
     font-size: 1.1rem;
-}
-/* ─── Profile Page ───────────────────────────────────────────── */
-/* Password area is a <section>; cancel the global section padding (spacing
-   comes from its .mt-m margin and the inner card-body). */
-#password-section {
     padding: 0;
 }
 
-/* A <section> nested inside a card — cancel the global section padding. */
-.card-section {
-    padding: 0;
+.profile-photo-input::file-selector-button {
+    margin-right: var(--space-xs);
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.profile-photo-input::file-selector-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+/* ─── Profile Page Layout ────────────────────────────────────── */
+.profile-layout {
+    width: min(1200px, 95vw);
+    margin-inline: auto;
+}
+
+.profile-layout .standalone-card-header {
+    margin-bottom: var(--space-xs);
+    padding-bottom: var(--space-s);
+}
+
+.profile-top {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: var(--space-m);
+}
+
+.profile-sidebar,
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.profile-attr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+}
+
+/* Centered identity block (photo + form) */
+.profile-photo-container,
+.profile-photo-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+}
+
+.profile-photo-input {
+    max-width: 250px;
+    padding: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 /* Repeatable input rows (trainer specializations / certifications editor) */
@@ -214,87 +265,18 @@
 
 .repeatable-row .input {
     flex: 1;
+    min-width: 0;
 }
 
 .repeatable-remove {
     flex-shrink: 0;
 }
 
-/* Read-only single-value field — matches a disabled .profile-input. */
-.field-value {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text);
-    margin: 0;
-}
-
-/* Read-only bullet list (specializations / certifications) — used on the
-   public profile and in the profile page's read-only state. */
-ul.profile-list {
-    list-style: disc;
-    padding-left: 1.25rem;
-    margin-bottom: var(--space-s);
-    color: var(--text);
-}
-
-ul.profile-list li {
-    margin-bottom: 0.35rem;
-}
-
-.profile-photo-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-bottom: 0;
-}
-
-.profile-photo {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: rgba(var(--primary-rgb), 0.1);
-    border: 2px solid var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.profile-photo-placeholder {
-    font-size: 3rem;
-    color: var(--primary);
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-}
-
-.profile-photo--sm {
-    width: 40px;
-    height: 40px;
-    border-color: var(--border);
-    border-width: 1px;
-    flex-shrink: 0;
-}
-
-.profile-photo--sm .profile-photo-placeholder { font-size: 1rem; }
-
-.profile-photo-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-s);
-}
-
-.profile-photo-input {
-    padding: 0.5rem;
-    font-size: 0.8rem;
-    max-width: 250px;
+@media (max-width: 1100px) {
+    .profile-top,
+    .profile-attr-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ─── Payment Page ───────────────────────────────────────────── */

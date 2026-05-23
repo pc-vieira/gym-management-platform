@@ -29,6 +29,10 @@
         return '🔧';
     }
 
+    function hasActiveFilters(form) {
+        return Array.from(new FormData(form).values()).some(value => String(value).trim() !== '');
+    }
+
     // ─── Card / zone builders ─────────────────────────────────────
 
     function buildCard(item) {
@@ -75,6 +79,7 @@
 
     const filterForm      = document.getElementById('equipment-filter-form');
     const equipmentRegion = document.getElementById('equipment-region');
+    const clearFilters    = document.getElementById('equipment-clear-filters');
 
     if (!filterForm || !equipmentRegion) return;
 
@@ -94,15 +99,22 @@
     });
 
     filterForm.querySelector('button[type="submit"]')?.remove();
+    updateClearFilters();
 
     function applyFilters() {
         const params = new URLSearchParams(new FormData(filterForm));
-        history.replaceState(null, '', `?${params}`);
+        const query = params.toString();
+        history.replaceState(null, '', query ? `?${query}` : location.pathname);
+        updateClearFilters();
 
-        fetch(`/api/equipment.php?${params}`)
+        fetch(`/api/equipment.php?${query}`)
             .then(r => r.json())
             .then(renderEquipment)
             .catch(() => { /* silent fail */ });
+    }
+
+    function updateClearFilters() {
+        clearFilters?.classList.toggle('hidden', !hasActiveFilters(filterForm));
     }
 
     function renderEquipment(data) {
