@@ -382,7 +382,9 @@
                     .then(data => {
                         if (data.success && data.my_review) {
                             if (modalWriteTitle) modalWriteTitle.innerHTML = `Update Review for <br/><span>${escHtml(className)}</span>`;
-                            const radio = addReviewForm.querySelector(`input[name="rating"][value="${data.my_review.rating}"]`);
+                            const ratingVal = parseFloat(data.my_review.rating);
+                            const radio = addReviewForm.querySelector(`input[name="rating"][value="${ratingVal}"]`) || 
+                                          addReviewForm.querySelector(`input[name="rating"][value="${ratingVal.toFixed(1)}"]`);
                             if (radio) radio.checked = true;
                             const commentText = addReviewForm.querySelector('textarea[name="comment"]');
                             if (commentText) commentText.value = data.my_review.comment || '';

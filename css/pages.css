@@ -471,17 +471,30 @@
 
 /* Star Rating Input (Write review) */
 .star-rating-input {
-    display: flex;
+    display: inline-flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
-    gap: var(--space-xs);
-    font-size: 2rem;
+    font-size: 2.2rem;
 }
 
 .star-rating-input label {
+    display: inline-block;
+    position: relative;
+    width: 0.5em;
+    overflow: hidden;
     color: rgba(255, 255, 255, 0.2);
     cursor: pointer;
     transition: var(--transition);
+    line-height: 1;
+}
+
+.star-rating-input label.full {
+    margin-right: 6px;
+}
+
+.star-rating-input label.full .inner {
+    margin-left: -0.5em;
+    display: block;
 }
 
 .star-rating-input input:checked ~ label,

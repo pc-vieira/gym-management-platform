@@ -32,7 +32,7 @@ function get_class_rating_summary(int $classId): array {
     ];
 }
 
-function add_class_review(int $memberId, int $classId, int $rating, string $comment): void {
+function add_class_review(int $memberId, int $classId, float $rating, string $comment): void {
     $stmt = getDB()->prepare(
         "INSERT INTO ClassReviews (member_id, class_id, rating, comment)
          VALUES (?, ?, ?, ?)

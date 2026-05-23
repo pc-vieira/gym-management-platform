@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 csrf_verify();
 
 $classId = (int)($_POST['class_id'] ?? 0);
-$rating  = (int)($_POST['rating'] ?? 0);
+$rating  = (float)($_POST['rating'] ?? 0.0);
 $comment = trim($_POST['comment'] ?? '');
 $userId  = (int)current_user()['id'];
 
@@ -31,8 +31,8 @@ if (!str_starts_with($redirectTo, '/')) {
     $redirectTo = '/classes.php';
 }
 
-if ($classId <= 0 || $rating < 1 || $rating > 5) {
-    flash_set('error', 'Please select a valid rating (1-5 stars).');
+if ($classId <= 0 || $rating < 0.5 || $rating > 5.0) {
+    flash_set('error', 'Please select a valid rating (0.5 to 5 stars).');
     redirect($redirectTo);
 }
 

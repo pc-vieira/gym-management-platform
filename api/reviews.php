@@ -34,7 +34,7 @@ try {
     foreach ($reviews as $rev) {
         $formattedReviews[] = [
             'id' => (int)$rev['id'],
-            'rating' => (int)$rev['rating'],
+            'rating' => (float)$rev['rating'],
             'comment' => $rev['comment'] ?? '',
             'created_at' => date('d M Y H:i', strtotime($rev['created_at'])),
             'full_name' => $rev['full_name'],

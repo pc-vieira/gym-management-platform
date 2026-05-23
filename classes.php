@@ -275,11 +275,35 @@ require __DIR__ . '/includes/header.php';
           <div class="input-group">
             <span class="label">Your Rating</span>
             <div class="star-rating-input">
-              <input type="radio" id="star5" name="rating" value="5" required class="sr-only"><label for="star5" title="5 stars">★</label>
-              <input type="radio" id="star4" name="rating" value="4" class="sr-only"><label for="star4" title="4 stars">★</label>
-              <input type="radio" id="star3" name="rating" value="3" class="sr-only"><label for="star3" title="3 stars">★</label>
-              <input type="radio" id="star2" name="rating" value="2" class="sr-only"><label for="star2" title="2 stars">★</label>
-              <input type="radio" id="star1" name="rating" value="1" class="sr-only"><label for="star1" title="1 star">★</label>
+              <!-- Star 5 -->
+              <input type="radio" id="star5" name="rating" value="5" required class="sr-only">
+              <label for="star5" title="5 stars" class="full"><span class="inner">★</span></label>
+              <input type="radio" id="star4_5" name="rating" value="4.5" class="sr-only">
+              <label for="star4_5" title="4.5 stars" class="half">★</label>
+              
+              <!-- Star 4 -->
+              <input type="radio" id="star4" name="rating" value="4" class="sr-only">
+              <label for="star4" title="4 stars" class="full"><span class="inner">★</span></label>
+              <input type="radio" id="star3_5" name="rating" value="3.5" class="sr-only">
+              <label for="star3_5" title="3.5 stars" class="half">★</label>
+              
+              <!-- Star 3 -->
+              <input type="radio" id="star3" name="rating" value="3" class="sr-only">
+              <label for="star3" title="3 stars" class="full"><span class="inner">★</span></label>
+              <input type="radio" id="star2_5" name="rating" value="2.5" class="sr-only">
+              <label for="star2_5" title="2.5 stars" class="half">★</label>
+              
+              <!-- Star 2 -->
+              <input type="radio" id="star2" name="rating" value="2" class="sr-only">
+              <label for="star2" title="2 stars" class="full"><span class="inner">★</span></label>
+              <input type="radio" id="star1_5" name="rating" value="1.5" class="sr-only">
+              <label for="star1_5" title="1.5 stars" class="half">★</label>
+              
+              <!-- Star 1 -->
+              <input type="radio" id="star1" name="rating" value="1" class="sr-only">
+              <label for="star1" title="1 star" class="full"><span class="inner">★</span></label>
+              <input type="radio" id="star0_5" name="rating" value="0.5" class="sr-only">
+              <label for="star0_5" title="0.5 star" class="half">★</label>
             </div>
           </div>
 

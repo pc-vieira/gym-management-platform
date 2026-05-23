@@ -235,7 +235,7 @@ CREATE TABLE IF NOT EXISTS ClassReviews (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     class_id   INTEGER NOT NULL REFERENCES Classes(id) ON DELETE CASCADE,
     member_id  INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
-    rating     INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+    rating     REAL NOT NULL CHECK(rating >= 0.5 AND rating <= 5.0),
     comment    TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE(class_id, member_id)
