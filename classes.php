@@ -243,10 +243,59 @@ require __DIR__ . '/includes/header.php';
             <?php endforeach; ?>
           </ul>
         <?php endif; ?>
+  <!-- ─── Modals ────────────────────────────────────────────────── -->
+  <!-- View Reviews Modal -->
+  <div id="reviews-view-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3 id="modal-reviews-title" class="card-title">Class Reviews</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div id="reviews-list-container">
+          <!-- Reviews list will be injected here by JS -->
+        </div>
       </div>
-    </section>
+    </div>
   </div>
+
+  <!-- Add Review Modal -->
+  <div id="add-review-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3 id="modal-write-title" class="card-title">Write a Review</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </header>
+      <div class="modal-body">
+        <form id="add-review-form" action="/actions/add_review.php" method="POST" class="form">
+          <?= csrf_field() ?>
+          <input type="hidden" name="class_id" id="review-class-id">
+          <input type="hidden" name="redirect_to" value="/classes.php">
+          
+          <div class="input-group">
+            <span class="label">Your Rating</span>
+            <div class="star-rating-input">
+              <input type="radio" id="star5" name="rating" value="5" required class="sr-only"><label for="star5" title="5 stars">★</label>
+              <input type="radio" id="star4" name="rating" value="4" class="sr-only"><label for="star4" title="4 stars">★</label>
+              <input type="radio" id="star3" name="rating" value="3" class="sr-only"><label for="star3" title="3 stars">★</label>
+              <input type="radio" id="star2" name="rating" value="2" class="sr-only"><label for="star2" title="2 stars">★</label>
+              <input type="radio" id="star1" name="rating" value="1" class="sr-only"><label for="star1" title="1 star">★</label>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="review-comment" class="label">Comment (optional)</label>
+            <textarea name="comment" id="review-comment" class="input textarea" rows="4" placeholder="Tell others about your experience in this class..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full mt-s">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <script src="/js/classes.js"></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>
+

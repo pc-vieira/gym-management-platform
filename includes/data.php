@@ -9,3 +9,7 @@ require_once __DIR__ . '/data/classes.php';
 require_once __DIR__ . '/data/enrollments.php';
 require_once __DIR__ . '/data/equipment.php';
 require_once __DIR__ . '/data/admin.php';
+require_once __DIR__ . '/data/reviews.php';
+require_once __DIR__ . '/data/assessments.php';
+require_once __DIR__ . '/data/private_bookings.php';
+

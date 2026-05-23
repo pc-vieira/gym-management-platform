@@ -7,6 +7,25 @@ declare(strict_types=1);
 require_once __DIR__ . '/sanitize.php';
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/data.php';
+
+function render_star_rating(float $rating): string {
+    $html = '<div class="star-rating" aria-label="Rating: ' . number_format($rating, 1) . ' out of 5 stars">';
+    for ($i = 1; $i <= 5; $i++) {
+        if ($rating >= $i) {
+            $html .= '<span class="star star--full" style="color: #ffb400;">★</span>';
+        } elseif ($rating > ($i - 1) && $rating < $i) {
+            $percent = (int)round(($rating - ($i - 1)) * 100);
+            $html .= '<span class="star star--half" style="position: relative; display: inline-block; color: var(--text-muted);">'
+                  . '<span style="position: absolute; top: 0; left: 0; width: ' . $percent . '%; overflow: hidden; color: #ffb400;">★</span>☆'
+                  . '</span>';
+        } else {
+            $html .= '<span class="star star--empty" style="color: var(--text-muted);">☆</span>';
+        }
+    }
+    $html .= '</div>';
+    return $html;
+}
 
 function render_class_card(array $class, array $options = []): void {
     $statusLabel = $options['status_label'] ?? null;
@@ -24,6 +43,18 @@ function render_class_card(array $class, array $options = []): void {
         <div>
           <span class="badge"><?= e(category_label($class['category'])) ?></span>
           <h3 class="card-title"><?= e($class['name']) ?></h3>
+          <?php
+            $ratingSummary = get_class_rating_summary((int)$class['id']);
+            if ($ratingSummary['review_count'] > 0):
+          ?>
+            <div class="class-rating-summary" data-class-id="<?= (int)$class['id'] ?>">
+              <?= render_star_rating($ratingSummary['avg_rating']) ?>
+              <span class="rating-text">
+                <?= number_format($ratingSummary['avg_rating'], 1) ?> 
+                (<a href="#" class="view-reviews-link" data-class-id="<?= (int)$class['id'] ?>"><?= $ratingSummary['review_count'] ?> <?= $ratingSummary['review_count'] === 1 ? 'review' : 'reviews' ?></a>)
+              </span>
+            </div>
+          <?php endif; ?>
         </div>
         <?php if ($statusLabel): ?>
           <span class="status-badge <?= e($statusClass) ?>">
@@ -31,6 +62,7 @@ function render_class_card(array $class, array $options = []): void {
           </span>
         <?php endif; ?>
       </header>
+
 
       <?php if (!empty($metaItems)): ?>
         <dl class="class-meta">
@@ -52,8 +84,19 @@ function render_class_card(array $class, array $options = []): void {
           <span class="day-label"><?= e(day_label($class['day_of_week'])) ?></span>
           <time datetime="<?= attr($class['start_time']) ?>"><?= e(format_class_time($class['start_time'])) ?></time>
         </div>
-        <?= $actionHtml ?>
+        <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
+          <?php
+            $currentUser = current_user();
+            if ($currentUser && $currentUser['role'] === 'member' && ($enrollmentStatus === 'enrolled' || $enrollmentStatus === 'waitlist')) {
+                if (member_can_review((int)$currentUser['id'], (int)$class['id'])) {
+                    echo '<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="' . (int)$class['id'] . '" data-class-name="' . attr($class['name']) . '">Review</button>';
+                }
+            }
+          ?>
+          <?= $actionHtml ?>
+        </div>
       </footer>
+
     </article>
     <?php
 }

@@ -1,0 +1,41 @@
+<?php
+// includes/data/assessments.php
+// Physical assessments queries
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../database/database.php';
+
+function get_member_assessments(int $memberId): array {
+    $stmt = getDB()->prepare(
+        "SELECT pa.*, u.full_name as trainer_name
+         FROM PhysicalAssessments pa
+         LEFT JOIN Users u ON pa.trainer_id = u.id
+         WHERE pa.member_id = ?
+         ORDER BY pa.assessment_date DESC, pa.id DESC"
+    );
+    $stmt->execute([$memberId]);
+    return $stmt->fetchAll();
+}
+
+function add_physical_assessment(int $memberId, int $trainerId, float $weight, float $bodyFat, float $muscleMass, float $height, ?string $notes): void {
+    $stmt = getDB()->prepare(
+        "INSERT INTO PhysicalAssessments (member_id, trainer_id, weight, body_fat_percent, muscle_mass, height, notes)
+         VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+    $stmt->execute([$memberId, $trainerId, $weight, $bodyFat, $muscleMass, $height, $notes ? trim($notes) : null]);
+}
+
+function get_trainer_members(int $trainerId): array {
+    $stmt = getDB()->prepare(
+        "SELECT DISTINCT u.id, u.full_name, u.username, u.profile_picture, u.email
+         FROM ClassEnrollments ce
+         JOIN Classes c ON ce.class_id = c.id
+         JOIN Users u ON ce.member_id = u.id
+         WHERE c.trainer_id = ?
+         ORDER BY u.full_name"
+    );
+    $stmt->execute([$trainerId]);
+    return $stmt->fetchAll();
+}
+

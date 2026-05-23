@@ -66,6 +66,24 @@
         </form>`;
     }
 
+    function buildStarRatingHtml(rating) {
+        let html = `<div class="star-rating" aria-label="Rating: ${Number(rating).toFixed(1)} out of 5 stars">`;
+        for (let i = 1; i <= 5; i++) {
+            if (rating >= i) {
+                html += '<span class="star star--full" style="color: #ffb400;">★</span>';
+            } else if (rating > (i - 1) && rating < i) {
+                const percent = Math.round((rating - (i - 1)) * 100);
+                html += `<span class="star star--half" style="position: relative; display: inline-block; color: var(--text-muted);">`
+                      + `<span style="position: absolute; top: 0; left: 0; width: ${percent}%; overflow: hidden; color: #ffb400;">★</span>☆`
+                      + `</span>`;
+            } else {
+                html += '<span class="star star--empty" style="color: var(--text-muted);">☆</span>';
+            }
+        }
+        html += '</div>';
+        return html;
+    }
+
     function buildCard(cls, csrfToken, isLoggedIn, isMember, memberHasPlan) {
         let enrollStatus = '';
         let statusBadge  = '';
@@ -96,11 +114,28 @@
             ? `<a class="trainer-link" href="/trainer.php?id=${cls.trainer_id}">${trainerName}</a>`
             : trainerName;
 
+        let ratingHtml = '';
+        if (cls.review_count > 0) {
+            ratingHtml = `<div class="class-rating-summary" data-class-id="${cls.id}">
+                ${buildStarRatingHtml(cls.avg_rating)}
+                <span class="rating-text">
+                    ${Number(cls.avg_rating).toFixed(1)} 
+                    (<a href="#" class="view-reviews-link" data-class-id="${cls.id}">${cls.review_count} ${cls.review_count === 1 ? 'review' : 'reviews'}</a>)
+                </span>
+            </div>`;
+        }
+
+        let reviewBtn = '';
+        if (isMember && cls.can_review && (enrollStatus === 'enrolled' || enrollStatus === 'waitlist')) {
+            reviewBtn = `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${cls.id}" data-class-name="${escHtml(cls.name)}">Review</button>`;
+        }
+
         return `<li><article class="card class-card"${enrollAttr}>
   <header class="card-header">
     <div>
       <span class="badge">${escHtml(ucfirst(cls.category))}</span>
       <h3 class="card-title">${escHtml(cls.name)}</h3>
+      ${ratingHtml}
     </div>
     ${statusBadge}
   </header>
@@ -117,10 +152,14 @@
       <span class="day-label">${escHtml(DAY_LABELS[cls.day_of_week] ?? cls.day_of_week)}</span>
       <time datetime="${escHtml(cls.start_time)}">${escHtml(formatTime(cls.start_time))}</time>
     </div>
-    ${actionHtml}
+    <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
+      ${reviewBtn}
+      ${actionHtml}
+    </div>
   </footer>
 </article></li>`;
     }
+
 
     // ─── Filter: auto-fetch on change ─────────────────────────────
 
@@ -258,9 +297,158 @@
         }
     }
 
+    // ─── Reviews & Modals ─────────────────────────────────────────
+
+    const reviewsViewModal = document.getElementById('reviews-view-modal');
+    const reviewsListContainer = document.getElementById('reviews-list-container');
+    const addReviewModal = document.getElementById('add-review-modal');
+    const addReviewForm = document.getElementById('add-review-form');
+    const reviewClassIdInput = document.getElementById('review-class-id');
+    const modalWriteTitle = document.getElementById('modal-write-title');
+
+    // Close buttons event listener
+    document.querySelectorAll('.modal-close-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            closeModals();
+        });
+    });
+
+    // Close on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closeModals();
+            }
+        });
+    });
+
+    function closeModals() {
+        document.querySelectorAll('.modal-overlay').forEach(el => {
+            el.classList.add('hidden');
+            el.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    function openModal(modal) {
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+
+    // Delegate clicks on class region
+    if (classRegion) {
+        classRegion.addEventListener('click', function(e) {
+            // View reviews link
+            const reviewsLink = e.target.closest('.view-reviews-link');
+            if (reviewsLink) {
+                e.preventDefault();
+                const classId = reviewsLink.dataset.classId;
+                fetchReviews(classId);
+                return;
+            }
+
+            // Write review button
+            const writeBtn = e.target.closest('.write-review-btn');
+            if (writeBtn) {
+                e.preventDefault();
+                const classId = writeBtn.dataset.classId;
+                const className = writeBtn.dataset.className;
+                
+                if (reviewClassIdInput) reviewClassIdInput.value = classId;
+                if (modalWriteTitle) modalWriteTitle.innerHTML = `Write a Review for <br/><span>${escHtml(className)}</span>`;
+                
+                // Clear form
+                if (addReviewForm) {
+                    addReviewForm.reset();
+                    addReviewForm.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                }
+                
+                openModal(addReviewModal);
+                return;
+            }
+        });
+    }
+
+    function fetchReviews(classId) {
+        if (!reviewsListContainer) return;
+        reviewsListContainer.innerHTML = '<p class="text-muted">Loading reviews...</p>';
+        openModal(reviewsViewModal);
+
+        fetch(`/api/reviews.php?class_id=${classId}`)
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) {
+                    reviewsListContainer.innerHTML = `<p class="text-danger">${escHtml(data.message)}</p>`;
+                    return;
+                }
+
+                if (data.reviews.length === 0) {
+                    reviewsListContainer.innerHTML = '<p class="text-muted">No reviews for this class yet.</p>';
+                    return;
+                }
+
+                let html = '<ul class="reviews-list" role="list">';
+                data.reviews.forEach(rev => {
+                    const initial = escHtml(String(rev.username || 'M').substring(0, 1).toUpperCase());
+                    const profilePhotoHtml = rev.profile_picture 
+                        ? `<img src="${escHtml(rev.profile_picture)}" alt="" />`
+                        : `<span class="profile-photo-placeholder">${initial}</span>`;
+
+                    html += `<li class="review-item card card-centered" style="margin-bottom: var(--space-s); text-align: left;">
+                        <div class="review-header" style="display: flex; align-items: center; gap: var(--space-xs); border-bottom: 1px solid var(--border); padding-bottom: var(--space-xs); margin-bottom: var(--space-xs); width: 100%;">
+                            <div class="profile-photo profile-photo--sm" aria-hidden="true" style="margin: 0;">
+                                ${profilePhotoHtml}
+                            </div>
+                            <div class="review-user-info" style="flex: 1;">
+                                <span class="review-user-name" style="display: block; font-weight: 600; font-size: 0.95rem;">${escHtml(rev.full_name)}</span>
+                                <span class="review-user-username text-muted" style="display: block; font-size: 0.8rem;">@${escHtml(rev.username)}</span>
+                            </div>
+                            <div class="review-meta" style="text-align: right;">
+                                ${buildStarRatingHtml(rev.rating)}
+                                <time class="review-date text-muted" style="font-size: 0.8rem; display: block;">${escHtml(rev.created_at)}</time>
+                            </div>
+                        </div>
+                        ${rev.comment ? `<p class="review-comment mt-xs" style="color: var(--text); line-height: 1.5; font-size: 0.9rem;">${escHtml(rev.comment)}</p>` : ''}
+                    </li>`;
+                });
+                html += '</ul>';
+
+                // If user is logged in, member, and hasn't reviewed, show add review link in modal too
+                if (data.can_review) {
+                    const className = document.querySelector(`.class-card[data-enrollment-status] h3`)?.textContent || 'this class';
+                    html += `<div class="modal-footer-actions mt-m">
+                        <button type="button" class="btn btn-primary btn-full write-review-btn" 
+                                data-class-id="${classId}" data-class-name="${escHtml(className)}">
+                            Write a Review
+                        </button>
+                    </div>`;
+                }
+
+                reviewsListContainer.innerHTML = html;
+
+                // Bind the newly created write review button inside the modal
+                const modalWriteBtn = reviewsListContainer.querySelector('.write-review-btn');
+                if (modalWriteBtn) {
+                    modalWriteBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        closeModals();
+                        if (reviewClassIdInput) reviewClassIdInput.value = classId;
+                        if (modalWriteTitle) modalWriteTitle.innerHTML = `Write a Review for <br/><span>${escHtml(className)}</span>`;
+                        if (addReviewForm) {
+                            addReviewForm.reset();
+                        }
+                        openModal(addReviewModal);
+                    });
+                }
+            })
+            .catch(() => {
+                reviewsListContainer.innerHTML = '<p class="text-danger">Failed to load reviews. Please try again.</p>';
+            });
+    }
+
     // ─── Flash message ────────────────────────────────────────────
 
     function showFlash(type, message) {
+
         document.getElementById('js-flash')?.remove();
         const el = document.createElement('div');
         el.id = 'js-flash';

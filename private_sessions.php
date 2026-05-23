@@ -1,0 +1,284 @@
+<?php
+// private_sessions.php
+// Private personal training bookings page
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/sanitize.php';
+require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/data.php';
+
+require_login();
+
+$user = current_user();
+$userId = (int)$user['id'];
+$role = current_role();
+
+// Restrict access for members based on plan tier (must be Elite)
+if ($role === 'member') {
+    $plan = $user['plan'] ?? 'none';
+    if ($plan !== 'elite') {
+        flash_set('error', 'Private sessions are exclusive to Elite Club members.');
+        redirect('/dashboard.php');
+    }
+} elseif ($role !== 'trainer' && $role !== 'admin') {
+    redirect('/dashboard.php');
+}
+
+$pageTitle = 'Private Sessions | LTW Gym';
+$activePage = 'dashboard';
+
+require __DIR__ . '/includes/header.php';
+
+// Define standard training slots (hourly)
+$timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+?>
+
+<main class="container">
+  <header class="page-header">
+    <span class="badge">1-on-1 Training</span>
+    <h1>Private<br /><span>Sessions</span></h1>
+  </header>
+
+  <?php if ($role === 'member'): ?>
+    <?php
+    $trainers = get_trainers();
+    $bookings = get_member_private_bookings($userId);
+
+    // Get current booking inputs
+    $selectedTrainerId = positive_int_filter($_GET['trainer_id'] ?? 0);
+    $selectedDate = trim($_GET['date'] ?? '');
+    
+    // Ensure selected date is not in the past
+    $today = date('Y-m-d');
+    if ($selectedDate !== '' && $selectedDate < $today) {
+        $selectedDate = $today;
+    }
+
+    $bookedSlots = [];
+    if ($selectedTrainerId > 0 && $selectedDate !== '') {
+        $bookedSlots = get_trainer_booked_slots($selectedTrainerId, $selectedDate);
+    }
+    ?>
+
+    <div class="sidebar-layout mt-l">
+      <!-- Left side: Booking Form -->
+      <section class="main-content">
+        <article class="card">
+          <h2 class="card-title">Book a Private Session</h2>
+          <form id="booking-selection-form" method="GET" class="form mt-s">
+            <div class="grid grid-2-col">
+              <div class="input-group">
+                <label for="trainer_id" class="label">Select Trainer</label>
+                <select name="trainer_id" id="trainer_id" class="input" onchange="this.form.submit()" required>
+                  <option value="">-- Choose a Trainer --</option>
+                  <?php foreach ($trainers as $t): ?>
+                    <option value="<?= (int)$t['id'] ?>" <?= $selectedTrainerId === (int)$t['id'] ? 'selected' : '' ?>>
+                      <?= e($t['full_name']) ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="date" class="label">Select Date</label>
+                <input type="date" name="date" id="date" class="input" min="<?= $today ?>" value="<?= e($selectedDate) ?>" onchange="this.form.submit()" required>
+              </div>
+            </div>
+          </form>
+
+          <?php if ($selectedTrainerId > 0 && $selectedDate !== ''): ?>
+            <form action="/actions/book_private.php" method="POST" class="form mt-m">
+              <?= csrf_field() ?>
+              <input type="hidden" name="trainer_id" value="<?= $selectedTrainerId ?>">
+              <input type="hidden" name="booking_date" value="<?= e($selectedDate) ?>">
+
+              <fieldset class="input-group">
+                <legend class="label">Choose Time Slot</legend>
+                <div class="time-slots-grid">
+                  <?php foreach ($timeSlots as $time): 
+                    $isBooked = in_array($time, $bookedSlots, true);
+                  ?>
+                    <label class="time-slot-label <?= $isBooked ? 'time-slot-label--booked' : '' ?>">
+                      <input type="radio" name="booking_time" value="<?= $time ?>" <?= $isBooked ? 'disabled' : '' ?> required>
+                      <span class="time-slot-box">
+                        <?= e($time) ?>
+                        <small class="time-slot-status"><?= $isBooked ? 'Booked' : 'Available' ?></small>
+                      </span>
+                    </label>
+                  <?php endforeach; ?>
+                </div>
+              </fieldset>
+
+              <div class="input-group mt-s">
+                <label for="notes" class="label">Notes for the trainer (optional)</label>
+                <textarea name="notes" id="notes" class="input textarea" rows="2" placeholder="e.g. Focus on mobility, rehabilitation, conditioning..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full mt-s">Book Session</button>
+            </form>
+          <?php else: ?>
+            <p class="text-muted mt-m">Please select a trainer and a date to view available time slots.</p>
+          <?php endif; ?>
+        </article>
+
+        <!-- Bookings list -->
+        <article class="card mt-l">
+          <header class="card-header">
+            <h2 class="card-title">Your Private Bookings</h2>
+          </header>
+          
+          <?php if (empty($bookings)): ?>
+            <p class="text-muted card-body">You have no private sessions booked yet.</p>
+          <?php else: ?>
+            <div class="table-wrap">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Trainer</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($bookings as $b): 
+                    $statusClass = match($b['status']) {
+                        'confirmed' => 'status-available',
+                        'pending'   => 'status-waitlist',
+                        'cancelled' => 'status-maintenance',
+                        default     => ''
+                    };
+                  ?>
+                    <tr>
+                      <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
+                      <td><strong><?= e($b['booking_time']) ?></strong></td>
+                      <td>
+                        <a href="/trainer.php?id=<?= (int)$b['trainer_id'] ?>" class="trainer-link">
+                          <?= e($b['trainer_name']) ?>
+                        </a>
+                      </td>
+                      <td>
+                        <span class="status-badge <?= $statusClass ?>">
+                          <?= e(ucfirst($b['status'])) ?>
+                        </span>
+                      </td>
+                      <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
+                      <td>
+                        <?php if ($b['status'] === 'pending' || $b['status'] === 'confirmed'): ?>
+                          <form action="/actions/update_private.php" method="POST" onsubmit="return confirm('Cancel this booking?');">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
+                            <input type="hidden" name="status" value="cancelled">
+                            <button type="submit" class="btn btn-outline btn-sm">Cancel</button>
+                          </form>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </article>
+      </section>
+
+      <!-- Sidebar summary of Elite perks -->
+      <aside class="sidebar-sticky" aria-label="Elite member advantages">
+        <article class="card card-featured">
+          <h3 class="card-title">Elite Perk</h3>
+          <p class="card-body">You have unlimited bookings with our certified personal trainers. Choose your coach, date, and goal!</p>
+          <ul class="tag-list mt-s">
+            <li class="badge">1-on-1 Coaching</li>
+            <li class="badge">Custom Schedules</li>
+            <li class="badge">Goal Tracking</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+
+  <?php elseif ($role === 'trainer'): ?>
+    <?php
+    $bookings = get_trainer_private_bookings($userId);
+    ?>
+
+    <section class="main-content mt-l">
+      <article class="card">
+        <header class="card-header">
+          <h2 class="card-title">Private Bookings Schedule</h2>
+        </header>
+
+        <?php if (empty($bookings)): ?>
+          <p class="text-muted card-body">No members have booked private sessions with you yet.</p>
+        <?php else: ?>
+          <div class="table-wrap">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Member</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Notes</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($bookings as $b): 
+                  $statusClass = match($b['status']) {
+                      'confirmed' => 'status-available',
+                      'pending'   => 'status-waitlist',
+                      'cancelled' => 'status-maintenance',
+                      default     => ''
+                  };
+                ?>
+                  <tr>
+                    <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
+                    <td><strong><?= e($b['booking_time']) ?></strong></td>
+                    <td><?= e($b['member_name']) ?> <span class="text-muted">(@<?= e($b['member_username']) ?>)</span></td>
+                    <td>
+                      <span class="status-badge <?= $statusClass ?>">
+                        <?= e(ucfirst($b['status'])) ?>
+                      </span>
+                    </td>
+                    <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
+                    <td>
+                      <div class="card-actions" style="display: flex; gap: var(--space-xs);">
+                        <?php if ($b['status'] === 'pending'): ?>
+                          <form action="/actions/update_private.php" method="POST" style="display: inline;">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
+                            <input type="hidden" name="status" value="confirmed">
+                            <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
+                          </form>
+                          <form action="/actions/update_private.php" method="POST" style="display: inline;" onsubmit="return confirm('Cancel this booking?');">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
+                            <input type="hidden" name="status" value="cancelled">
+                            <button type="submit" class="btn btn-outline btn-sm">Decline</button>
+                          </form>
+                        <?php elseif ($b['status'] === 'confirmed'): ?>
+                          <form action="/actions/update_private.php" method="POST" style="display: inline;" onsubmit="return confirm('Cancel this booking?');">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
+                            <input type="hidden" name="status" value="cancelled">
+                            <button type="submit" class="btn btn-outline btn-sm">Cancel</button>
+                          </form>
+                        <?php endif; ?>
+                      </div>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+      </article>
+    </section>
+  <?php endif; ?>
+</main>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

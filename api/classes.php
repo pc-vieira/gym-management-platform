@@ -50,6 +50,9 @@ foreach ($classes as $class) {
         continue;
     }
 
+    $ratingSummary = get_class_rating_summary($classId);
+    $canReview = $isMember && member_can_review((int)$currentUser['id'], $classId);
+
     $output[] = [
         'id'           => $classId,
         'name'         => $class['name'],
@@ -67,8 +70,12 @@ foreach ($classes as $class) {
         'my_status'    => $myStatus,
         'waitlist_position' => $myEnrollment['waitlist_position'] ?? null,
         'is_own_class' => $isOwn,
+        'avg_rating'   => $ratingSummary['avg_rating'],
+        'review_count' => $ratingSummary['review_count'],
+        'can_review'   => $canReview,
     ];
 }
+
 
 echo json_encode([
     'classes'      => $output,

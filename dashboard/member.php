@@ -65,7 +65,7 @@ require __DIR__ . '/../includes/header.php';
           <h2 class="card-title">Physical Assessments</h2>
           <p class="card-body">Progress reports and evaluations from your trainer.</p>
           <?php if ($tier >= 2): ?>
-            <button type="button" class="btn btn-outline btn-full mt-s" disabled>Not implemented</button>
+            <a href="/physical_assessments.php" class="btn btn-primary btn-full mt-s">View Assessments</a>
           <?php else: ?>
             <a href="/payment.php?plan=pro" class="btn btn-outline btn-full mt-s">Requires Pro</a>
           <?php endif; ?>
@@ -77,12 +77,13 @@ require __DIR__ . '/../includes/header.php';
           <h2 class="card-title">Private Sessions</h2>
           <p class="card-body">Book one-on-one coaching with a personal trainer.</p>
           <?php if ($tier >= 3): ?>
-            <button type="button" class="btn btn-outline btn-full mt-s" disabled>Not implemented</button>
+            <a href="/private_sessions.php" class="btn btn-primary btn-full mt-s">Book Private</a>
           <?php else: ?>
             <a href="/payment.php?plan=elite" class="btn btn-outline btn-full mt-s">Requires Elite</a>
           <?php endif; ?>
         </article>
       </li>
+
 
   </ul>
 

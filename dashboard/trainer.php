@@ -32,17 +32,25 @@ require __DIR__ . '/../includes/header.php';
             <article class="card card-centered">
                 <h2 class="card-title">View Schedule</h2>
                 <p class="card-body">Check your weekly classes and upcoming sessions.</p>
-                <a href="#schedule-heading" class="btn btn-primary btn-full mt-s"> Open Schedule</a>
+                <a href="#schedule-heading" class="btn btn-primary btn-full mt-s">Open Schedule</a>
             </article>
         </li>
         <li>
             <article class="card card-centered">
                 <h2 class="card-title">Physical Assessments</h2>
                 <p class="card-body">Create and manage member fitness evaluations.</p>
-                <button type="button" class="btn btn-outline btn-full btn-disabled mt-s" disabled> Not implemented </button>
+                <a href="/physical_assessments.php" class="btn btn-outline btn-full mt-s">Manage Assessments</a>
+            </article>
+        </li>
+        <li>
+            <article class="card card-centered">
+                <h2 class="card-title">Private Sessions</h2>
+                <p class="card-body">Manage private training bookings from members.</p>
+                <a href="/private_sessions.php" class="btn btn-outline btn-full mt-s">Manage Bookings</a>
             </article>
         </li>
     </ul>
+
 
     <!-- Schedule -->
     <section aria-labelledby="schedule-heading" class="mt-xl">

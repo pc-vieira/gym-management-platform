@@ -5,6 +5,19 @@
 
 PRAGMA foreign_keys = ON;
 
+-- Drop existing tables to allow re-initialization
+PRAGMA foreign_keys = OFF;
+DROP TABLE IF EXISTS ClassReviews;
+DROP TABLE IF EXISTS PhysicalAssessments;
+DROP TABLE IF EXISTS PrivateBookings;
+DROP TABLE IF EXISTS ClassEnrollments;
+DROP TABLE IF EXISTS TrainerAttributes;
+DROP TABLE IF EXISTS Classes;
+DROP TABLE IF EXISTS Equipment;
+DROP TABLE IF EXISTS Users;
+PRAGMA foreign_keys = ON;
+
+
 -- role: 'member' | 'trainer' | 'admin'
 CREATE TABLE IF NOT EXISTS Users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -94,6 +107,12 @@ INSERT OR IGNORE INTO Users (username, email, password_hash, full_name, role) VA
     ('membro', 'membro@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
      'Membro Teste', 'member'),
+    ('pro', 'pro@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Membro Pro', 'member'),
+    ('starter', 'starter@ltwgym.com',
+     '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
+     'Membro Starter', 'member'),
     ('coachana', 'ana@ltwgym.com',
      '$2y$10$ptV7b88d7.Rz..xe2yCKm.gGRUhBbrWNbx.8oZoWZF6I8xT8VFB.S',
      'Ana Coach', 'trainer'),
@@ -112,6 +131,11 @@ INSERT OR IGNORE INTO Users (username, email, password_hash, full_name, role) VA
 
 -- Give the test member an active plan so booking/waitlist can be demoed.
 UPDATE Users SET plan = 'elite' WHERE username = 'membro';
+UPDATE Users SET plan = 'pro' WHERE username = 'pro';
+UPDATE Users SET plan = 'starter' WHERE username = 'starter';
+UPDATE Users SET plan = 'pro' WHERE username = 'sofia';
+
+
 
 -- Public profile bios for the seeded trainers.
 UPDATE Users SET
@@ -201,3 +225,68 @@ INSERT OR IGNORE INTO Equipment (name, description, category, status, equipment_
     ('Foam Roller Station', 'Recovery station with multiple foam rollers and mobility tools.', 'recovery', 'available', 'FR-001', 'Recovery Zone'),
     ('Massage Gun', 'Percussive therapy device available at the recovery desk.', 'recovery', 'in-use', 'MG-001', 'Recovery Zone'),
     ('Stretch Table', 'Adjustable table for assisted stretching and mobility drills.', 'recovery', 'maintenance', 'ST-001', 'Recovery Zone');
+
+-- ============================================================
+--  NEW TABLES DEFINITION
+-- ============================================================
+
+-- Class reviews
+CREATE TABLE IF NOT EXISTS ClassReviews (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_id   INTEGER NOT NULL REFERENCES Classes(id) ON DELETE CASCADE,
+    member_id  INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    rating     INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+    comment    TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(class_id, member_id)
+);
+
+-- Physical assessments
+CREATE TABLE IF NOT EXISTS PhysicalAssessments (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id        INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    trainer_id       INTEGER REFERENCES Users(id) ON DELETE SET NULL,
+    assessment_date  TEXT NOT NULL DEFAULT (date('now')),
+    weight           REAL NOT NULL,
+    body_fat_percent REAL NOT NULL,
+    muscle_mass      REAL NOT NULL,
+    height           REAL NOT NULL,
+    notes            TEXT DEFAULT NULL,
+    created_at       TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Private bookings
+CREATE TABLE IF NOT EXISTS PrivateBookings (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id    INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    trainer_id   INTEGER NOT NULL REFERENCES Users(id) ON DELETE CASCADE,
+    booking_date TEXT NOT NULL,
+    booking_time TEXT NOT NULL,
+    status       TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'confirmed', 'cancelled')),
+    notes        TEXT DEFAULT NULL,
+    created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(trainer_id, booking_date, booking_time)
+);
+
+-- ============================================================
+--  NEW SEED DATA
+-- ============================================================
+
+-- Seed class reviews (membro = 3, sofia = 5)
+INSERT OR IGNORE INTO ClassReviews (class_id, member_id, rating, comment) VALUES
+    (1, 3, 5, 'Yoga flow was absolutely amazing. Ana is extremely mindful of form and recovery!'),
+    (8, 3, 4, 'Intense strength circuit. Hard work, but feels great!'),
+    (2, 5, 5, 'Iron foundations is a must-attend class if you want to lift with proper technique.');
+
+-- Seed physical assessments
+INSERT OR IGNORE INTO PhysicalAssessments (member_id, trainer_id, assessment_date, weight, body_fat_percent, muscle_mass, height, notes) VALUES
+    (3, 2, '2026-03-01', 82.0, 19.5, 34.2, 180.0, 'Starting assessment. Good base, needs to focus on conditioning.'),
+    (3, 2, '2026-04-01', 80.5, 18.2, 34.8, 180.0, 'Great progress. Body fat is down, strength levels are up.'),
+    (3, 2, '2026-05-01', 79.2, 17.1, 35.4, 180.0, 'Excellent body recomposition. Keep up the progressive overload!'),
+    (5, 2, '2026-05-10', 65.0, 22.0, 24.5, 168.0, 'Initial assessment. Targets: increase upper body strength and core stability.');
+
+-- Seed private bookings
+INSERT OR IGNORE INTO PrivateBookings (member_id, trainer_id, booking_date, booking_time, status, notes) VALUES
+    (3, 2, '2026-05-25', '10:00', 'confirmed', 'Focus on deadlift technique.'),
+    (3, 2, '2026-05-26', '14:00', 'pending', 'Conditioning session.');
+
