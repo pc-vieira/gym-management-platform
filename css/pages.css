@@ -323,23 +323,46 @@
 }
 
 /* ─── Class Reviews & Star Ratings ───────────────────────────── */
-.class-rating-summary {
-    display: inline-flex;
+.class-rating-wrapper {
+    display: flex;
     align-items: center;
     gap: var(--space-xs);
     margin-top: 0.25rem;
+}
+
+.class-rating-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    background: rgba(151, 20, 39, 0.08);
+    border: 1px solid rgba(151, 20, 39, 0.25);
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    color: var(--text);
+    line-height: 1;
+}
+
+.class-rating-summary .star-icon {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.class-rating-wrapper .rating-value {
+    font-weight: 700;
     font-size: 0.85rem;
+    color: var(--text);
 }
 
 .star-rating {
     display: inline-flex;
-    gap: 1px;
+    gap: 2px;
 }
 
 .star-rating .star {
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1;
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.15);
 }
 
 .star-rating .star--full {
@@ -349,7 +372,7 @@
 .star-rating .star--half {
     position: relative;
     display: inline-block;
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.15);
 }
 
 .star-rating .star--half > span {
@@ -360,21 +383,27 @@
     color: var(--primary);
 }
 
-.rating-text {
-    color: var(--text-muted);
-}
-
 .view-reviews-link {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.65rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
     text-decoration: none;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
-    font-weight: 500;
     transition: var(--transition);
+    line-height: 1;
 }
 .view-reviews-link:hover {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
 }
+
 
 /* Modals Overlay & Card */
 .modal-overlay {

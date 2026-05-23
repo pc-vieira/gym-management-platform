@@ -115,14 +115,15 @@
 
         let ratingHtml = '';
         if (cls.review_count > 0) {
-            ratingHtml = `<div class="class-rating-summary" data-class-id="${cls.id}">
+            ratingHtml = `<div class="class-rating-wrapper" data-class-id="${cls.id}">
                 ${buildStarRatingHtml(cls.avg_rating)}
-                <span class="rating-text">
-                    ${Number(cls.avg_rating).toFixed(1)} 
-                    (<a href="#" class="view-reviews-link" data-class-id="${cls.id}">${cls.review_count} ${cls.review_count === 1 ? 'review' : 'reviews'}</a>)
-                </span>
+                <span class="rating-value">${Number(cls.avg_rating).toFixed(1)}</span>
+                <a href="#" class="view-reviews-link" data-class-id="${cls.id}">
+                    ${cls.review_count} ${cls.review_count === 1 ? 'review' : 'reviews'}
+                </a>
             </div>`;
         }
+
 
         let reviewBtn = '';
         if (isMember && cls.can_review && (enrollStatus === 'enrolled' || enrollStatus === 'waitlist')) {
@@ -252,9 +253,16 @@
         card.dataset.enrollmentStatus = data.status;
         syncWaitlistMeta(card, data.waitlist_position);
 
-        const footer = card.querySelector('.card-footer');
-        footer.querySelector('form')?.remove();
-        footer.insertAdjacentHTML('beforeend', buildCancelForm(classId, csrfToken));
+        const actions = card.querySelector('.card-actions');
+        if (actions) {
+            actions.innerHTML = '';
+            const className = card.querySelector('h3.card-title')?.textContent || '';
+            // Member is enrolled, so they can write a review. Render the review button immediately.
+            actions.insertAdjacentHTML('beforeend', 
+                `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${classId}" data-class-name="${escHtml(className)}">Review</button>`
+            );
+            actions.insertAdjacentHTML('beforeend', buildCancelForm(classId, csrfToken));
+        }
 
         updateSpots(card, data.enrolled_count, data.capacity);
         removeCardIfFilteredOut(card, data.status);
@@ -265,13 +273,16 @@
         card.removeAttribute('data-enrollment-status');
         syncWaitlistMeta(card, null);
 
-        const footer = card.querySelector('.card-footer');
-        footer.querySelector('form')?.remove();
-        footer.insertAdjacentHTML('beforeend', buildEnrollForm(classId, data.is_full, csrfToken));
+        const actions = card.querySelector('.card-actions');
+        if (actions) {
+            actions.innerHTML = '';
+            actions.insertAdjacentHTML('beforeend', buildEnrollForm(classId, data.is_full, csrfToken));
+        }
 
         updateSpots(card, data.enrolled_count, data.capacity);
         removeCardIfFilteredOut(card, null);
     }
+
 
     function updateSpots(card, enrolled, capacity) {
         const spots = card.querySelector('[data-meta="spots"]');

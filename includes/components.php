@@ -46,14 +46,15 @@ function render_class_card(array $class, array $options = []): void {
             $ratingSummary = get_class_rating_summary((int)$class['id']);
             if ($ratingSummary['review_count'] > 0):
           ?>
-            <div class="class-rating-summary" data-class-id="<?= (int)$class['id'] ?>">
+            <div class="class-rating-wrapper" data-class-id="<?= (int)$class['id'] ?>">
               <?= render_star_rating($ratingSummary['avg_rating']) ?>
-              <span class="rating-text">
-                <?= number_format($ratingSummary['avg_rating'], 1) ?> 
-                (<a href="#" class="view-reviews-link" data-class-id="<?= (int)$class['id'] ?>"><?= $ratingSummary['review_count'] ?> <?= $ratingSummary['review_count'] === 1 ? 'review' : 'reviews' ?></a>)
-              </span>
+              <span class="rating-value"><?= number_format($ratingSummary['avg_rating'], 1) ?></span>
+              <a href="#" class="view-reviews-link" data-class-id="<?= (int)$class['id'] ?>">
+                <?= $ratingSummary['review_count'] ?> <?= $ratingSummary['review_count'] === 1 ? 'review' : 'reviews' ?>
+              </a>
             </div>
           <?php endif; ?>
+
         </div>
         <?php if ($statusLabel): ?>
           <span class="status-badge <?= e($statusClass) ?>">
