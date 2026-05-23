@@ -35,24 +35,28 @@ function get_class_rating_summary(int $classId): array {
 function add_class_review(int $memberId, int $classId, int $rating, string $comment): void {
     $stmt = getDB()->prepare(
         "INSERT INTO ClassReviews (member_id, class_id, rating, comment)
-         VALUES (?, ?, ?, ?)"
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(class_id, member_id) 
+         DO UPDATE SET rating = excluded.rating, comment = excluded.comment, created_at = datetime('now')"
     );
     $stmt->execute([$memberId, $classId, $rating, trim($comment)]);
 }
 
-function member_can_review(int $memberId, int $classId): bool {
-    // Member can review if they are enrolled (or waitlisted) in the class AND haven't reviewed yet
-    $db = getDB();
-    
-    // Check if already reviewed
-    $stmt = $db->prepare("SELECT 1 FROM ClassReviews WHERE member_id = ? AND class_id = ? LIMIT 1");
+function get_member_class_review(int $memberId, int $classId): ?array {
+    $stmt = getDB()->prepare(
+        "SELECT rating, comment FROM ClassReviews 
+         WHERE member_id = ? AND class_id = ? 
+         LIMIT 1"
+    );
     $stmt->execute([$memberId, $classId]);
-    if ($stmt->fetchColumn()) {
-        return false;
-    }
-    
-    // Check if enrolled (either active enrollment or waitlisted status)
-    $stmt = $db->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? LIMIT 1");
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
+function member_can_review(int $memberId, int $classId): bool {
+    // Member can review or update their review if they are enrolled (either active enrollment or waitlisted status)
+    $stmt = getDB()->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? LIMIT 1");
     $stmt->execute([$memberId, $classId]);
     return (bool)$stmt->fetchColumn();
 }
+

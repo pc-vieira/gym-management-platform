@@ -52,6 +52,7 @@ foreach ($classes as $class) {
 
     $ratingSummary = get_class_rating_summary($classId);
     $canReview = $isMember && member_can_review((int)$currentUser['id'], $classId);
+    $hasReviewed = $isMember && get_member_class_review((int)$currentUser['id'], $classId) !== null;
 
     $output[] = [
         'id'           => $classId,
@@ -73,7 +74,9 @@ foreach ($classes as $class) {
         'avg_rating'   => $ratingSummary['avg_rating'],
         'review_count' => $ratingSummary['review_count'],
         'can_review'   => $canReview,
+        'has_reviewed' => $hasReviewed,
     ];
+
 }
 
 

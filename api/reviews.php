@@ -24,8 +24,10 @@ try {
     
     $currentUser = current_user();
     $canReview = false;
+    $myReview = null;
     if ($currentUser && $currentUser['role'] === 'member') {
         $canReview = member_can_review((int)$currentUser['id'], $classId);
+        $myReview = get_member_class_review((int)$currentUser['id'], $classId);
     }
     
     $formattedReviews = [];
@@ -48,8 +50,10 @@ try {
         'avg_rating' => (float)$summary['avg_rating'],
         'review_count' => (int)$summary['review_count'],
         'can_review' => $canReview,
+        'my_review' => $myReview,
         'csrf_token' => csrf_token()
     ]);
+
 } catch (Throwable $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Server error. Please try again.']);

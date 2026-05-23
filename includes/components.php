@@ -13,19 +13,18 @@ function render_star_rating(float $rating): string {
     $html = '<div class="star-rating" aria-label="Rating: ' . number_format($rating, 1) . ' out of 5 stars">';
     for ($i = 1; $i <= 5; $i++) {
         if ($rating >= $i) {
-            $html .= '<span class="star star--full" style="color: #ffb400;">★</span>';
+            $html .= '<span class="star star--full">★</span>';
         } elseif ($rating > ($i - 1) && $rating < $i) {
             $percent = (int)round(($rating - ($i - 1)) * 100);
-            $html .= '<span class="star star--half" style="position: relative; display: inline-block; color: var(--text-muted);">'
-                  . '<span style="position: absolute; top: 0; left: 0; width: ' . $percent . '%; overflow: hidden; color: #ffb400;">★</span>☆'
-                  . '</span>';
+            $html .= '<span class="star star--half"><span style="width: ' . $percent . '%;">★</span>☆</span>';
         } else {
-            $html .= '<span class="star star--empty" style="color: var(--text-muted);">☆</span>';
+            $html .= '<span class="star star--empty">☆</span>';
         }
     }
     $html .= '</div>';
     return $html;
 }
+
 
 function render_class_card(array $class, array $options = []): void {
     $statusLabel = $options['status_label'] ?? null;
@@ -89,10 +88,13 @@ function render_class_card(array $class, array $options = []): void {
             $currentUser = current_user();
             if ($currentUser && $currentUser['role'] === 'member' && ($enrollmentStatus === 'enrolled' || $enrollmentStatus === 'waitlist')) {
                 if (member_can_review((int)$currentUser['id'], (int)$class['id'])) {
-                    echo '<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="' . (int)$class['id'] . '" data-class-name="' . attr($class['name']) . '">Review</button>';
+                    $hasReviewed = get_member_class_review((int)$currentUser['id'], (int)$class['id']) !== null;
+                    $btnLabel = $hasReviewed ? 'Edit Review' : 'Review';
+                    echo '<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="' . (int)$class['id'] . '" data-class-name="' . attr($class['name']) . '">' . $btnLabel . '</button>';
                 }
             }
           ?>
+
           <?= $actionHtml ?>
         </div>
       </footer>
@@ -350,11 +352,6 @@ function equipment_status_class(string $status): string {
 }
 
 function equipment_zone_icon(string $zoneName): string {
-    return match(true) {
-        str_contains($zoneName, 'Cardio')     => '🏃',
-        str_contains($zoneName, 'Strength')   => '🏋️',
-        str_contains($zoneName, 'Functional') => '⚡',
-        str_contains($zoneName, 'Recovery')   => '🧘',
-        default                               => '🔧',
-    };
+    return '';
 }
+

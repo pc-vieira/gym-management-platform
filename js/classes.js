@@ -70,19 +70,18 @@
         let html = `<div class="star-rating" aria-label="Rating: ${Number(rating).toFixed(1)} out of 5 stars">`;
         for (let i = 1; i <= 5; i++) {
             if (rating >= i) {
-                html += '<span class="star star--full" style="color: #ffb400;">★</span>';
+                html += '<span class="star star--full">★</span>';
             } else if (rating > (i - 1) && rating < i) {
                 const percent = Math.round((rating - (i - 1)) * 100);
-                html += `<span class="star star--half" style="position: relative; display: inline-block; color: var(--text-muted);">`
-                      + `<span style="position: absolute; top: 0; left: 0; width: ${percent}%; overflow: hidden; color: #ffb400;">★</span>☆`
-                      + `</span>`;
+                html += `<span class="star star--half"><span style="width: ${percent}%;">★</span>☆</span>`;
             } else {
-                html += '<span class="star star--empty" style="color: var(--text-muted);">☆</span>';
+                html += '<span class="star star--empty">☆</span>';
             }
         }
         html += '</div>';
         return html;
     }
+
 
     function buildCard(cls, csrfToken, isLoggedIn, isMember, memberHasPlan) {
         let enrollStatus = '';
@@ -127,8 +126,10 @@
 
         let reviewBtn = '';
         if (isMember && cls.can_review && (enrollStatus === 'enrolled' || enrollStatus === 'waitlist')) {
-            reviewBtn = `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${cls.id}" data-class-name="${escHtml(cls.name)}">Review</button>`;
+            const btnLabel = cls.has_reviewed ? 'Edit Review' : 'Review';
+            reviewBtn = `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${cls.id}" data-class-name="${escHtml(cls.name)}">${btnLabel}</button>`;
         }
+
 
         return `<li><article class="card class-card"${enrollAttr}>
   <header class="card-header">
@@ -360,13 +361,31 @@
                 if (addReviewForm) {
                     addReviewForm.reset();
                     addReviewForm.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                    const commentText = addReviewForm.querySelector('textarea[name="comment"]');
+                    if (commentText) commentText.value = '';
                 }
                 
-                openModal(addReviewModal);
+                // Fetch review from server to prefill for editing
+                fetch(`/api/reviews.php?class_id=${classId}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success && data.my_review) {
+                            if (modalWriteTitle) modalWriteTitle.innerHTML = `Update Review for <br/><span>${escHtml(className)}</span>`;
+                            const radio = addReviewForm.querySelector(`input[name="rating"][value="${data.my_review.rating}"]`);
+                            if (radio) radio.checked = true;
+                            const commentText = addReviewForm.querySelector('textarea[name="comment"]');
+                            if (commentText) commentText.value = data.my_review.comment || '';
+                        }
+                        openModal(addReviewModal);
+                    })
+                    .catch(() => {
+                        openModal(addReviewModal);
+                    });
                 return;
             }
         });
     }
+
 
     function fetchReviews(classId) {
         if (!reviewsListContainer) return;

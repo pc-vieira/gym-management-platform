@@ -336,9 +336,28 @@
     gap: 1px;
 }
 
-.star {
+.star-rating .star {
     font-size: 1rem;
     line-height: 1;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.star-rating .star--full {
+    color: var(--primary);
+}
+
+.star-rating .star--half {
+    position: relative;
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.star-rating .star--half > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: var(--primary);
 }
 
 .rating-text {
@@ -346,11 +365,15 @@
 }
 
 .view-reviews-link {
-    color: var(--info);
-    text-decoration: underline;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    font-weight: 500;
+    transition: var(--transition);
 }
 .view-reviews-link:hover {
-    color: var(--text);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
 }
 
 /* Modals Overlay & Card */
@@ -427,7 +450,7 @@
 }
 
 .star-rating-input label {
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.2);
     cursor: pointer;
     transition: var(--transition);
 }
@@ -435,7 +458,7 @@
 .star-rating-input input:checked ~ label,
 .star-rating-input label:hover,
 .star-rating-input label:hover ~ label {
-    color: #ffb400;
+    color: var(--primary);
 }
 
 /* Reviews List in modal */
@@ -444,6 +467,16 @@
     padding: 0;
     list-style: none;
 }
+
+.review-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-s);
+    margin-bottom: var(--space-s);
+    text-align: left;
+}
+
 
 /* ─── Physical Assessments Page ────────────────────────────── */
 .chart-container {
