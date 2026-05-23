@@ -37,7 +37,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="container">
-  <a class="btn btn-outline btn-sm mt-s" href="<?= attr($backUrl) ?>"><?= e($backLabel) ?></a>
+  <a class="btn btn-outline btn-sm btn-back" href="<?= attr($backUrl) ?>"><?= e($backLabel) ?></a>
   <header class="page-header">
     <span class="badge"><?= e(ucfirst($class['category'])) ?></span>
     <h1><?= e($class['name']) ?><br /><span>Roster</span></h1>

@@ -43,7 +43,7 @@ $currentPlan = $user['plan'] ?? 'none';
         </div>
       </div>
 
-      <section class="profile-top">
+      <div class="profile-top">
 
         <aside class="profile-sidebar">
           <section class="card-section">
@@ -88,7 +88,7 @@ $currentPlan = $user['plan'] ?? 'none';
               </div>
 
               <?php if ($isTrainer): ?>
-                <a href="/trainer.php?id=<?= (int)$user['id'] ?>" id="trainer-profile-btn" class="btn btn-outline btn-sm mt-m">View Public Profile</a>
+                <a href="/trainer.php?id=<?= (int)$user['id'] ?>&from=profile" id="trainer-profile-btn" class="btn btn-outline btn-sm mt-m">View Public Profile</a>
               <?php endif; ?>
 
             </div>
@@ -112,7 +112,7 @@ $currentPlan = $user['plan'] ?? 'none';
                 </div>
               </section>
 
-              <section class="profile-attr-grid">
+              <div class="profile-attr-grid">
 
                 <section class="card-section">
                   <header class="card-header">
@@ -172,7 +172,7 @@ $currentPlan = $user['plan'] ?? 'none';
                   </div>
                 </section>
 
-              </section>
+              </div>
 
             <?php endif; ?>
 
@@ -227,12 +227,12 @@ $currentPlan = $user['plan'] ?? 'none';
           <?php endif; ?>
 
         </div>
-      </section>
+      </div>
     </form>
 
-    <div class="standalone-card-footer">
+    <footer class="standalone-card-footer">
       <a href="/auth/logout.php" class="btn btn-outline btn-sm">Logout</a>
-    </div>
+    </footer>
 
   </div>
 </main>

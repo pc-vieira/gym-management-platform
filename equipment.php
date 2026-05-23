@@ -84,7 +84,7 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <div class="input-group">
-            <p class="label" id="status-label">Availability Status</p>
+            <span class="label" id="status-label">Availability Status</span>
             <div class="radio-group" role="group" aria-labelledby="status-label">
               <label>
                 <input type="radio" name="status" value=""

@@ -94,7 +94,7 @@ require __DIR__ . '/includes/header.php';
         ?>
         <li>
           <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isCurrent ? 'card-selected' : '' ?>">
-            <h3 class="badge"><?= $plan['label'] ?></h3>
+            <h3 class="card-title"><?= $plan['label'] ?></h3>
             <p class="price-text"><?= $plan['price'] ?><small>/mo</small></p>
             <ul>
               <?php foreach ($plan['perks'] as $perk): ?><li><?= $perk ?></li><?php endforeach; ?>

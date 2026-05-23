@@ -17,13 +17,17 @@ $classes   = $trainer ? get_trainer_classes($trainerId) : [];
 $pageTitle = $trainer ? $trainer['full_name'] . ' | LTW Gym' : 'Trainer | LTW Gym';
 $activePage = 'classes';
 
+$from      = ($_GET['from'] ?? '') === 'profile' ? 'profile' : 'classes';
+$backUrl   = $from === 'profile' ? '/profile.php' : '/classes.php';
+$backLabel = $from === 'profile' ? '← Profile' : '← Classes';
+
 require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main class="standalone-page">
   <div class="profile-layout card">
 
-    <a href="javascript:history.back()" class="btn btn-outline btn-sm btn-back">&larr; Back</a>
+    <a href="<?= attr($backUrl) ?>" class="btn btn-outline btn-sm btn-back"><?= e($backLabel) ?></a>
 
     <header class="standalone-card-header">
       <span class="badge">Trainer</span>
@@ -42,7 +46,7 @@ require_once __DIR__ . '/includes/header.php';
 
       <section class="profile-top">
 
-        <div class="profile-sidebar">
+        <aside class="profile-sidebar">
           <div class="card-section">
             <div class="profile-photo-container">
               <div class="profile-photo profile-photo--lg">
@@ -71,7 +75,7 @@ require_once __DIR__ . '/includes/header.php';
               <p class="field-value"><?= e($trainer['email']) ?></p>
             </div>
           </div>
-        </div>
+        </aside>
 
         <div class="profile-main">
 
@@ -86,7 +90,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
           </section>
 
-          <section class="profile-attr-grid">
+          <div class="profile-attr-grid">
 
             <div class="card-section">
               <header class="card-header">
@@ -122,7 +126,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
             </div>
 
-          </section>
+          </div>
 
         </div>
 

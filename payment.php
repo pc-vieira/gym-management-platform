@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
             <li>
                 <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isSelected ? 'card-selected' : '' ?>"
                          data-plan-card="<?= $key ?>" data-plan-tier="<?= $tiers[$key] ?>">
-                    <h2 class="badge"><?= e($plan['label']) ?></h2>
+                    <h2 class="card-title"><?= e($plan['label']) ?></h2>
                     <p class="price-text"><?= e($plan['price']) ?><small>/mo</small></p>
                     <ul>
                         <?php foreach ($plan['perks'] as $perk): ?>
@@ -88,15 +88,13 @@ require __DIR__ . '/includes/header.php';
     </ul>
 
     <?php if ($currentPlan !== 'none'): ?>
-    <div class="text-right mt-m">
-        <form action="/actions/cancel_plan.php" method="POST">
-            <?= csrf_field() ?>
-            <button type="submit" class="btn btn-outline btn-sm"
-                    onclick="return confirm('Cancel your current plan?')">
-                Cancel Plan
-            </button>
-        </form>
-    </div>
+    <form action="/actions/cancel_plan.php" method="POST" class="text-right mt-m">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn btn-outline btn-sm"
+                onclick="return confirm('Cancel your current plan?')">
+            Cancel Plan
+        </button>
+    </form>
     <?php endif; ?>
 
     <?php $isInitialDowngrade = ($tiers[$selectedPlan] ?? 0) < ($tiers[$currentPlan] ?? 0); ?>
@@ -125,7 +123,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="hidden" name="use_saved" value="1">
                 <?php if ($hasSaved): ?>
                 <div class="card-body">
-                    <p class="label">Saved Payment Method</p>
+                    <span class="label">Saved Payment Method</span>
                     <p class="text-muted"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
                     <button type="button" id="downgrade-change-method-btn" class="btn btn-outline btn-sm">Change method</button>
                 </div>
@@ -149,7 +147,7 @@ require __DIR__ . '/includes/header.php';
                 <?php if ($hasSaved): ?>
                 <!-- Saved payment method -->
                 <div id="saved-method-section" class="card-body">
-                    <p class="label">Saved Payment Method</p>
+                    <span class="label">Saved Payment Method</span>
                     <p class="text-muted"><?= e(ucfirst($savedMethod)) ?> — <strong><?= e($savedSummary) ?></strong></p>
                     <button type="button" id="use-different-btn" class="btn btn-outline btn-sm">Change method</button>
                 </div>
@@ -165,7 +163,7 @@ require __DIR__ . '/includes/header.php';
                     <div class="card-body">
                         <!-- Payment method toggle -->
                         <div class="input-group">
-                            <p class="label">Payment Method</p>
+                            <span class="label">Payment Method</span>
                             <div class="btn-row">
                                 <button type="button" class="btn btn-primary btn-sm method-btn" data-method="card">Credit / Debit Card</button>
                                 <button type="button" class="btn btn-outline btn-sm method-btn" data-method="mbway">MBWay</button>

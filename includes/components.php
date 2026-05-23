@@ -134,7 +134,7 @@ function render_weekly_schedule(array $classes, array $options = []): void {
             style="grid-column: <?= $column ?>; grid-row: <?= $rowStart ?> / span <?= $durationBlocks ?>;"
           >
             <div class="schedule-class-top">
-              <span class="schedule-class-time"><?= e(format_class_time($class['start_time'])) ?></span>
+              <time class="schedule-class-time" datetime="<?= attr($class['start_time']) ?>"><?= e(format_class_time($class['start_time'])) ?></time>
               <span class="schedule-class-duration">· <?= (int)$class['duration_min'] ?>m</span>
             </div>
 

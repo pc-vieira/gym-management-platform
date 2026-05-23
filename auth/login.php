@@ -100,9 +100,9 @@ require __DIR__ . '/../includes/header.php';
       </button>
     </form>
 
-    <div class="standalone-card-footer">
+    <footer class="standalone-card-footer">
       <p>Don't have an account? <a href="/auth/register.php">Register here</a></p>
-    </div>
+    </footer>
   </div>
 </main>
 

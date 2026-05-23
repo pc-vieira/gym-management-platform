@@ -46,9 +46,9 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Schedule -->
     <section aria-labelledby="schedule-heading" class="mt-xl">
-        <div class="section-header">
+        <header class="section-header">
             <h2 id="schedule-heading">Weekly Schedule</h2>
-        </div>
+        </header>
         <?php if (empty($classes)): ?>
             <p class="text-muted">You have no classes assigned yet.</p>
         <?php else: ?>

@@ -116,7 +116,7 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <div class="input-group">
-            <p class="label" id="level-label">Experience Level</p>
+            <span class="label" id="level-label">Experience Level</span>
             <div class="radio-group" role="group" aria-labelledby="level-label">
               <label>
                 <input type="radio" name="level" value=""
@@ -143,7 +143,7 @@ require __DIR__ . '/includes/header.php';
 
           <?php if ($isMember): ?>
             <div class="input-group">
-              <p class="label" id="enrollment-label">Enrollment</p>
+              <span class="label" id="enrollment-label">Enrollment</span>
               <div class="radio-group" role="group" aria-labelledby="enrollment-label">
                 <label>
                   <input type="radio" name="enrollment" value=""

@@ -143,9 +143,9 @@ require __DIR__ . '/../includes/header.php';
       </button>
     </form>
 
-    <div class="standalone-card-footer">
+    <footer class="standalone-card-footer">
       <p>Already have an account? <a href="/auth/login.php">Log in here</a></p>
-    </div>
+    </footer>
   </div>
 </main>
 

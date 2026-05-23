@@ -215,6 +215,20 @@
     margin-inline: auto;
 }
 
+.profile-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-s);
+}
+
+.profile-main-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
 .profile-layout .standalone-card-header {
     margin-bottom: var(--space-xs);
     padding-bottom: var(--space-s);
