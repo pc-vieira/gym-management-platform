@@ -31,8 +31,30 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </header>
  
-  <div class="table-wrapper mt-l">
-    <table class="admin-table">
+  <div class="admin-filters">
+    <input type="search" id="classes-search" placeholder="Search name or trainer…">
+    <select id="classes-category">
+      <option value="">All categories</option>
+      <option value="cardio">Cardio</option>
+      <option value="strength">Strength</option>
+      <option value="mobility">Mobility</option>
+      <option value="functional">Functional</option>
+    </select>
+    <select id="classes-level">
+      <option value="">All levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+    <select id="classes-status">
+      <option value="">All statuses</option>
+      <option value="1">Active</option>
+      <option value="0">Inactive</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper mt-m">
+    <table class="admin-table" id="classes-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -47,7 +69,11 @@ require __DIR__ . '/../includes/header.php';
       </thead>
       <tbody>
         <?php foreach ($classes as $class): ?>
-        <tr class="<?= $class['is_active'] ? '' : 'row-inactive' ?>">
+        <tr class="<?= $class['is_active'] ? '' : 'row-inactive' ?>"
+            data-search="<?= e(strtolower($class['name'] . ' ' . ($class['trainer_name'] ?? ''))) ?>"
+            data-category="<?= e($class['category']) ?>"
+            data-level="<?= e($class['level']) ?>"
+            data-active="<?= $class['is_active'] ? '1' : '0' ?>">
           <td><?= e($class['name']) ?></td>
           <td><span class="badge"><?= e($class['category']) ?></span></td>
           <td><?= e($class['level']) ?></td>
@@ -61,25 +87,60 @@ require __DIR__ . '/../includes/header.php';
               <span class="status-dot status-dot--maintenance">Inactive</span>
             <?php endif; ?>
           </td>
-          <td class="actions-cell">
-            <a href="/admin/class_form.php?id=<?= (int)$class['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
- 
-            <?php if ($class['is_active']): ?>
-              <form method="post" action="/actions/admin_delete_class.php" style="display:inline">
+          <td>
+            <div class="actions-cell">
+              <a href="/admin/class_form.php?id=<?= (int)$class['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
+
+              <?php if ($class['is_active']): ?>
+                <form method="post" action="/actions/admin_toggle_class.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="class_id" value="<?= (int)$class['id'] ?>">
+                  <input type="hidden" name="active" value="0">
+                  <button type="submit" class="btn btn-sm btn-warning"
+                          onclick='return confirm(<?= json_encode('Deactivate "' . $class['name'] . '"? It will be hidden from the schedule.') ?>)'>
+                    Deactivate
+                  </button>
+                </form>
+              <?php else: ?>
+                <form method="post" action="/actions/admin_toggle_class.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="class_id" value="<?= (int)$class['id'] ?>">
+                  <input type="hidden" name="active" value="1">
+                  <button type="submit" class="btn btn-sm btn-outline">Activate</button>
+                </form>
+              <?php endif; ?>
+
+              <form method="post" action="/actions/admin_delete_class.php">
                 <?= csrf_field() ?>
                 <input type="hidden" name="class_id" value="<?= (int)$class['id'] ?>">
                 <button type="submit" class="btn btn-sm btn-danger"
-                        onclick="return confirm('Remove class &quot;<?= e($class['name']) ?>&quot;?')">
-                  Remove
+                        onclick='return confirm(<?= json_encode('Permanently delete "' . $class['name'] . '"? This will remove all enrollments and cannot be undone.') ?>)'>
+                  Delete
                 </button>
               </form>
-            <?php endif; ?>
+            </div>
           </td>
         </tr>
         <?php endforeach; ?>
+        <tr id="classes-table-empty" class="table-empty-state" style="display:none">
+          <td colspan="8">No classes match your filters.</td>
+        </tr>
       </tbody>
     </table>
   </div>
 </main>
- 
+
+<script src="/js/admin-filter.js"></script>
+<script>
+initAdminTableFilter({
+    tableId:  'classes-table',
+    searchId: 'classes-search',
+    filters:  [
+        { id: 'classes-category', attr: 'category' },
+        { id: 'classes-level',    attr: 'level'    },
+        { id: 'classes-status',   attr: 'active'   }
+    ]
+});
+</script>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -29,7 +29,6 @@ $flash = flash_get();
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/layout.css" />
   <link rel="stylesheet" href="/css/pages.css" />
-  <link rel="stylesheet" href="/css/admin.css" />
 </head>
 <body>
 

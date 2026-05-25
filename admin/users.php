@@ -26,8 +26,23 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </header>
  
-  <div class="table-wrapper mt-l">
-    <table class="admin-table">
+  <div class="admin-filters">
+    <input type="search" id="users-search" placeholder="Search name, username or email…">
+    <select id="users-role">
+      <option value="">All roles</option>
+      <option value="member">Member</option>
+      <option value="trainer">Trainer</option>
+      <option value="admin">Admin</option>
+    </select>
+    <select id="users-status">
+      <option value="">All statuses</option>
+      <option value="1">Active</option>
+      <option value="0">Inactive</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper mt-m">
+    <table class="admin-table" id="users-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -40,8 +55,14 @@ require __DIR__ . '/../includes/header.php';
         </tr>
       </thead>
       <tbody>
-        <?php foreach ($users as $user): ?>
-        <tr class="<?= $user['is_active'] ? '' : 'row-inactive' ?>">
+        <?php
+        $currentUserId = (int)(current_user()['id'] ?? 0);
+        foreach ($users as $user):
+        ?>
+        <tr class="<?= $user['is_active'] ? '' : 'row-inactive' ?>"
+            data-search="<?= e(strtolower($user['full_name'] . ' ' . $user['username'] . ' ' . $user['email'])) ?>"
+            data-role="<?= e($user['role']) ?>"
+            data-active="<?= $user['is_active'] ? '1' : '0' ?>">
           <td><?= e($user['full_name']) ?></td>
           <td><code><?= e($user['username']) ?></code></td>
           <td><?= e($user['email']) ?></td>
@@ -58,45 +79,72 @@ require __DIR__ . '/../includes/header.php';
               <span class="status-dot status-dot--maintenance">Inactive</span>
             <?php endif; ?>
           </td>
-          <td class="actions-cell">
-            <a href="/admin/user_form.php?id=<?= (int)$user['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
- 
-            <?php if ($user['is_active']): ?>
-              <form method="post" action="/actions/admin_toggle_user.php" style="display:inline">
-                <?= csrf_field() ?>
-                <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
-                <input type="hidden" name="active" value="0">
-                <button type="submit" class="btn btn-sm btn-danger"
-                        onclick="return confirm('Deactivate <?= e($user['full_name']) ?>?')">
-                  Deactivate
-                </button>
-              </form>
-            <?php else: ?>
-              <form method="post" action="/actions/admin_toggle_user.php" style="display:inline">
-                <?= csrf_field() ?>
-                <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
-                <input type="hidden" name="active" value="1">
-                <button type="submit" class="btn btn-sm btn-outline">Activate</button>
-              </form>
-            <?php endif; ?>
- 
-            <?php if ($user['role'] !== 'admin'): ?>
-              <form method="post" action="/actions/admin_promote_user.php" style="display:inline">
-                <?= csrf_field() ?>
-                <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
-                <button type="submit" class="btn btn-sm btn-warning"
-                        onclick="return confirm('Promote <?= e($user['full_name']) ?> to Admin?')">
-                  Promote
-                </button>
-              </form>
-            <?php endif; ?>
+          <td>
+            <div class="actions-cell">
+              <a href="/admin/user_form.php?id=<?= (int)$user['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
+
+              <?php if ($user['is_active'] && (int)$user['id'] !== $currentUserId): ?>
+                <form method="post" action="/actions/admin_toggle_user.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
+                  <input type="hidden" name="active" value="0">
+                  <button type="submit" class="btn btn-sm btn-danger"
+                          onclick='return confirm(<?= json_encode('Deactivate ' . $user['full_name'] . '? They will no longer be able to log in.') ?>)'>
+                    Deactivate
+                  </button>
+                </form>
+              <?php elseif (!$user['is_active']): ?>
+                <form method="post" action="/actions/admin_toggle_user.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
+                  <input type="hidden" name="active" value="1">
+                  <button type="submit" class="btn btn-sm btn-outline">Activate</button>
+                </form>
+              <?php endif; ?>
+
+              <?php if ($user['role'] !== 'admin'): ?>
+                <form method="post" action="/actions/admin_promote_user.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
+                  <button type="submit" class="btn btn-sm btn-warning"
+                          onclick='return confirm(<?= json_encode('Promote ' . $user['full_name'] . ' to Admin?') ?>)'>
+                    Promote
+                  </button>
+                </form>
+              <?php endif; ?>
+              <?php if ((int)$user['id'] !== $currentUserId): ?>
+                <form method="post" action="/actions/admin_delete_user.php">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
+                  <button type="submit" class="btn btn-sm btn-danger"
+                          onclick='return confirm(<?= json_encode('Permanently delete ' . $user['full_name'] . '? This removes all their data and cannot be undone.') ?>)'>
+                    Delete
+                  </button>
+                </form>
+              <?php endif; ?>
+            </div>
           </td>
         </tr>
         <?php endforeach; ?>
+        <tr id="users-table-empty" class="table-empty-state" style="display:none">
+          <td colspan="7">No users match your filters.</td>
+        </tr>
       </tbody>
     </table>
   </div>
 </main>
- 
+
+<script src="/js/admin-filter.js"></script>
+<script>
+initAdminTableFilter({
+    tableId:  'users-table',
+    searchId: 'users-search',
+    filters:  [
+        { id: 'users-role',   attr: 'role'   },
+        { id: 'users-status', attr: 'active' }
+    ]
+});
+</script>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>
  

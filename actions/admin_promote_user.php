@@ -38,7 +38,7 @@ if ($user['role'] === 'admin') {
 }
  
 admin_promote_to_admin($userId);
-flash_set('success', e($user['full_name']) . ' has been promoted to Admin.');
+flash_set('success', $user['full_name'] . ' has been promoted to Admin.');
 header('Location: /admin/users.php');
 exit;
  

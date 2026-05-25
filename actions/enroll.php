@@ -20,11 +20,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 csrf_verify();
 
 $class_id = (int)($_POST['class_id'] ?? 0);
-$user_id  = current_user()['id'];
+$currentUser = current_user();
+$user_id  = $currentUser['id'];
 
 $redirect = $_POST['redirect_to'] ?? '/dashboard.php';
 if (!str_starts_with($redirect, '/')) {
     $redirect = '/dashboard.php';
+}
+
+$planTiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
+if (($planTiers[$currentUser['plan'] ?? 'none'] ?? 0) < 1) {
+    flash_set('error', 'A membership plan is required to book classes.');
+    redirect($redirect);
 }
 
 if ($class_id <= 0) {

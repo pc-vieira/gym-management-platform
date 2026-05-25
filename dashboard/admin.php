@@ -50,21 +50,21 @@ require __DIR__ . '/../includes/header.php';
         <article class="card card-centered">
           <h2 class="card-title">Manage Users</h2>
           <p class="card-body">View, edit, or deactivate members and trainers.</p>
-          <a href="/admin/users.php" class="btn btn-outline btn-full mt-s">Manage Users</a>
+          <a href="/admin/users.php" class="btn btn-primary btn-full mt-s">Manage Users</a>
         </article>
       </li>
       <li>
         <article class="card card-centered">
           <h2 class="card-title">Manage Classes</h2>
           <p class="card-body">Create new classes or assign trainers.</p>
-          <a href="/admin/classes.php" class="btn btn-outline btn-full mt-s">Manage Classes</a>
+          <a href="/admin/classes.php" class="btn btn-primary btn-full mt-s">Manage Classes</a>
         </article>
       </li>
       <li>
         <article class="card card-centered">
           <h2 class="card-title">Manage Equipment</h2>
           <p class="card-body">Update equipment status and details.</p>
-          <a href="/admin/equipment.php" class="btn btn-outline btn-full mt-s">Manage Equipment</a>
+          <a href="/admin/equipment.php" class="btn btn-primary btn-full mt-s">Manage Equipment</a>
         </article>
       </li>
     </ul>

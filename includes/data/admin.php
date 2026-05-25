@@ -31,8 +31,9 @@ function admin_get_user(int $id): ?array {
     return $row ?: null;
 }
  
-function admin_create_user(string $fullName, string $username, string $email, string $passwordHash, string $role, string $plan = 'none'): void {
-    $stmt = getDB()->prepare(
+function admin_create_user(string $fullName, string $username, string $email, string $passwordHash, string $role, string $plan = 'none'): int {
+    $db   = getDB();
+    $stmt = $db->prepare(
         'INSERT INTO Users (full_name, username, email, password_hash, role, plan) VALUES (:name, :username, :email, :hash, :role, :plan)'
     );
     $stmt->execute([
@@ -43,6 +44,7 @@ function admin_create_user(string $fullName, string $username, string $email, st
         ':role'     => $role,
         ':plan'     => $plan,
     ]);
+    return (int)$db->lastInsertId();
 }
  
 function admin_update_user(int $id, string $fullName, string $username, string $email, string $role, string $plan, int $isActive): void {
@@ -60,11 +62,20 @@ function admin_update_user(int $id, string $fullName, string $username, string $
     ]);
 }
  
+function admin_delete_user(int $id): void {
+    $stmt = getDB()->prepare('DELETE FROM Users WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+}
+
 function admin_set_user_active(int $id, int $isActive): void {
     $stmt = getDB()->prepare('UPDATE Users SET is_active = :active WHERE id = :id');
     $stmt->execute([':active' => $isActive, ':id' => $id]);
 }
  
+function admin_count_admins(): int {
+    return (int)getDB()->query("SELECT COUNT(*) FROM Users WHERE role = 'admin'")->fetchColumn();
+}
+
 function admin_promote_to_admin(int $id): void {
     $stmt = getDB()->prepare("UPDATE Users SET role = 'admin' WHERE id = :id");
     $stmt->execute([':id' => $id]);
@@ -151,8 +162,40 @@ function admin_update_class(int $id, string $name, string $description, string $
     ]);
 }
  
+function admin_set_class_active(int $id, int $isActive): void {
+    $stmt = getDB()->prepare('UPDATE Classes SET is_active = :active WHERE id = :id');
+    $stmt->execute([':active' => $isActive, ':id' => $id]);
+}
+
+/**
+ * Returns the first class that would overlap with the given slot for a trainer.
+ * Two classes overlap when their time intervals [start, start+duration) intersect.
+ * Pass $excludeId > 0 when editing to ignore the class being updated.
+ */
+function trainer_schedule_conflict(int $trainerId, string $dayOfWeek, string $startTime, int $durationMin, int $excludeId = 0): ?array {
+    $stmt = getDB()->prepare(
+        "SELECT name, start_time, duration_min, day_of_week FROM Classes
+         WHERE trainer_id  = :trainer
+           AND day_of_week = :day
+           AND is_active   = 1
+           AND id         != :exclude
+           AND time(:new_start) < time(start_time, '+' || duration_min || ' minutes')
+           AND time(start_time) < time(:new_start, '+' || :new_dur || ' minutes')
+         LIMIT 1"
+    );
+    $stmt->execute([
+        ':trainer'   => $trainerId,
+        ':day'       => $dayOfWeek,
+        ':new_start' => $startTime,
+        ':new_dur'   => $durationMin,
+        ':exclude'   => $excludeId,
+    ]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
 function admin_delete_class(int $id): void {
-    $stmt = getDB()->prepare('UPDATE Classes SET is_active = 0 WHERE id = :id');
+    $stmt = getDB()->prepare('DELETE FROM Classes WHERE id = :id');
     $stmt->execute([':id' => $id]);
 }
  

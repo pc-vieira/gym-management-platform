@@ -27,8 +27,25 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </header>
  
-  <div class="table-wrapper mt-l">
-    <table class="admin-table">
+  <div class="admin-filters">
+    <input type="search" id="equip-search" placeholder="Search name or code…">
+    <select id="equip-category">
+      <option value="">All categories</option>
+      <option value="cardio">Cardio</option>
+      <option value="strength">Strength</option>
+      <option value="functional">Functional</option>
+      <option value="recovery">Recovery</option>
+    </select>
+    <select id="equip-status">
+      <option value="">All statuses</option>
+      <option value="available">Available</option>
+      <option value="in-use">In use</option>
+      <option value="maintenance">Maintenance</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper mt-m">
+    <table class="admin-table" id="equipment-table">
       <thead>
         <tr>
           <th>Code</th>
@@ -41,7 +58,9 @@ require __DIR__ . '/../includes/header.php';
       </thead>
       <tbody>
         <?php foreach ($equipment as $item): ?>
-        <tr>
+        <tr data-search="<?= e(strtolower($item['name'] . ' ' . $item['equipment_code'] . ' ' . ($item['zone'] ?? ''))) ?>"
+            data-category="<?= e($item['category']) ?>"
+            data-status="<?= e($item['status']) ?>">
           <td><code><?= e($item['equipment_code']) ?></code></td>
           <td><?= e($item['name']) ?></td>
           <td><span class="badge"><?= e($item['category']) ?></span></td>
@@ -59,23 +78,39 @@ require __DIR__ . '/../includes/header.php';
               <?= e($item['status']) ?>
             </span>
           </td>
-          <td class="actions-cell">
-            <a href="/admin/equipment_form.php?id=<?= (int)$item['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
- 
-            <form method="post" action="/actions/admin_delete_equipment.php" style="display:inline">
-              <?= csrf_field() ?>
-              <input type="hidden" name="equipment_id" value="<?= (int)$item['id'] ?>">
-              <button type="submit" class="btn btn-sm btn-danger"
-                      onclick="return confirm('Delete &quot;<?= e($item['name']) ?>&quot;? This cannot be undone.')">
-                Delete
-              </button>
-            </form>
+          <td>
+            <div class="actions-cell">
+              <a href="/admin/equipment_form.php?id=<?= (int)$item['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
+              <form method="post" action="/actions/admin_delete_equipment.php">
+                <?= csrf_field() ?>
+                <input type="hidden" name="equipment_id" value="<?= (int)$item['id'] ?>">
+                <button type="submit" class="btn btn-sm btn-danger"
+                        onclick='return confirm(<?= json_encode('Delete "' . $item['name'] . '"? This cannot be undone.') ?>)'>
+                  Delete
+                </button>
+              </form>
+            </div>
           </td>
         </tr>
         <?php endforeach; ?>
+        <tr id="equipment-table-empty" class="table-empty-state" style="display:none">
+          <td colspan="6">No equipment matches your filters.</td>
+        </tr>
       </tbody>
     </table>
   </div>
 </main>
- 
+
+<script src="/js/admin-filter.js"></script>
+<script>
+initAdminTableFilter({
+    tableId:  'equipment-table',
+    searchId: 'equip-search',
+    filters:  [
+        { id: 'equip-category', attr: 'category' },
+        { id: 'equip-status',   attr: 'status'   }
+    ]
+});
+</script>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

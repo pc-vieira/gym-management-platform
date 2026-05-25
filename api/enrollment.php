@@ -28,9 +28,30 @@ if (!hash_equals(csrf_token(), $submitted)) {
     exit;
 }
 
+// Rate limiting: max 15 actions per 60 seconds
+$now = time();
+$_SESSION['enroll_attempts'] = array_filter(
+    $_SESSION['enroll_attempts'] ?? [],
+    fn(int $t) => $now - $t < 60
+);
+if (count($_SESSION['enroll_attempts']) >= 15) {
+    http_response_code(429);
+    echo json_encode(['success' => false, 'message' => 'Too many requests. Please wait a moment.']);
+    exit;
+}
+$_SESSION['enroll_attempts'][] = $now;
+
+$currentUser = current_user();
+$planTiers   = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
+if (($planTiers[$currentUser['plan'] ?? 'none'] ?? 0) < 1) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'A membership plan is required to book classes.']);
+    exit;
+}
+
 $action  = $_POST['action'] ?? '';
 $classId = (int)($_POST['class_id'] ?? 0);
-$userId  = (int)current_user()['id'];
+$userId  = (int)$currentUser['id'];
 
 if ($classId <= 0 || !in_array($action, ['enroll', 'cancel'], true)) {
     http_response_code(400);
