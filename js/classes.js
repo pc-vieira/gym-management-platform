@@ -126,7 +126,7 @@
 
 
         let reviewBtn = '';
-        if (isMember && cls.can_review && (enrollStatus === 'enrolled' || enrollStatus === 'waitlist')) {
+        if (isMember && cls.can_review && enrollStatus === 'enrolled') {
             const btnLabel = cls.has_reviewed ? 'Edit Review' : 'Review';
             reviewBtn = `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${cls.id}" data-class-name="${escHtml(cls.name)}">${btnLabel}</button>`;
         }
@@ -257,10 +257,12 @@
         if (actions) {
             actions.innerHTML = '';
             const className = card.querySelector('h3.card-title')?.textContent || '';
-            // Member is enrolled, so they can write a review. Render the review button immediately.
-            actions.insertAdjacentHTML('beforeend', 
-                `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${classId}" data-class-name="${escHtml(className)}">Review</button>`
-            );
+            // Member is enrolled, so they can write a review. Render the review button immediately if they are not waitlisted.
+            if (data.status === 'enrolled') {
+                actions.insertAdjacentHTML('beforeend', 
+                    `<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="${classId}" data-class-name="${escHtml(className)}">Review</button>`
+                );
+            }
             actions.insertAdjacentHTML('beforeend', buildCancelForm(classId, csrfToken));
         }
 

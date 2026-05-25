@@ -87,7 +87,7 @@ function render_class_card(array $class, array $options = []): void {
         <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
           <?php
             $currentUser = current_user();
-            if ($currentUser && $currentUser['role'] === 'member' && ($enrollmentStatus === 'enrolled' || $enrollmentStatus === 'waitlist')) {
+            if ($currentUser && $currentUser['role'] === 'member' && $enrollmentStatus === 'enrolled') {
                 if (member_can_review((int)$currentUser['id'], (int)$class['id'])) {
                     $hasReviewed = get_member_class_review((int)$currentUser['id'], (int)$class['id']) !== null;
                     $btnLabel = $hasReviewed ? 'Edit Review' : 'Review';

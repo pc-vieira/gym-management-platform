@@ -54,8 +54,8 @@ function get_member_class_review(int $memberId, int $classId): ?array {
 }
 
 function member_can_review(int $memberId, int $classId): bool {
-    // Member can review or update their review if they are enrolled (either active enrollment or waitlisted status)
-    $stmt = getDB()->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? LIMIT 1");
+    // Member can review or update their review if they are enrolled (not waitlisted)
+    $stmt = getDB()->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? AND status = 'enrolled' LIMIT 1");
     $stmt->execute([$memberId, $classId]);
     return (bool)$stmt->fetchColumn();
 }
