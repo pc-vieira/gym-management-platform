@@ -9,6 +9,11 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/components.php';
 require_once __DIR__ . '/includes/data.php';
 
+if (is_logged_in() && current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
+    flash_set('error', 'Please choose a membership plan to view gym equipment.');
+    redirect('/payment.php');
+}
+
 $pageTitle       = 'Equipment | LTW Gym';
 $pageDescription = 'Check real-time availability of gym equipment in the main training area.';
 $activePage      = 'equipment';

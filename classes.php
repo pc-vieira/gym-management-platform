@@ -9,6 +9,11 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/data.php';
 require_once __DIR__ . '/includes/components.php';
 
+if (is_logged_in() && current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
+    flash_set('error', 'Please choose a membership plan to access gym classes.');
+    redirect('/payment.php');
+}
+
 $pageTitle       = 'Classes | LTW Gym';
 $pageDescription = 'Browse and filter available fitness classes by type, trainer, day, and experience level.';
 $activePage      = 'classes';

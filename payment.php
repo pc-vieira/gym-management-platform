@@ -27,15 +27,6 @@ $plans = [
 $tiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
 
 $selectedPlan = valid_filter($_GET['plan'] ?? '', ['starter', 'pro', 'elite']);
-if ($selectedPlan === '') {
-    foreach (array_keys($plans) as $key) {
-        if (($tiers[$key] ?? 0) > ($tiers[$currentPlan] ?? 0)) {
-            $selectedPlan = $key;
-            break;
-        }
-    }
-}
-if ($selectedPlan === '') $selectedPlan = 'starter';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -97,10 +88,10 @@ require __DIR__ . '/includes/header.php';
     </form>
     <?php endif; ?>
 
-    <?php $isInitialDowngrade = ($tiers[$selectedPlan] ?? 0) < ($tiers[$currentPlan] ?? 0); ?>
+    <?php $isInitialDowngrade = $selectedPlan !== '' && ($tiers[$selectedPlan] ?? 0) < ($tiers[$currentPlan] ?? 0); ?>
 
     <!-- Payment / confirmation card -->
-    <div class="standalone-card-lg card mt-m"
+    <div id="payment-details-container" class="standalone-card-lg card mt-m <?= ($selectedPlan === '') ? 'hidden' : '' ?>"
          data-current-tier="<?= $tiers[$currentPlan] ?? 0 ?>"
          data-current-plan="<?= attr($currentPlan) ?>">
         <div class="card-header">
@@ -108,7 +99,7 @@ require __DIR__ . '/includes/header.php';
                 <?= $isInitialDowngrade ? 'Confirm Downgrade' : 'Payment Details' ?>
             </h2>
             <span class="badge" id="selected-plan-badge">
-                <?= e($plans[$selectedPlan]['label']) ?> — <?= e($plans[$selectedPlan]['price']) ?>/mo
+                <?= $selectedPlan !== '' ? e($plans[$selectedPlan]['label']) . ' — ' . e($plans[$selectedPlan]['price']) . '/mo' : '' ?>
             </span>
         </div>
 
@@ -207,7 +198,7 @@ require __DIR__ . '/includes/header.php';
 
                 <div class="card-body">
                     <button type="submit" class="btn btn-primary btn-sm" id="pay-btn">
-                        Pay <?= e($plans[$selectedPlan]['price']) ?>/mo
+                        Pay <?= $selectedPlan !== '' ? e($plans[$selectedPlan]['price']) . '/mo' : '' ?>
                     </button>
                 </div>
             </form>

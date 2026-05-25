@@ -731,7 +731,8 @@
 
 .standalone-card-lg {
     width: 100%;
-    max-width: 600px;
+    max-width: 900px;
+    margin-inline: auto;
 }
 
 .standalone-card-header {

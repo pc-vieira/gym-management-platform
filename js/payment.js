@@ -18,14 +18,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const sectionDown = document.getElementById('section-downgrade');
     const formTitle   = document.getElementById('form-title');
 
+    // Make the entire card clickable
+    document.querySelectorAll('[data-plan-card]').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.btn')) return;
+            const btn = card.querySelector('.plan-select-btn, .current-plan-select-btn');
+            btn?.click();
+        });
+    });
+
     document.querySelectorAll('.plan-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+            const plan      = btn.dataset.plan;
+            const card      = btn.closest('[data-plan-card]');
+            const isAlreadySelected = card.classList.contains('card-selected');
+
+            if (isAlreadySelected) {
+                // Deselect plan
+                planInput.value = '';
+                document.getElementById('downgrade-plan-input').value = '';
+                planBadge.textContent = '';
+                
+                card.classList.remove('card-selected');
+                btn.textContent = 'Choose';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline');
+
+                const container = document.getElementById('payment-details-container');
+                if (container) {
+                    container.classList.add('hidden');
+                }
+                return;
+            }
+
             exitChangeMethodMode();
 
-            const plan      = btn.dataset.plan;
             const label     = btn.dataset.label;
             const price     = btn.dataset.price;
-            const planTier  = parseInt(btn.closest('[data-plan-card]').dataset.planTier ?? '0', 10);
+            const planTier  = parseInt(card.dataset.planTier ?? '0', 10);
             const isDowngrade = planTier < currentTier;
 
             planInput.value = plan;
@@ -38,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formTitle.textContent = isDowngrade ? 'Confirm Downgrade' : 'Payment Details';
 
             document.querySelectorAll('[data-plan-card]').forEach(c => c.classList.remove('card-selected'));
-            btn.closest('[data-plan-card]').classList.add('card-selected');
+            card.classList.add('card-selected');
 
             document.querySelectorAll('.plan-select-btn').forEach(b => {
                 const isThis = b.dataset.plan === plan;
@@ -55,10 +86,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             errorEl.classList.add('hidden');
+
+            const container = document.getElementById('payment-details-container');
+            if (container) {
+                container.classList.remove('hidden');
+                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
     });
 
     document.querySelector('.current-plan-select-btn')?.addEventListener('click', function () {
+        const card = this.closest('[data-plan-card]');
+        const isAlreadySelected = card.classList.contains('card-selected');
+
+        if (isAlreadySelected) {
+            // Deselect
+            isCurrentPlanMode = false;
+            removeInjectedFlags();
+            card.classList.remove('card-selected');
+            this.textContent = 'Choose';
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-outline');
+
+            const container = document.getElementById('payment-details-container');
+            if (container) {
+                container.classList.add('hidden');
+            }
+            return;
+        }
+
         isCurrentPlanMode = true;
         removeInjectedFlags();
         injectFlag('change_method_only', 'injected-change-method-only');
@@ -90,7 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('[data-plan-card]').forEach(c => c.classList.remove('card-selected'));
-        document.querySelector(`[data-plan-card="${currentPlan}"]`)?.classList.add('card-selected');
+        card.classList.add('card-selected');
+
+        const container = document.getElementById('payment-details-container');
+        if (container) {
+            container.classList.remove('hidden');
+        }
+
         formCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         errorEl.classList.add('hidden');
     });

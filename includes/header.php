@@ -36,38 +36,52 @@ $flash = flash_get();
   <nav class="container nav" aria-label="Main navigation">
     <a href="/index.php" class="logo" aria-label="LTW Gym — go to homepage">LTW<span>GYM</span></a>
     <ul class="nav-links" role="list">
+      <?php 
+        $currUser = is_logged_in() ? current_user() : null;
+        $isMemberWithNoPlan = $currUser && $currUser['role'] === 'member' && ($currUser['plan'] ?? 'none') === 'none';
+      ?>
       <li>
         <a href="/index.php"
            <?= $activePage === 'home' ? 'class="active" aria-current="page"' : '' ?>>
           Home
         </a>
       </li>
-      <li>
-        <a href="/classes.php"
-           <?= $activePage === 'classes' ? 'class="active" aria-current="page"' : '' ?>>
-          Classes
-        </a>
-      </li>
-      <li>
-        <a href="/equipment.php"
-           <?= $activePage === 'equipment' ? 'class="active" aria-current="page"' : '' ?>>
-          Equipment
-        </a>
-      </li>
-      <?php if (is_logged_in()): ?>
+      <?php if (!$isMemberWithNoPlan): ?>
         <li>
-          <a href="/dashboard.php"
-             <?= $activePage === 'dashboard' ? 'class="active" aria-current="page"' : '' ?>>
-            Dashboard
+          <a href="/classes.php"
+             <?= $activePage === 'classes' ? 'class="active" aria-current="page"' : '' ?>>
+            Classes
           </a>
         </li>
+        <li>
+          <a href="/equipment.php"
+             <?= $activePage === 'equipment' ? 'class="active" aria-current="page"' : '' ?>>
+            Equipment
+          </a>
+        </li>
+      <?php endif; ?>
+      <?php if (is_logged_in()): ?>
+        <?php if ($isMemberWithNoPlan): ?>
+          <li>
+            <a href="/payment.php"
+               <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
+              Membership
+            </a>
+          </li>
+        <?php else: ?>
+          <li>
+            <a href="/dashboard.php"
+               <?= $activePage === 'dashboard' ? 'class="active" aria-current="page"' : '' ?>>
+              Dashboard
+            </a>
+          </li>
+        <?php endif; ?>
         <li>
           <a href="/profile.php"
              <?= $activePage === 'profile' ? 'class="active" aria-current="page"' : '' ?>>
             Profile
           </a>
         </li>
-
       <?php else: ?>
         <li>
           <a href="/auth/login.php"
