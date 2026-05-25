@@ -9,7 +9,10 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/data.php';
 require_once __DIR__ . '/includes/components.php';
 
-if (is_logged_in() && current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
+if (!is_logged_in()) {
+    flash_set('error', 'Please log in to access gym classes.');
+    redirect('/auth/login.php');
+} elseif (current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
     flash_set('error', 'Please choose a membership plan to access gym classes.');
     redirect('/payment.php');
 }

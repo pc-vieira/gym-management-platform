@@ -43,22 +43,21 @@ function generate_svg_chart(array $assessments, string $metric, string $color, s
     $vals = array_column($data, $metric);
     $minVal = min($vals);
     $maxVal = max($vals);
-    // Add small buffer to top/bottom
-    $range = $maxVal - $minVal;
-    if ($range == 0) {
-        $minVal -= 5;
-        $maxVal += 5;
-        $range = 10;
-    } else {
-        $minVal -= $range * 0.1;
-        $maxVal += $range * 0.1;
-        $range = $maxVal - $minVal;
+
+    // Calculate scale bounds in steps of 2.0
+    $scaleMin = (double)(floor($minVal / 2) * 2);
+    $scaleMax = (double)(ceil($maxVal / 2) * 2);
+    if ($scaleMax === $scaleMin) {
+        $scaleMin -= 2.0;
+        $scaleMax += 2.0;
     }
+    $range = $scaleMax - $scaleMin;
+    $gridCount = (int)($range / 2);
 
     $points = [];
     for ($i = 0; $i < $count; $i++) {
         $x = $padding + (($width - 2 * $padding) / ($count - 1)) * $i;
-        $y = $height - $padding - (($data[$i][$metric] - $minVal) / $range) * ($height - 2 * $padding);
+        $y = $height - $padding - (($data[$i][$metric] - $scaleMin) / $range) * ($height - 2 * $padding);
         $points[] = "$x,$y";
     }
 
@@ -66,10 +65,9 @@ function generate_svg_chart(array $assessments, string $metric, string $color, s
 
     $svg = '<svg viewBox="0 0 ' . $width . ' ' . $height . '" class="assessment-chart">';
     // Grid Lines & Labels
-    $gridCount = 4;
     for ($j = 0; $j <= $gridCount; $j++) {
         $yGrid = $padding + (($height - 2 * $padding) / $gridCount) * $j;
-        $valGrid = $maxVal - ($range / $gridCount) * $j;
+        $valGrid = $scaleMax - 2.0 * $j;
         $svg .= '<line x1="' . $padding . '" y1="' . $yGrid . '" x2="' . ($width - $padding) . '" y2="' . $yGrid . '" stroke="rgba(255,255,255,0.05)" stroke-width="1" />';
         $svg .= '<text x="' . ($padding - 10) . '" y="' . ($yGrid + 4) . '" fill="var(--text-muted)" font-size="10" text-anchor="end">' . number_format((float)$valGrid, 1) . '</text>';
     }
@@ -109,98 +107,93 @@ require __DIR__ . '/includes/header.php';
     $assessments = get_member_assessments($userId);
     ?>
     
-    <div class="sidebar-layout mt-l">
-      <!-- Left side: Trend charts -->
-      <section class="main-content" aria-label="Assessment Charts">
-        <?php if (empty($assessments)): ?>
-          <article class="card card-centered">
-            <h2 class="card-title">No Assessments Yet</h2>
-            <p class="card-body">Your trainer hasn't added any physical assessments yet. Let them know next time you train!</p>
-          </article>
-        <?php else: ?>
-          <div class="grid grid-2-col">
-            <article class="card">
-              <h3 class="card-title">Weight Progress (kg)</h3>
-              <div class="chart-container mt-s">
-                <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
-              </div>
-            </article>
-
-            <article class="card">
-              <h3 class="card-title">Body Fat Progress (%)</h3>
-              <div class="chart-container mt-s">
-                <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
-              </div>
-            </article>
-          </div>
-
-          <!-- History table -->
-          <article class="card mt-l">
-            <header class="card-header">
-              <h3 class="card-title">Assessment History</h3>
-            </header>
-            <div class="table-wrap">
-              <table class="roster-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Weight</th>
-                    <th scope="col">Body Fat %</th>
-                    <th scope="col">Muscle Mass</th>
-                    <th scope="col">Height</th>
-                    <th scope="col">Trainer</th>
-                    <th scope="col">Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php foreach ($assessments as $pa): ?>
-                    <tr>
-                      <th scope="row"><?= e(date('d M Y', strtotime($pa['assessment_date']))) ?></th>
-                      <td><strong><?= e($pa['weight']) ?> kg</strong></td>
-                      <td><?= e($pa['body_fat_percent']) ?> %</td>
-                      <td><?= e($pa['muscle_mass']) ?> kg</td>
-                      <td><?= e($pa['height']) ?> cm</td>
-                      <td class="text-muted"><?= e($pa['trainer_name'] ?? 'TBA') ?></td>
-                      <td class="text-muted small"><?= e($pa['notes'] ?? '—') ?></td>
-                    </tr>
-                  <?php endforeach; ?>
-                </tbody>
-              </table>
-            </div>
-          </article>
-        <?php endif; ?>
-      </section>
-
-      <!-- Right side: Sidebar summary -->
-      <?php if (!empty($assessments)): 
-        $latest = $assessments[0];
+    <?php if (empty($assessments)): ?>
+      <article class="standalone-card-lg card card-centered mt-l">
+        <h2 class="card-title">No Assessments Yet</h2>
+        <p class="card-body">Your trainer hasn't added any physical assessments yet. Let them know next time you train!</p>
+      </article>
+    <?php else: ?>
+      <?php 
+      $latest = $assessments[0];
       ?>
-        <aside class="sidebar-sticky" aria-label="Latest assessment metrics">
-          <article class="card card-featured">
-            <h3 class="card-title">Latest Metrics</h3>
-            <p class="text-muted mb-s"><?= e(date('d M Y', strtotime($latest['assessment_date']))) ?></p>
-            <dl class="metrics-list">
-              <div class="metric-item-row">
-                <dt>Weight</dt>
-                <dd><?= e($latest['weight']) ?> kg</dd>
-              </div>
-              <div class="metric-item-row">
-                <dt>Body Fat</dt>
-                <dd><?= e($latest['body_fat_percent']) ?>%</dd>
-              </div>
-              <div class="metric-item-row">
-                <dt>Muscle Mass</dt>
-                <dd><?= e($latest['muscle_mass']) ?> kg</dd>
-              </div>
-              <div class="metric-item-row">
-                <dt>Height</dt>
-                <dd><?= e($latest['height']) ?> cm</dd>
-              </div>
-            </dl>
-          </article>
-        </aside>
-      <?php endif; ?>
-    </div>
+      
+      <!-- Top: Latest Metrics centered and full width -->
+      <article class="card card-featured card-centered mt-l">
+        <h3 class="card-title">Latest Metrics</h3>
+        <p class="text-muted mb-s"><?= e(date('d M Y', strtotime($latest['assessment_date']))) ?></p>
+        
+        <div class="metrics-horizontal">
+          <div class="metric-card-item">
+            <span class="metric-label">Weight</span>
+            <span class="metric-value"><?= e($latest['weight']) ?> kg</span>
+          </div>
+          <div class="metric-card-item">
+            <span class="metric-label">Body Fat</span>
+            <span class="metric-value"><?= e($latest['body_fat_percent']) ?>%</span>
+          </div>
+          <div class="metric-card-item">
+            <span class="metric-label">Muscle Mass</span>
+            <span class="metric-value"><?= e($latest['muscle_mass']) ?> kg</span>
+          </div>
+          <div class="metric-card-item">
+            <span class="metric-label">Height</span>
+            <span class="metric-value"><?= e($latest['height']) ?> cm</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Middle: Two charts (weight progress left, body fat progress right) -->
+      <div class="grid grid-2-col mt-l">
+        <article class="card">
+          <h3 class="card-title">Weight Progress (kg)</h3>
+          <div class="chart-container mt-s">
+            <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Body Fat Progress (%)</h3>
+          <div class="chart-container mt-s">
+            <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom: Assessment History table -->
+      <article class="card mt-l">
+        <header class="card-header">
+          <h3 class="card-title">Assessment History</h3>
+        </header>
+        <div class="table-wrap">
+          <table class="roster-table table-centered">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Body Fat %</th>
+                <th scope="col">Muscle Mass</th>
+                <th scope="col">Height</th>
+                <th scope="col">Trainer</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($assessments as $pa): ?>
+                <tr>
+                  <th scope="row"><?= e(date('d M Y', strtotime($pa['assessment_date']))) ?></th>
+                  <td><strong><?= e($pa['weight']) ?> kg</strong></td>
+                  <td><?= e($pa['body_fat_percent']) ?> %</td>
+                  <td><?= e($pa['muscle_mass']) ?> kg</td>
+                  <td><?= e($pa['height']) ?> cm</td>
+                  <td class="text-muted"><?= e($pa['trainer_name'] ?? 'TBA') ?></td>
+                  <td class="text-muted small"><?= e($pa['notes'] ?? '—') ?></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    <?php endif; ?>
 
   <?php elseif ($role === 'trainer'): ?>
     <?php
@@ -277,7 +270,12 @@ require __DIR__ . '/includes/header.php';
                 <form action="/actions/add_assessment.php" method="POST" class="form mt-s">
                   <?= csrf_field() ?>
                   <input type="hidden" name="member_id" value="<?= $selectedMemberId ?>">
-                  
+
+                  <div class="input-group">
+                    <label for="assessment_date" class="label">Assessment Date</label>
+                    <input type="date" name="assessment_date" id="assessment_date" class="input" required value="<?= date('Y-m-d') ?>">
+                  </div>
+
                   <div class="input-group">
                     <label for="weight" class="label">Weight (kg)</label>
                     <input type="number" step="0.1" name="weight" id="weight" class="input" required min="30" max="250">
@@ -315,9 +313,15 @@ require __DIR__ . '/includes/header.php';
                   </article>
                 <?php else: ?>
                   <article class="card">
-                    <h3 class="card-title">Trends</h3>
+                    <h3 class="card-title">Weight Progress (kg)</h3>
                     <div class="chart-container mt-s">
                       <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
+                    </div>
+                  </article>
+                  <article class="card mt-m">
+                    <h3 class="card-title">Body Fat Progress (%)</h3>
+                    <div class="chart-container mt-s">
+                      <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
                     </div>
                   </article>
                 <?php endif; ?>
@@ -331,7 +335,7 @@ require __DIR__ . '/includes/header.php';
                   <h3 class="card-title">Assessment History</h3>
                 </header>
                 <div class="table-wrap">
-                  <table class="roster-table">
+                  <table class="roster-table table-centered">
                     <thead>
                       <tr>
                         <th scope="col">Date</th>
@@ -345,7 +349,14 @@ require __DIR__ . '/includes/header.php';
                     <tbody>
                       <?php foreach ($assessments as $pa): ?>
                         <tr>
-                          <th scope="row"><?= e(date('d M Y', strtotime($pa['assessment_date']))) ?></th>
+                          <th scope="row" style="vertical-align: middle;">
+                            <form action="/actions/update_assessment_date.php" method="POST" style="display: flex; align-items: center; justify-content: center; margin: 0; font-weight: normal; width: 100%;">
+                              <?= csrf_field() ?>
+                              <input type="hidden" name="assessment_id" value="<?= (int)$pa['id'] ?>">
+                              <input type="hidden" name="member_id" value="<?= $selectedMemberId ?>">
+                              <input type="date" name="assessment_date" class="input" style="width: 140px; padding: 6px var(--space-xs); font-size: 0.85rem; height: auto; background: #151515; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text);" value="<?= attr(date('Y-m-d', strtotime($pa['assessment_date']))) ?>" required onchange="if (this.value !== this.defaultValue) this.form.submit();">
+                            </form>
+                          </th>
                           <td><strong><?= e($pa['weight']) ?> kg</strong></td>
                           <td><?= e($pa['body_fat_percent']) ?> %</td>
                           <td><?= e($pa['muscle_mass']) ?> kg</td>

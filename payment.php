@@ -7,21 +7,23 @@ require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/sanitize.php';
 require_once __DIR__ . '/includes/helpers.php';
 
-require_role('member', '/index.php');
+if (is_logged_in() && current_role() !== 'member') {
+    redirect('/index.php?error=unauthorized');
+}
 
 $pageTitle  = 'Choose a Plan | LTW Gym';
 $activePage = 'payment';
 
 $user         = current_user();
-$currentPlan  = $user['plan'] ?? 'none';
-$savedMethod  = $user['payment_method'] ?? null;
-$savedSummary = $user['payment_summary'] ?? null;
+$currentPlan  = $user ? ($user['plan'] ?? 'none') : 'none';
+$savedMethod  = $user ? ($user['payment_method'] ?? null) : null;
+$savedSummary = $user ? ($user['payment_summary'] ?? null) : null;
 $hasSaved     = $savedMethod !== null;
 
 $plans = [
-    'starter' => ['label' => 'Starter',    'price' => '€39', 'perks' => ['Basic Equipment Access', 'Standard Group Classes', 'Locker Room Access']],
-    'pro'     => ['label' => 'Pro Member', 'price' => '€59', 'perks' => ['All Starter Benefits', 'Advanced Workshop Access', 'Personalised Goals Track']],
-    'elite'   => ['label' => 'Elite Club', 'price' => '€99', 'perks' => ['Unlimited Access 24/7', 'Private Coaching Sessions', 'Premium Wellness Suite']],
+    'starter' => ['label' => 'Starter',    'price' => '€39', 'perks' => ['Basic Equipment Access', 'Standard Group Classes', 'Locker Room Access'],           'cta' => 'Choose Plan'],
+    'pro'     => ['label' => 'Pro Member', 'price' => '€59', 'perks' => ['All Starter Benefits', 'Advanced Workshop Access', 'Personalised Goals Track'],      'cta' => 'Most Popular'],
+    'elite'   => ['label' => 'Elite Club', 'price' => '€99', 'perks' => ['Unlimited Access 24/7', 'Private Coaching Sessions', 'Premium Wellness Suite'],      'cta' => 'Go Elite'],
 ];
 
 $tiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
@@ -31,7 +33,7 @@ $selectedPlan = valid_filter($_GET['plan'] ?? '', ['starter', 'pro', 'elite']);
 require __DIR__ . '/includes/header.php';
 ?>
 
-<main class="container">
+<main class="container" <?= !is_logged_in() ? 'data-guest="1"' : '' ?>>
     <header class="page-header">
         <span class="badge">Membership</span>
         <h1>Choose your<br /><span>Plan</span></h1>
@@ -44,11 +46,12 @@ require __DIR__ . '/includes/header.php';
             $isSelected  = $key === $selectedPlan;
             $isDowngrade = ($tiers[$key] ?? 0) < ($tiers[$currentPlan] ?? 0);
             $featured    = $currentPlan === 'none' ? $key === 'pro' : $isCurrent;
+            $btnClass    = $isSelected ? 'btn-primary' : ($featured ? 'btn-primary' : 'btn-outline');
         ?>
             <li>
                 <article class="card card-centered <?= $featured ? 'card-featured' : '' ?> <?= $isSelected ? 'card-selected' : '' ?>"
                          data-plan-card="<?= $key ?>" data-plan-tier="<?= $tiers[$key] ?>">
-                    <h2 class="card-title"><?= e($plan['label']) ?></h2>
+                    <h3 class="card-title"><?= e($plan['label']) ?></h3>
                     <p class="price-text"><?= e($plan['price']) ?><small>/mo</small></p>
                     <ul>
                         <?php foreach ($plan['perks'] as $perk): ?>
@@ -61,16 +64,18 @@ require __DIR__ . '/includes/header.php';
                                 class="btn btn-outline btn-full mt-xs current-plan-select-btn"
                                 data-plan="<?= $key ?>"
                                 data-label="<?= attr($plan['label']) ?>"
-                                data-price="<?= attr($plan['price']) ?>">
+                                data-price="<?= attr($plan['price']) ?>"
+                                data-cta="Choose">
                             Choose
                         </button>
                     <?php else: ?>
                         <button type="button"
-                                class="btn <?= $isSelected ? 'btn-primary' : 'btn-outline' ?> btn-full plan-select-btn"
+                                class="btn <?= $btnClass ?> btn-full plan-select-btn"
                                 data-plan="<?= $key ?>"
                                 data-label="<?= attr($plan['label']) ?>"
-                                data-price="<?= attr($plan['price']) ?>">
-                            <?= $isSelected ? 'Selected' : 'Choose' ?>
+                                data-price="<?= attr($plan['price']) ?>"
+                                data-cta="<?= attr($plan['cta']) ?>">
+                            <?= $isSelected ? 'Selected' : e($plan['cta']) ?>
                         </button>
                     <?php endif; ?>
                 </article>
@@ -90,6 +95,7 @@ require __DIR__ . '/includes/header.php';
 
     <?php $isInitialDowngrade = $selectedPlan !== '' && ($tiers[$selectedPlan] ?? 0) < ($tiers[$currentPlan] ?? 0); ?>
 
+    <?php if (is_logged_in()): ?>
     <!-- Payment / confirmation card -->
     <div id="payment-details-container" class="standalone-card-lg card mt-m <?= ($selectedPlan === '') ? 'hidden' : '' ?>"
          data-current-tier="<?= $tiers[$currentPlan] ?? 0 ?>"
@@ -204,6 +210,7 @@ require __DIR__ . '/includes/header.php';
             </form>
         </div>
     </div>
+    <?php endif; ?>
 </main>
 
 <script src="/js/payment.js"></script>

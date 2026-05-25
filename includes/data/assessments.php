@@ -18,12 +18,28 @@ function get_member_assessments(int $memberId): array {
     return $stmt->fetchAll();
 }
 
-function add_physical_assessment(int $memberId, int $trainerId, float $weight, float $bodyFat, float $muscleMass, float $height, ?string $notes): void {
+function add_physical_assessment(int $memberId, int $trainerId, string $date, float $weight, float $bodyFat, float $muscleMass, float $height, ?string $notes): void {
     $stmt = getDB()->prepare(
-        "INSERT INTO PhysicalAssessments (member_id, trainer_id, weight, body_fat_percent, muscle_mass, height, notes)
-         VALUES (?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO PhysicalAssessments (member_id, trainer_id, assessment_date, weight, body_fat_percent, muscle_mass, height, notes)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     );
-    $stmt->execute([$memberId, $trainerId, $weight, $bodyFat, $muscleMass, $height, $notes ? trim($notes) : null]);
+    $stmt->execute([$memberId, $trainerId, $date, $weight, $bodyFat, $muscleMass, $height, $notes ? trim($notes) : null]);
+}
+
+function update_assessment_date_for_trainer(int $assessmentId, int $trainerId, string $date): bool {
+    $stmt = getDB()->prepare(
+        "UPDATE PhysicalAssessments
+         SET assessment_date = ?
+         WHERE id = ? AND member_id IN (
+             SELECT DISTINCT u.id
+             FROM ClassEnrollments ce
+             JOIN Classes c ON ce.class_id = c.id
+             JOIN Users u ON ce.member_id = u.id
+             WHERE c.trainer_id = ?
+         )"
+    );
+    $stmt->execute([$date, $assessmentId, $trainerId]);
+    return $stmt->rowCount() > 0;
 }
 
 function get_trainer_members(int $trainerId): array {

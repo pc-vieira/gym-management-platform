@@ -23,11 +23,21 @@ csrf_verify();
 
 $trainerId = (int)current_user()['id'];
 $memberId  = (int)($_POST['member_id'] ?? 0);
+$date      = trim($_POST['assessment_date'] ?? '');
 $weight    = (float)($_POST['weight'] ?? 0.0);
 $bodyFat   = (float)($_POST['body_fat_percent'] ?? 0.0);
 $muscle    = (float)($_POST['muscle_mass'] ?? 0.0);
 $height    = (float)($_POST['height'] ?? 0.0);
 $notes     = trim($_POST['notes'] ?? '');
+
+if ($date === '') {
+    $date = date('Y-m-d');
+}
+
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+    flash_set('error', 'Invalid date format. Use YYYY-MM-DD.');
+    redirect('/physical_assessments.php?member_id=' . $memberId);
+}
 
 if ($memberId <= 0 || $weight <= 0 || $bodyFat <= 0 || $muscle <= 0 || $height <= 0) {
     flash_set('error', 'Please fill all numeric fields with valid positive values.');
@@ -50,7 +60,7 @@ if (!$authorized) {
 }
 
 try {
-    add_physical_assessment($memberId, $trainerId, $weight, $bodyFat, $muscle, $height, $notes);
+    add_physical_assessment($memberId, $trainerId, $date, $weight, $bodyFat, $muscle, $height, $notes);
     flash_set('success', 'Physical assessment recorded successfully.');
 } catch (Throwable $e) {
     flash_set('error', 'An error occurred while saving the assessment.');

@@ -39,6 +39,7 @@ $flash = flash_get();
       <?php 
         $currUser = is_logged_in() ? current_user() : null;
         $isMemberWithNoPlan = $currUser && $currUser['role'] === 'member' && ($currUser['plan'] ?? 'none') === 'none';
+        $hideClassesAndEquipment = !is_logged_in() || $isMemberWithNoPlan;
       ?>
       <li>
         <a href="/index.php"
@@ -46,7 +47,7 @@ $flash = flash_get();
           Home
         </a>
       </li>
-      <?php if (!$isMemberWithNoPlan): ?>
+      <?php if (!$hideClassesAndEquipment): ?>
         <li>
           <a href="/classes.php"
              <?= $activePage === 'classes' ? 'class="active" aria-current="page"' : '' ?>>
@@ -83,6 +84,12 @@ $flash = flash_get();
           </a>
         </li>
       <?php else: ?>
+        <li>
+          <a href="/payment.php"
+             <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
+            Membership
+          </a>
+        </li>
         <li>
           <a href="/auth/login.php"
              <?= $activePage === 'login' ? 'class="active" aria-current="page"' : '' ?>>

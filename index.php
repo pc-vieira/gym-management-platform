@@ -22,7 +22,7 @@ require __DIR__ . '/includes/header.php';
       <p>Professional coaching and premium equipment in a space built for results.</p>
       <div class="hero-actions">
         <a href="/classes.php" class="btn btn-primary">Browse Classes</a>
-        <?php if (!is_logged_in() || (current_user()['plan'] ?? 'none') === 'none'): ?>
+        <?php if (!is_logged_in()): ?>
           <a href="/auth/register.php" class="btn btn-primary">Join the Club</a>
         <?php endif; ?>
       </div>

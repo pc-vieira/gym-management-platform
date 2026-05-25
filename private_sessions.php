@@ -133,7 +133,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
             <p class="text-muted card-body">You have no private sessions booked yet.</p>
           <?php else: ?>
             <div class="table-wrap">
-              <table class="roster-table">
+              <table class="roster-table table-centered">
                 <thead>
                   <tr>
                     <th scope="col">Date</th>

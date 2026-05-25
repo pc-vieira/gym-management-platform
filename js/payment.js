@@ -11,6 +11,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ─── Plan card selection ──────────────────────────────────────
 
+    const containerEl = document.querySelector('main.container');
+    const isGuest = containerEl && containerEl.dataset.guest === '1';
+
+    if (isGuest) {
+        document.querySelectorAll('[data-plan-card]').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                const plan = card.dataset.planCard;
+                window.location.href = `/auth/register.php?plan=${plan}`;
+            });
+        });
+        return;
+    }
+
     const formCard    = document.querySelector('[data-current-tier]');
     const currentTier = parseInt(formCard?.dataset.currentTier ?? '0', 10);
     const currentPlan = formCard?.dataset.currentPlan ?? '';
@@ -41,9 +55,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 planBadge.textContent = '';
                 
                 card.classList.remove('card-selected');
-                btn.textContent = 'Choose';
-                btn.classList.remove('btn-primary');
-                btn.classList.add('btn-outline');
+                
+                // Revert all buttons to default state
+                document.querySelectorAll('.plan-select-btn').forEach(b => {
+                    b.textContent = b.dataset.cta || 'Choose';
+                    const isDefaultPrimary = (currentPlan === 'none' && b.dataset.plan === 'pro');
+                    b.classList.toggle('btn-primary', isDefaultPrimary);
+                    b.classList.toggle('btn-outline', !isDefaultPrimary);
+                });
 
                 const container = document.getElementById('payment-details-container');
                 if (container) {
@@ -73,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.querySelectorAll('.plan-select-btn').forEach(b => {
                 const isThis = b.dataset.plan === plan;
-                b.textContent = isThis ? 'Selected' : 'Choose';
+                b.textContent = isThis ? 'Selected' : (b.dataset.cta || 'Choose');
                 b.classList.toggle('btn-primary', isThis);
                 b.classList.toggle('btn-outline',  !isThis);
             });
@@ -104,7 +123,16 @@ document.addEventListener('DOMContentLoaded', () => {
             isCurrentPlanMode = false;
             removeInjectedFlags();
             card.classList.remove('card-selected');
-            this.textContent = 'Choose';
+            
+            // Revert all buttons to default state
+            document.querySelectorAll('.plan-select-btn').forEach(b => {
+                b.textContent = b.dataset.cta || 'Choose';
+                const isDefaultPrimary = (currentPlan === 'none' && b.dataset.plan === 'pro');
+                b.classList.toggle('btn-primary', isDefaultPrimary);
+                b.classList.toggle('btn-outline', !isDefaultPrimary);
+            });
+
+            this.textContent = this.dataset.cta || 'Choose';
             this.classList.remove('btn-primary');
             this.classList.add('btn-outline');
 
@@ -121,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.plan-select-btn').forEach(b => {
             const tier = parseInt(b.closest('[data-plan-card]').dataset.planTier, 10);
-            b.textContent = 'Choose';
+            b.textContent = b.dataset.cta || 'Choose';
             b.classList.remove('btn-primary');
             b.classList.add('btn-outline');
         });
