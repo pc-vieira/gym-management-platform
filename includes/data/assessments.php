@@ -42,6 +42,22 @@ function update_assessment_date_for_trainer(int $assessmentId, int $trainerId, s
     return $stmt->rowCount() > 0;
 }
 
+function update_physical_assessment_for_trainer(int $assessmentId, int $trainerId, string $date, float $weight, float $bodyFat, float $muscleMass, float $height, ?string $notes): bool {
+    $stmt = getDB()->prepare(
+        "UPDATE PhysicalAssessments
+         SET assessment_date = ?, weight = ?, body_fat_percent = ?, muscle_mass = ?, height = ?, notes = ?
+         WHERE id = ? AND member_id IN (
+             SELECT DISTINCT u.id
+             FROM ClassEnrollments ce
+             JOIN Classes c ON ce.class_id = c.id
+             JOIN Users u ON ce.member_id = u.id
+             WHERE c.trainer_id = ?
+         )"
+    );
+    $stmt->execute([$date, $weight, $bodyFat, $muscleMass, $height, $notes ? trim($notes) : null, $assessmentId, $trainerId]);
+    return $stmt->rowCount() > 0;
+}
+
 function get_trainer_members(int $trainerId): array {
     $stmt = getDB()->prepare(
         "SELECT DISTINCT u.id, u.full_name, u.username, u.profile_picture, u.email

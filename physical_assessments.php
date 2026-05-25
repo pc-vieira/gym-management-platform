@@ -266,10 +266,11 @@ require __DIR__ . '/includes/header.php';
 
             <div class="grid grid-2-col">
               <article class="card">
-                <h3 class="card-title">Add Assessment</h3>
+                <h3 class="card-title" id="form-title">Add Assessment</h3>
                 <form action="/actions/add_assessment.php" method="POST" class="form mt-s">
                   <?= csrf_field() ?>
                   <input type="hidden" name="member_id" value="<?= $selectedMemberId ?>">
+                  <input type="hidden" name="assessment_id" id="assessment_id_input" value="">
 
                   <div class="input-group">
                     <label for="assessment_date" class="label">Assessment Date</label>
@@ -301,7 +302,10 @@ require __DIR__ . '/includes/header.php';
                     <textarea name="notes" id="notes" class="input textarea" rows="3"></textarea>
                   </div>
 
-                  <button type="submit" class="btn btn-primary btn-full mt-s">Save Assessment</button>
+                  <div style="display: flex; gap: var(--space-xs); width: 100%; margin-top: var(--space-s);">
+                    <button type="submit" class="btn btn-primary btn-full">Save Assessment</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display: none; white-space: nowrap;" onclick="cancelEdit()">Cancel</button>
+                  </div>
                 </form>
               </article>
 
@@ -344,24 +348,29 @@ require __DIR__ . '/includes/header.php';
                         <th scope="col">Muscle Mass</th>
                         <th scope="col">Height</th>
                         <th scope="col">Notes</th>
+                        <th scope="col">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       <?php foreach ($assessments as $pa): ?>
                         <tr>
-                          <th scope="row" style="vertical-align: middle;">
-                            <form action="/actions/update_assessment_date.php" method="POST" style="display: flex; align-items: center; justify-content: center; margin: 0; font-weight: normal; width: 100%;">
-                              <?= csrf_field() ?>
-                              <input type="hidden" name="assessment_id" value="<?= (int)$pa['id'] ?>">
-                              <input type="hidden" name="member_id" value="<?= $selectedMemberId ?>">
-                              <input type="date" name="assessment_date" class="input" style="width: 140px; padding: 6px var(--space-xs); font-size: 0.85rem; height: auto; background: #151515; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text);" value="<?= attr(date('Y-m-d', strtotime($pa['assessment_date']))) ?>" required onchange="if (this.value !== this.defaultValue) this.form.submit();">
-                            </form>
-                          </th>
+                          <th scope="row"><strong><?= e(date('d M Y', strtotime($pa['assessment_date']))) ?></strong></th>
                           <td><strong><?= e($pa['weight']) ?> kg</strong></td>
                           <td><?= e($pa['body_fat_percent']) ?> %</td>
                           <td><?= e($pa['muscle_mass']) ?> kg</td>
                           <td><?= e($pa['height']) ?> cm</td>
                           <td class="text-muted small"><?= e($pa['notes'] ?? '—') ?></td>
+                          <td>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="editAssessment(<?= attr(json_encode([
+                              'id' => (int)$pa['id'],
+                              'date' => $pa['assessment_date'],
+                              'weight' => (float)$pa['weight'],
+                              'body_fat' => (float)$pa['body_fat_percent'],
+                              'muscle' => (float)$pa['muscle_mass'],
+                              'height' => (float)$pa['height'],
+                              'notes' => $pa['notes'] ?? ''
+                            ])) ?>)">Edit</button>
+                          </td>
                         </tr>
                       <?php endforeach; ?>
                     </tbody>
@@ -375,5 +384,70 @@ require __DIR__ . '/includes/header.php';
     </div>
   <?php endif; ?>
 </main>
+
+<script>
+function editAssessment(assessment) {
+    const formTitle = document.getElementById('form-title');
+    if (formTitle) formTitle.innerText = 'Edit Assessment';
+    
+    const idInput = document.getElementById('assessment_id_input');
+    if (idInput) idInput.value = assessment.id;
+    
+    const dateInput = document.getElementById('assessment_date');
+    if (dateInput) dateInput.value = assessment.date;
+    
+    const weightInput = document.getElementById('weight');
+    if (weightInput) weightInput.value = assessment.weight;
+    
+    const bfInput = document.getElementById('body_fat_percent');
+    if (bfInput) bfInput.value = assessment.body_fat;
+    
+    const muscleInput = document.getElementById('muscle_mass');
+    if (muscleInput) muscleInput.value = assessment.muscle;
+    
+    const heightInput = document.getElementById('height');
+    if (heightInput) heightInput.value = assessment.height;
+    
+    const notesInput = document.getElementById('notes');
+    if (notesInput) notesInput.value = assessment.notes;
+    
+    const cancelBtn = document.getElementById('cancel-edit-btn');
+    if (cancelBtn) cancelBtn.style.display = 'inline-block';
+    
+    const formElement = document.querySelector('.sidebar-layout .main-content article.card form');
+    if (formElement) {
+        formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
+function cancelEdit() {
+    const formTitle = document.getElementById('form-title');
+    if (formTitle) formTitle.innerText = 'Add Assessment';
+    
+    const idInput = document.getElementById('assessment_id_input');
+    if (idInput) idInput.value = '';
+    
+    const dateInput = document.getElementById('assessment_date');
+    if (dateInput) dateInput.value = '<?= date('Y-m-d') ?>';
+    
+    const weightInput = document.getElementById('weight');
+    if (weightInput) weightInput.value = '';
+    
+    const bfInput = document.getElementById('body_fat_percent');
+    if (bfInput) bfInput.value = '';
+    
+    const muscleInput = document.getElementById('muscle_mass');
+    if (muscleInput) muscleInput.value = '';
+    
+    const heightInput = document.getElementById('height');
+    if (heightInput) heightInput.value = '<?= !empty($assessments) ? e($assessments[0]['height']) : '' ?>';
+    
+    const notesInput = document.getElementById('notes');
+    if (notesInput) notesInput.value = '';
+    
+    const cancelBtn = document.getElementById('cancel-edit-btn');
+    if (cancelBtn) cancelBtn.style.display = 'none';
+}
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

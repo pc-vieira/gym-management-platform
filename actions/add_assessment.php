@@ -23,6 +23,7 @@ csrf_verify();
 
 $trainerId = (int)current_user()['id'];
 $memberId  = (int)($_POST['member_id'] ?? 0);
+$assessmentId = (int)($_POST['assessment_id'] ?? 0);
 $date      = trim($_POST['assessment_date'] ?? '');
 $weight    = (float)($_POST['weight'] ?? 0.0);
 $bodyFat   = (float)($_POST['body_fat_percent'] ?? 0.0);
@@ -60,8 +61,17 @@ if (!$authorized) {
 }
 
 try {
-    add_physical_assessment($memberId, $trainerId, $date, $weight, $bodyFat, $muscle, $height, $notes);
-    flash_set('success', 'Physical assessment recorded successfully.');
+    if ($assessmentId > 0) {
+        $updated = update_physical_assessment_for_trainer($assessmentId, $trainerId, $date, $weight, $bodyFat, $muscle, $height, $notes);
+        if ($updated) {
+            flash_set('success', 'Physical assessment updated successfully.');
+        } else {
+            flash_set('error', 'Unauthorized or assessment not found.');
+        }
+    } else {
+        add_physical_assessment($memberId, $trainerId, $date, $weight, $bodyFat, $muscle, $height, $notes);
+        flash_set('success', 'Physical assessment recorded successfully.');
+    }
 } catch (Throwable $e) {
     flash_set('error', 'An error occurred while saving the assessment.');
 }
