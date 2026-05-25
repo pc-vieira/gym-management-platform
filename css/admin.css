@@ -1,0 +1,225 @@
+
+/* ─── Admin Tables ───────────────────────────────────────────── */
+.table-wrapper {
+    overflow-x: auto;
+}
+ 
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--space-xs);
+}
+ 
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    vertical-align: middle;
+}
+ 
+.admin-table thead th {
+    padding: 0 var(--space-m) var(--space-xs);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+ 
+.admin-table tbody td {
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+ 
+.admin-table tbody tr > :first-child {
+    border-left: 1px solid var(--border);
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+}
+ 
+.admin-table tbody tr > :last-child {
+    border-right: 1px solid var(--border);
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+ 
+.admin-table tbody tr.row-inactive td {
+    opacity: 0.5;
+}
+ 
+.actions-cell {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+    align-items: center;
+}
+ 
+/* ─── Admin Buttons ──────────────────────────────────────────── */
+.btn-danger {
+    background: transparent;
+    border: 1px solid rgba(var(--primary-rgb), 0.4);
+    color: var(--danger);
+}
+ 
+.btn-danger:hover {
+    background: rgba(var(--primary-rgb), 0.12);
+    border-color: var(--danger);
+}
+ 
+.btn-warning {
+    background: transparent;
+    border: 1px solid rgba(var(--warning-rgb), 0.4);
+    color: var(--warning);
+}
+ 
+.btn-warning:hover {
+    background: rgba(var(--warning-rgb), 0.12);
+    border-color: var(--warning);
+}
+ 
+/* ─── Badge role variants ────────────────────────────────────── */
+.badge--admin {
+    background: rgba(var(--primary-rgb), 0.15);
+    border-color: rgba(var(--primary-rgb), 0.35);
+    color: var(--danger);
+}
+ 
+.badge--trainer {
+    background: rgba(var(--warning-rgb), 0.12);
+    border-color: rgba(var(--warning-rgb), 0.3);
+    color: var(--warning);
+}
+ 
+.badge--member {
+    background: rgba(var(--success-rgb), 0.1);
+    border-color: rgba(var(--success-rgb), 0.25);
+    color: var(--success);
+}
+ 
+/* ─── Status dot ───────────────────── */
+.status-dot {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+ 
+.status-dot::before {
+    content: '●';
+    margin-right: 0.35rem;
+    font-size: 0.6rem;
+}
+ 
+.status-dot--available::before  { color: var(--success); }
+.status-dot--in-use::before     { color: var(--warning); }
+.status-dot--maintenance::before { color: var(--danger); }
+ 
+/* ─── Admin Forms ────────────────────────────────────────────── */
+.form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    max-width: 720px;
+}
+ 
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: var(--space-m);
+}
+ 
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+ 
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+ 
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: rgba(var(--primary-rgb), 0.5);
+    background: rgba(var(--primary-rgb), 0.04);
+}
+ 
+.form-group select {
+    cursor: pointer;
+}
+ 
+.form-group textarea {
+    resize: vertical;
+}
+ 
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+}
+ 
+.form-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+ 
+.form-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+ 
+.form-actions {
+    display: flex;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--border);
+}
+ 
+/* ─── Page header actions ────────────────────────────────────── */
+.page-header-actions {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+    flex-wrap: wrap;
+}
+ 
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+ 
+    .actions-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+ 
