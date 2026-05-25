@@ -94,7 +94,10 @@ php -S localhost:8000
 ### 4. Testing the Application
 Open your browser and navigate to `http://localhost:8000`.
 
-You can test the different role-based dashboards and permissions using the following seed accounts (all passwords are `12345678`):
+You can test the different role-based dashboards, plans, and permissions using the following seed accounts (all passwords are `12345678`):
 - **Admin:** `admin` (or `admin@ltwgym.com`)
 - **Trainer:** `treinador` (or `treinador@ltwgym.com`)
-- **Member:** `membro` (or `membro@ltwgym.com`)
+- **Member (Elite Plan):** `membro` (or `membro@ltwgym.com`)
+- **Member (Pro Plan):** `pro` (or `pro@ltwgym.com`)
+- **Member (Starter Plan):** `starter` (or `starter@ltwgym.com`)
+- **Member (No active plan):** `tiago` (or `tiago@ltwgym.com`)
