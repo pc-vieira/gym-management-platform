@@ -13,6 +13,41 @@ require_role('trainer', '/dashboard.php');
 
 $user = current_user();
 $classes = get_trainer_classes((int)$user['id']);
+$privateBookings = get_trainer_private_bookings((int)$user['id']);
+$startOfWeek = date('Y-m-d', strtotime('monday this week'));
+$endOfWeek = date('Y-m-d', strtotime('sunday this week'));
+
+foreach ($privateBookings as $b) {
+    if ($b['status'] === 'cancelled') {
+        continue;
+    }
+    if ($b['booking_date'] >= $startOfWeek && $b['booking_date'] <= $endOfWeek) {
+        $dayOfWeek = strtolower(date('D', strtotime($b['booking_date'])));
+        $classes[] = [
+            'id' => 0,
+            'name' => '1-on-1: ' . $b['member_name'],
+            'day_of_week' => $dayOfWeek,
+            'start_time' => $b['booking_time'],
+            'duration_min' => 60,
+            'category' => 'Private',
+            'level' => 'Session',
+            'status' => $b['status'],
+            'is_private' => true,
+        ];
+    }
+}
+
+if (!empty($classes)) {
+    $daysOrder = ['mon' => 0, 'tue' => 1, 'wed' => 2, 'thu' => 3, 'fri' => 4, 'sat' => 5, 'sun' => 6];
+    usort($classes, function($a, $b) use ($daysOrder) {
+        $orderA = $daysOrder[$a['day_of_week']] ?? 9;
+        $orderB = $daysOrder[$b['day_of_week']] ?? 9;
+        if ($orderA !== $orderB) {
+            return $orderA <=> $orderB;
+        }
+        return strcmp($a['start_time'], $b['start_time']);
+    });
+}
 
 $pageTitle  = 'Trainer Dashboard | LTW Gym';
 $activePage = 'dashboard';
@@ -61,7 +96,12 @@ require __DIR__ . '/../includes/header.php';
             <p class="text-muted">You have no classes assigned yet.</p>
         <?php else: ?>
             <?php render_weekly_schedule($classes, [
-                'link_resolver' => fn(array $class): string => '/roster.php?class_id=' . (int)$class['id'],
+                'link_resolver' => fn(array $class): string => !empty($class['is_private'])
+                    ? '/private_sessions.php'
+                    : '/roster.php?class_id=' . (int)$class['id'],
+                'status_resolver' => fn(array $class): string => !empty($class['is_private'])
+                    ? (string)$class['status']
+                    : '',
             ]); ?>
         <?php endif; ?>
     </section>

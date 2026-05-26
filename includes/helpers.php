@@ -33,9 +33,21 @@ function category_label(?string $category): string {
 }
 
 function enrollment_status_label(string $status): string {
+    if ($status === 'confirmed') {
+        return 'Confirmed';
+    }
+    if ($status === 'pending') {
+        return 'Pending';
+    }
     return $status === 'waitlist' ? 'Waitlisted' : 'Enrolled';
 }
 
 function enrollment_status_class(string $status): string {
+    if ($status === 'confirmed') {
+        return 'status-available';
+    }
+    if ($status === 'pending') {
+        return 'status-waitlist';
+    }
     return $status === 'waitlist' ? 'status-waitlist' : 'status-available';
 }

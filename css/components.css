@@ -311,12 +311,14 @@
     background: rgba(var(--primary-rgb), 0.16);
 }
 
-.schedule-class--enrolled {
+.schedule-class--enrolled,
+.schedule-class--confirmed {
     border-color: rgba(var(--success-rgb), 0.28);
     background: rgba(var(--success-rgb), 0.1);
 }
 
-.schedule-class--waitlist {
+.schedule-class--waitlist,
+.schedule-class--pending {
     border-color: rgba(var(--warning-rgb), 0.32);
     background: rgba(var(--warning-rgb), 0.1);
 }

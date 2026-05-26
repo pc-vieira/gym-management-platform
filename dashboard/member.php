@@ -19,8 +19,47 @@ $tier  = $tiers[$plan] ?? 0;
 $planLabels = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
 
 $enrollments  = $tier >= 1 ? get_member_schedule((int)$user['id']) : [];
-$enrolledCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'enrolled'));
-$waitlistCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'waitlist'));
+
+if ($tier >= 3) {
+    $privateBookings = get_member_private_bookings((int)$user['id']);
+    $startOfWeek = date('Y-m-d', strtotime('monday this week'));
+    $endOfWeek = date('Y-m-d', strtotime('sunday this week'));
+    
+    foreach ($privateBookings as $b) {
+        if ($b['status'] === 'cancelled') {
+            continue;
+        }
+        if ($b['booking_date'] >= $startOfWeek && $b['booking_date'] <= $endOfWeek) {
+            $dayOfWeek = strtolower(date('D', strtotime($b['booking_date'])));
+            $enrollments[] = [
+                'id' => 0,
+                'name' => '1-on-1: ' . $b['trainer_name'],
+                'day_of_week' => $dayOfWeek,
+                'start_time' => $b['booking_time'],
+                'duration_min' => 60,
+                'category' => 'Private',
+                'level' => 'Session',
+                'enroll_status' => $b['status'],
+                'is_private' => true,
+            ];
+        }
+    }
+}
+
+if (!empty($enrollments)) {
+    $daysOrder = ['mon' => 0, 'tue' => 1, 'wed' => 2, 'thu' => 3, 'fri' => 4, 'sat' => 5, 'sun' => 6];
+    usort($enrollments, function($a, $b) use ($daysOrder) {
+        $orderA = $daysOrder[$a['day_of_week']] ?? 9;
+        $orderB = $daysOrder[$b['day_of_week']] ?? 9;
+        if ($orderA !== $orderB) {
+            return $orderA <=> $orderB;
+        }
+        return strcmp($a['start_time'], $b['start_time']);
+    });
+}
+
+$enrolledCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'enrolled' || $e['enroll_status'] === 'confirmed'));
+$waitlistCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] === 'waitlist' || $e['enroll_status'] === 'pending'));
 
 $pageTitle  = 'Dashboard | LTW Gym';
 $activePage = 'dashboard';
@@ -98,9 +137,11 @@ require __DIR__ . '/../includes/header.php';
       </p>
     <?php else: ?>
       <?php render_weekly_schedule($enrollments, [
-          'link_resolver' => fn(array $class): string => '/classes.php?' . http_build_query([
-              'enrollment' => (string)$class['enroll_status'],
-          ]),
+          'link_resolver' => fn(array $class): string => !empty($class['is_private'])
+              ? '/private_sessions.php'
+              : '/classes.php?' . http_build_query([
+                  'enrollment' => (string)$class['enroll_status'],
+              ]),
           'status_resolver' => fn(array $class): string => (string)$class['enroll_status'],
       ]); ?>
     <?php endif; ?>
