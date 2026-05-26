@@ -33,11 +33,30 @@ $specs   = [];
 $certs   = [];
 $classes = [];
 
+$weekOffset  = max(-52, min(52, (int)($_GET['week'] ?? 0)));
+$baseMonday  = strtotime('monday this week');
+$startOfWeek = date('Y-m-d', $baseMonday + $weekOffset * 604800);
+$endOfWeek   = date('Y-m-d', $baseMonday + $weekOffset * 604800 + 6 * 86400);
+
 if ($isTrainerProfile) {
     $specs = get_trainer_attributes($userId, 'specialization');
     $certs = get_trainer_attributes($userId, 'certification');
     if (!$isEditMode) {
         $classes = get_trainer_classes($userId);
+        foreach (get_trainer_private_bookings($userId) as $b) {
+            if ($b['status'] === 'cancelled') continue;
+            if ($b['booking_date'] < $startOfWeek || $b['booking_date'] > $endOfWeek) continue;
+            $classes[] = [
+                'id'          => 0,
+                'name'        => 'Private Session',
+                'day_of_week' => strtolower(date('D', strtotime($b['booking_date']))),
+                'start_time'  => $b['booking_time'],
+                'duration_min'=> 60,
+                'category'    => 'Private',
+                'level'       => 'Session',
+                'is_private'  => true,
+            ];
+        }
     }
 }
 
@@ -382,16 +401,26 @@ require __DIR__ . '/../includes/header.php';
     </section>
 
     <?php if ($isTrainerProfile): ?>
-    <section class="card-section mt-l">
-      <header class="card-header">
+    <section class="card-section mt-l" id="schedule">
+      <header class="card-header" style="flex-wrap:wrap;gap:var(--space-s)">
         <h2 class="card-title">Weekly Schedule</h2>
+        <div class="week-nav">
+          <a href="?id=<?= $userId ?>&week=<?= $weekOffset - 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm">← Prev</a>
+          <span class="week-nav-label">
+            <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
+            <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
+          </span>
+          <a href="?id=<?= $userId ?>&week=<?= $weekOffset + 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm">Next →</a>
+        </div>
       </header>
 
       <?php if (empty($classes)): ?>
-        <p class="text-muted card-body">This trainer has no active classes right now.</p>
+        <p class="text-muted card-body">No sessions this week.</p>
       <?php else: ?>
         <?php render_weekly_schedule($classes, [
-          'link_resolver' => fn(array $class): string => '/pages/class.php?id=' . (int)$class['id'] . '&from=' . rawurlencode('/pages/user.php?id=' . $userId),
+          'link_resolver' => fn(array $class): string => !empty($class['is_private'])
+            ? '#'
+            : '/pages/class.php?id=' . (int)$class['id'] . '&from=' . rawurlencode('/pages/user.php?id=' . $userId),
         ]); ?>
       <?php endif; ?>
     </section>

@@ -18,13 +18,16 @@ $tier  = $tiers[$plan] ?? 0;
 
 $planLabels = ['none' => 'No Plan', 'starter' => 'Starter', 'pro' => 'Pro Member', 'elite' => 'Elite Club'];
 
+$weekOffset  = max(-52, min(52, (int)($_GET['week'] ?? 0)));
+$baseMonday  = strtotime('monday this week');
+$startOfWeek = date('Y-m-d', $baseMonday + $weekOffset * 604800);
+$endOfWeek   = date('Y-m-d', $baseMonday + $weekOffset * 604800 + 6 * 86400);
+
 $enrollments  = $tier >= 1 ? get_member_schedule((int)$user['id']) : [];
 
 if ($tier >= 3) {
     $privateBookings = get_member_private_bookings((int)$user['id']);
-    $startOfWeek = date('Y-m-d', strtotime('monday this week'));
-    $endOfWeek = date('Y-m-d', strtotime('sunday this week'));
-    
+
     foreach ($privateBookings as $b) {
         if ($b['status'] === 'cancelled') {
             continue;
@@ -128,12 +131,22 @@ require __DIR__ . '/../../includes/header.php';
 
   <?php if ($tier >= 1): ?>
   <section id="schedule" aria-labelledby="schedule-heading">
-    <h2 id="schedule-heading" class="mt-m">Your Schedule</h2>
+    <div class="section-header mt-m">
+      <h2 id="schedule-heading">Your Schedule</h2>
+      <div class="week-nav">
+        <a href="?week=<?= $weekOffset - 1 ?>#schedule" class="btn btn-outline btn-sm">← Prev</a>
+        <span class="week-nav-label">
+          <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
+          <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
+        </span>
+        <a href="?week=<?= $weekOffset + 1 ?>#schedule" class="btn btn-outline btn-sm">Next →</a>
+      </div>
+    </div>
 
     <?php if (empty($enrollments)): ?>
       <p class="text-muted">
-        You have no upcoming classes.
-        <a href="/pages/classes.php" class="text-primary">Browse the schedule</a>.
+        <?= $weekOffset === 0 ? 'You have no classes this week.' : 'No sessions this week.' ?>
+        <?php if ($weekOffset === 0): ?><a href="/pages/classes.php" class="text-primary">Browse the schedule</a>.<?php endif; ?>
       </p>
     <?php else: ?>
       <?php render_weekly_schedule($enrollments, [

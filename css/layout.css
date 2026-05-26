@@ -62,6 +62,21 @@ section {
     margin-inline: auto;
 }
 
+.week-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+}
+
+.week-nav-label {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+    min-width: 160px;
+    text-align: center;
+}
+
 .page-header {
     padding: var(--space-s) 0;
     text-align: left;

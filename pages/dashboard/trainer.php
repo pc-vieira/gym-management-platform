@@ -12,10 +12,13 @@ require_once __DIR__ . '/../../includes/components.php';
 require_role('trainer', '/pages/dashboard/');
 
 $user = current_user();
+$weekOffset  = max(-52, min(52, (int)($_GET['week'] ?? 0)));
+$baseMonday  = strtotime('monday this week');
+$startOfWeek = date('Y-m-d', $baseMonday + $weekOffset * 604800);
+$endOfWeek   = date('Y-m-d', $baseMonday + $weekOffset * 604800 + 6 * 86400);
+
 $classes = get_trainer_classes((int)$user['id']);
 $privateBookings = get_trainer_private_bookings((int)$user['id']);
-$startOfWeek = date('Y-m-d', strtotime('monday this week'));
-$endOfWeek = date('Y-m-d', strtotime('sunday this week'));
 
 foreach ($privateBookings as $b) {
     if ($b['status'] === 'cancelled') {
@@ -91,9 +94,17 @@ require __DIR__ . '/../../includes/header.php';
     <section aria-labelledby="schedule-heading" class="mt-xl">
         <header class="section-header">
             <h2 id="schedule-heading">Weekly Schedule</h2>
+            <div class="week-nav">
+                <a href="?week=<?= $weekOffset - 1 ?>#schedule-heading" class="btn btn-outline btn-sm">← Prev</a>
+                <span class="week-nav-label">
+                    <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
+                    <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
+                </span>
+                <a href="?week=<?= $weekOffset + 1 ?>#schedule-heading" class="btn btn-outline btn-sm">Next →</a>
+            </div>
         </header>
         <?php if (empty($classes)): ?>
-            <p class="text-muted">You have no classes assigned yet.</p>
+            <p class="text-muted">No sessions this week.</p>
         <?php else: ?>
             <?php render_weekly_schedule($classes, [
                 'link_resolver' => fn(array $class): string => !empty($class['is_private'])

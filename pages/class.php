@@ -339,6 +339,12 @@ require __DIR__ . '/../includes/header.php';
             <h2 id="review-form-heading" class="card-title">
               <?= $myReview ? 'Edit Your Review' : 'Write a Review' ?>
             </h2>
+            <button type="button" class="btn btn-outline btn-sm" id="cancel-review-btn"
+                    onclick="document.getElementById('review-form').hidden=true;
+                             var wb=document.getElementById('write-review-btn');if(wb)wb.hidden=false;
+                             var eb=document.getElementById('edit-review-btn');if(eb)eb.hidden=false;">
+              Cancel
+            </button>
           </header>
           <form action="/actions/reviews/add.php" method="POST" class="form mt-s">
             <?= csrf_field() ?>

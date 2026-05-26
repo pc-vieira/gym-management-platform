@@ -47,7 +47,7 @@
     // ─── Card builders ────────────────────────────────────────────
 
     function buildEnrollForm(classId, isFull, csrfToken) {
-        const label = isFull ? 'Join Waitlist' : 'Book';
+        const label = isFull ? 'Waitlist' : 'Book';
         const cls   = isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
         return `<form action="/actions/enrollments/enroll.php" method="POST" class="inline-form"
                      data-action="enroll" data-class-id="${classId}">
