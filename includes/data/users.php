@@ -92,6 +92,11 @@ function update_profile_picture(int $userId, string $path): void {
     $stmt->execute([':path' => $path, ':id' => $userId]);
 }
 
+function remove_profile_picture(int $userId): void {
+    $stmt = getDB()->prepare('UPDATE Users SET profile_picture = NULL WHERE id = :id');
+    $stmt->execute([':id' => $userId]);
+}
+
 function update_user_profile(int $userId, string $username, string $fullName, string $email): void {
     $stmt = getDB()->prepare('UPDATE Users SET username = :u, full_name = :f, email = :e WHERE id = :id');
     $stmt->execute([
@@ -138,6 +143,16 @@ function update_user_plan(int $userId, string $plan): void {
 function update_user_password(int $userId, string $newHash): void {
     $stmt = getDB()->prepare('UPDATE Users SET password_hash = :hash WHERE id = :id');
     $stmt->execute([':hash' => $newHash, ':id' => $userId]);
+}
+
+function get_user_public_profile(int $id): ?array {
+    $stmt = getDB()->prepare(
+        "SELECT id, full_name, username, profile_picture, role, bio, created_at
+         FROM Users WHERE id = :id AND is_active = 1 LIMIT 1"
+    );
+    $stmt->execute([':id' => $id]);
+    $row = $stmt->fetch();
+    return $row ?: null;
 }
 
 function save_payment_method(int $userId, string $method, string $summary): void {

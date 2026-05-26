@@ -60,6 +60,17 @@ function get_class_for_trainer(int $classId, int $trainerId): ?array {
     return $row ?: null;
 }
 
+function get_class_with_trainer(int $id): ?array {
+    $stmt = getDB()->prepare(
+        "SELECT c.*, u.full_name AS trainer_name, u.id AS trainer_user_id, u.profile_picture AS trainer_picture
+         FROM Classes c LEFT JOIN Users u ON c.trainer_id = u.id
+         WHERE c.id = :id LIMIT 1"
+    );
+    $stmt->execute([':id' => $id]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
 function get_trainer_classes(int $trainerId): array {
     $stmt = getDB()->prepare(
         "SELECT c.*, 

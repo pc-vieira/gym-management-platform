@@ -25,7 +25,7 @@ function admin_get_all_users(): array {
 }
  
 function admin_get_user(int $id): ?array {
-    $stmt = getDB()->prepare("SELECT id, full_name, username, email, role, plan, is_active, bio FROM Users WHERE id = :id LIMIT 1");
+    $stmt = getDB()->prepare("SELECT id, full_name, username, email, role, plan, is_active, bio, created_at, profile_picture FROM Users WHERE id = :id LIMIT 1");
     $stmt->execute([':id' => $id]);
     $row = $stmt->fetch();
     return $row ?: null;

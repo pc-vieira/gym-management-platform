@@ -21,9 +21,9 @@ require __DIR__ . '/includes/header.php';
       <h1 id="hero-heading">Forge your<br /><span>Path to Power.</span></h1>
       <p>Professional coaching and premium equipment in a space built for results.</p>
       <div class="hero-actions">
-        <a href="/classes.php" class="btn btn-primary">Browse Classes</a>
+        <a href="/pages/classes.php" class="btn btn-primary">Browse Classes</a>
         <?php if (!is_logged_in()): ?>
-          <a href="/auth/register.php" class="btn btn-primary">Join the Club</a>
+          <a href="/pages/auth/register.php" class="btn btn-primary">Join the Club</a>
         <?php endif; ?>
       </div>
 
@@ -105,7 +105,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($isCurrent): ?>
               <span class="status-badge status-available card-plan-status">Current Plan</span>
             <?php elseif (!$isDowngrade): ?>
-              <a href="<?= is_logged_in() ? '/payment.php?plan=' . $key : '/auth/register.php' ?>"
+              <a href="<?= is_logged_in() ? '/pages/payment.php?plan=' . $key : '/pages/auth/register.php' ?>"
                  class="btn <?= $featured ? 'btn-primary' : 'btn-outline' ?> btn-full">
                 <?= $userPlan === 'none' ? $plan['cta'] : 'Upgrade' ?>
               </a>

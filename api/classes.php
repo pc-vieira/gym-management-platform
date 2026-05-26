@@ -80,10 +80,14 @@ foreach ($classes as $class) {
 }
 
 
+$isAdmin = $currentUser && $currentUser['role'] === 'admin';
+
 echo json_encode([
-    'classes'      => $output,
-    'csrf_token'   => csrf_token(),
-    'is_member'    => $isMember,
+    'classes'         => $output,
+    'csrf_token'      => csrf_token(),
+    'is_logged_in'    => is_logged_in(),
+    'is_member'       => $isMember,
     'member_has_plan' => $memberHasPlan,
-    'is_logged_in' => is_logged_in(),
+    'is_admin'        => $isAdmin,
+    'is_trainer'      => $isTrainer,
 ]);

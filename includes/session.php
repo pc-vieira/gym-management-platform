@@ -54,7 +54,7 @@ function current_role(): string {
 }
 
 /** Redirect to login if user is not authenticated */
-function require_login(string $redirect = '/auth/login.php'): void {
+function require_login(string $redirect = '/pages/auth/login.php'): void {
     if (!is_logged_in()) {
         header('Location: ' . $redirect);
         exit;

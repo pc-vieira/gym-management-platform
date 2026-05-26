@@ -27,12 +27,18 @@ function render_star_rating(float $rating): string {
 
 
 function render_class_card(array $class, array $options = []): void {
-    $statusLabel = $options['status_label'] ?? null;
-    $statusClass = $options['status_class'] ?? '';
-    $showDescription = $options['show_description'] ?? false;
-    $actionHtml = $options['action_html'] ?? '';
-    $metaItems = $options['meta'] ?? default_class_meta($class);
+    $statusLabel      = $options['status_label'] ?? null;
+    $statusClass      = $options['status_class'] ?? '';
+    $showDescription  = $options['show_description'] ?? false;
+    $actionHtml       = $options['action_html'] ?? '';
+    $metaItems        = $options['meta'] ?? default_class_meta($class);
     $enrollmentStatus = $options['enrollment_status'] ?? '';
+    $cardFrom         = $options['from'] ?? '';
+    // Use pre-fetched data when available (avoids N+1 queries)
+    $ratingSummary    = $options['rating_summary'] ?? get_class_rating_summary((int)$class['id']);
+    $memberReview     = $options['member_review'] ?? null;
+    $fromParam        = $cardFrom !== '' ? '&from=' . rawurlencode($cardFrom) : '';
+    $detailUrl        = !empty($class['id']) ? '/pages/class.php?id=' . (int)$class['id'] . $fromParam : null;
     ?>
     <article
       class="card class-card"
@@ -41,20 +47,24 @@ function render_class_card(array $class, array $options = []): void {
       <header class="card-header">
         <div>
           <span class="badge"><?= e(category_label($class['category'])) ?></span>
-          <h3 class="card-title"><?= e($class['name']) ?></h3>
-          <?php
-            $ratingSummary = get_class_rating_summary((int)$class['id']);
-            if ($ratingSummary['review_count'] > 0):
-          ?>
-            <div class="class-rating-wrapper" data-class-id="<?= (int)$class['id'] ?>">
+          <h3 class="card-title">
+            <?php if ($detailUrl): ?>
+              <a href="<?= attr($detailUrl) ?>"><?= e($class['name']) ?></a>
+            <?php else: ?>
+              <?= e($class['name']) ?>
+            <?php endif; ?>
+          </h3>
+          <?php if ($ratingSummary['review_count'] > 0): ?>
+            <div class="class-rating-wrapper">
               <?= render_star_rating($ratingSummary['avg_rating']) ?>
               <span class="rating-value"><?= number_format($ratingSummary['avg_rating'], 1) ?></span>
-              <a href="#" class="view-reviews-link" data-class-id="<?= (int)$class['id'] ?>">
-                <?= $ratingSummary['review_count'] ?> <?= $ratingSummary['review_count'] === 1 ? 'review' : 'reviews' ?>
-              </a>
+              <?php if ($detailUrl): ?>
+                <a href="<?= attr($detailUrl) ?>#reviews" class="view-reviews-link">
+                  <?= $ratingSummary['review_count'] ?> <?= $ratingSummary['review_count'] === 1 ? 'review' : 'reviews' ?>
+                </a>
+              <?php endif; ?>
             </div>
           <?php endif; ?>
-
         </div>
         <?php if ($statusLabel): ?>
           <span class="status-badge <?= e($statusClass) ?>">
@@ -62,7 +72,6 @@ function render_class_card(array $class, array $options = []): void {
           </span>
         <?php endif; ?>
       </header>
-
 
       <?php if (!empty($metaItems)): ?>
         <dl class="class-meta">
@@ -85,21 +94,9 @@ function render_class_card(array $class, array $options = []): void {
           <time datetime="<?= attr($class['start_time']) ?>"><?= e(format_class_time($class['start_time'])) ?></time>
         </div>
         <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
-          <?php
-            $currentUser = current_user();
-            if ($currentUser && $currentUser['role'] === 'member' && $enrollmentStatus === 'enrolled') {
-                if (member_can_review((int)$currentUser['id'], (int)$class['id'])) {
-                    $hasReviewed = get_member_class_review((int)$currentUser['id'], (int)$class['id']) !== null;
-                    $btnLabel = $hasReviewed ? 'Edit Review' : 'Review';
-                    echo '<button type="button" class="btn btn-outline btn-sm write-review-btn" data-class-id="' . (int)$class['id'] . '" data-class-name="' . attr($class['name']) . '">' . $btnLabel . '</button>';
-                }
-            }
-          ?>
-
           <?= $actionHtml ?>
         </div>
       </footer>
-
     </article>
     <?php
 }
@@ -178,7 +175,7 @@ function render_weekly_schedule(array $classes, array $options = []): void {
           $rowStart = (($hour - $startHour) * 2) + ($minute >= 30 ? 3 : 2);
           $durationBlocks = max(2, (int)ceil(((int)$class['duration_min']) / 30));
           $column = $days[$class['day_of_week']]['column'];
-          $href = is_callable($linkResolver) ? (string)$linkResolver($class) : '/classes.php';
+          $href = is_callable($linkResolver) ? (string)$linkResolver($class) : '/pages/classes.php';
           $status = is_callable($statusResolver) ? (string)$statusResolver($class) : '';
           $details = trim(
               $class['name'] . ' • '
@@ -219,14 +216,15 @@ function render_weekly_schedule(array $classes, array $options = []): void {
     <?php
 }
 
-function default_class_meta(array $class): array {
+function default_class_meta(array $class, string $from = ''): array {
     $items = [];
 
     if (array_key_exists('trainer_name', $class)) {
         $trainerId   = $class['trainer_id'] ?? null;
         $trainerName = e($class['trainer_name'] ?? 'TBA');
+        $fromParam   = $from !== '' ? '&from=' . rawurlencode($from) : '';
         $trainerHtml = $trainerId
-            ? '<a class="trainer-link" href="/trainer.php?id=' . (int)$trainerId . '">' . $trainerName . '</a>'
+            ? '<a class="trainer-link" href="/pages/user.php?id=' . (int)$trainerId . $fromParam . '">' . $trainerName . '</a>'
             : $trainerName;
         $items[] = [
             'label' => 'Trainer',
@@ -273,10 +271,10 @@ function enroll_action_html(int $classId, bool $isFull, string $redirectTo = '')
     $class = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
 
     if (!$redirectTo) {
-        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
+        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/pages/dashboard/';
     }
 
-    return '<form action="/actions/enroll.php" method="POST" class="inline-form"'
+    return '<form action="/actions/enrollments/enroll.php" method="POST" class="inline-form"'
         . ' data-action="enroll" data-class-id="' . $classId . '">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'
@@ -287,9 +285,9 @@ function enroll_action_html(int $classId, bool $isFull, string $redirectTo = '')
 
 function cancel_action_html(int $classId, string $redirectTo = ''): string {
     if (!$redirectTo) {
-        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/dashboard.php';
+        $redirectTo = $_SERVER['REQUEST_URI'] ?? '/pages/dashboard/';
     }
-    return '<form action="/actions/cancel_enrollment.php" method="POST" class="inline-form"'
+    return '<form action="/actions/enrollments/cancel.php" method="POST" class="inline-form"'
         . ' data-action="cancel" data-class-id="' . $classId . '">'
         . csrf_field()
         . '<input type="hidden" name="class_id" value="' . $classId . '">'

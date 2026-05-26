@@ -51,3 +51,10 @@ function enrollment_status_class(string $status): string {
     }
     return $status === 'waitlist' ? 'status-waitlist' : 'status-available';
 }
+
+function safe_back_url(string $url, string $default): string {
+    if ($url !== '' && str_starts_with($url, '/') && !str_contains($url, '://')) {
+        return $url;
+    }
+    return $default;
+}

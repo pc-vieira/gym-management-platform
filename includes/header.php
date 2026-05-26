@@ -49,13 +49,13 @@ $flash = flash_get();
       </li>
       <?php if (!$hideClassesAndEquipment): ?>
         <li>
-          <a href="/classes.php"
+          <a href="/pages/classes.php"
              <?= $activePage === 'classes' ? 'class="active" aria-current="page"' : '' ?>>
             Classes
           </a>
         </li>
         <li>
-          <a href="/equipment.php"
+          <a href="/pages/equipment.php"
              <?= $activePage === 'equipment' ? 'class="active" aria-current="page"' : '' ?>>
             Equipment
           </a>
@@ -64,34 +64,34 @@ $flash = flash_get();
       <?php if (is_logged_in()): ?>
         <?php if ($isMemberWithNoPlan): ?>
           <li>
-            <a href="/payment.php"
+            <a href="/pages/payment.php"
                <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
               Membership
             </a>
           </li>
         <?php else: ?>
           <li>
-            <a href="/dashboard.php"
+            <a href="/pages/dashboard/"
                <?= $activePage === 'dashboard' ? 'class="active" aria-current="page"' : '' ?>>
               Dashboard
             </a>
           </li>
         <?php endif; ?>
         <li>
-          <a href="/profile.php"
+          <a href="/pages/profile.php"
              <?= $activePage === 'profile' ? 'class="active" aria-current="page"' : '' ?>>
             Profile
           </a>
         </li>
       <?php else: ?>
         <li>
-          <a href="/payment.php"
+          <a href="/pages/payment.php"
              <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
             Membership
           </a>
         </li>
         <li>
-          <a href="/auth/login.php"
+          <a href="/pages/auth/login.php"
              <?= $activePage === 'login' ? 'class="active" aria-current="page"' : '' ?>>
             Login
           </a>

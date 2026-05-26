@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.cursor = 'pointer';
             card.addEventListener('click', () => {
                 const plan = card.dataset.planCard;
-                window.location.href = `/auth/register.php?plan=${plan}`;
+                window.location.href = `/pages/auth/register.php?plan=${plan}`;
             });
         });
         return;

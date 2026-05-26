@@ -53,6 +53,44 @@ function get_member_class_review(int $memberId, int $classId): ?array {
     return $row ?: null;
 }
 
+function get_rating_summaries(array $classIds): array {
+    if (empty($classIds)) return [];
+    $placeholders = implode(',', array_fill(0, count($classIds), '?'));
+    $stmt = getDB()->prepare(
+        "SELECT class_id, AVG(rating) AS avg_rating, COUNT(*) AS review_count
+         FROM ClassReviews WHERE class_id IN ($placeholders) GROUP BY class_id"
+    );
+    $stmt->execute(array_values($classIds));
+    $result = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $result[(int)$row['class_id']] = [
+            'avg_rating'   => (float)$row['avg_rating'],
+            'review_count' => (int)$row['review_count'],
+        ];
+    }
+    return $result;
+}
+
+function get_member_reviews_for_classes(int $memberId, array $classIds): array {
+    if (empty($classIds)) return [];
+    $placeholders = implode(',', array_fill(0, count($classIds), '?'));
+    $stmt = getDB()->prepare(
+        "SELECT class_id, rating, comment FROM ClassReviews
+         WHERE member_id = ? AND class_id IN ($placeholders)"
+    );
+    $stmt->execute(array_merge([$memberId], array_values($classIds)));
+    $result = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $result[(int)$row['class_id']] = $row;
+    }
+    return $result;
+}
+
+function delete_member_review(int $memberId, int $classId): void {
+    $stmt = getDB()->prepare("DELETE FROM ClassReviews WHERE member_id = ? AND class_id = ?");
+    $stmt->execute([$memberId, $classId]);
+}
+
 function member_can_review(int $memberId, int $classId): bool {
     // Member can review or update their review if they are enrolled (not waitlisted)
     $stmt = getDB()->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? AND status = 'enrolled' LIMIT 1");
