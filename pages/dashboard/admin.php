@@ -28,17 +28,17 @@ require __DIR__ . '/../../includes/layout/header.php';
         <dt class="stat-label">Members</dt>
         <dd class="stat-number"><?= (int)$stats['members'] ?></dd>
       </div>
-      <div class="stat-divider" aria-hidden="true"></div>
+
       <div class="stat-item">
         <dt class="stat-label">Trainers</dt>
         <dd class="stat-number stat-number--primary"><?= (int)$stats['trainers'] ?></dd>
       </div>
-      <div class="stat-divider" aria-hidden="true"></div>
+
       <div class="stat-item">
         <dt class="stat-label">Active Classes</dt>
         <dd class="stat-number stat-number--warning"><?= (int)$stats['classes'] ?></dd>
       </div>
-      <div class="stat-divider" aria-hidden="true"></div>
+
       <div class="stat-item">
         <dt class="stat-label">Equipment</dt>
         <dd class="stat-number stat-number--info"><?= (int)$stats['equipment'] ?></dd>

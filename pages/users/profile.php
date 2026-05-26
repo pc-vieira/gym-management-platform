@@ -122,11 +122,11 @@ $currentPlan = $user['plan'] ?? 'none';
                     <?php if (empty($trainerSpecs)): ?>
                       <p class="text-muted" data-readonly>Not specified.</p>
                     <?php else: ?>
-                      <div class="tag-list" data-readonly">
+                      <ul class="tag-list" role="list" data-readonly>
                         <?php foreach ($trainerSpecs as $spec): ?>
-                          <span class="badge"><?= e($spec) ?></span>
+                          <li><span class="badge"><?= e($spec) ?></span></li>
                         <?php endforeach; ?>
-                      </div>
+                      </ul>
                     <?php endif; ?>
 
                     <div class="repeatable hidden" data-name="specializations">
@@ -151,11 +151,11 @@ $currentPlan = $user['plan'] ?? 'none';
                     <?php if (empty($trainerCerts)): ?>
                       <p class="text-muted" data-readonly>Not specified.</p>
                     <?php else: ?>
-                      <div class="tag-list" data-readonly">
+                      <ul class="tag-list" role="list" data-readonly>
                         <?php foreach ($trainerCerts as $cert): ?>
-                          <span class="badge"><?= e($cert) ?></span>
+                          <li><span class="badge"><?= e($cert) ?></span></li>
                         <?php endforeach; ?>
-                      </div>
+                      </ul>
                     <?php endif; ?>
 
                     <div class="repeatable hidden" data-name="certifications">

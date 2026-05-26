@@ -82,12 +82,17 @@ require __DIR__ . '/../../includes/layout/header.php';
         <div class="page-header-actions">
           <a href="/pages/users/public.php?id=<?= $userId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Profile</a>
         </div>
+      <?php elseif ($isEditMode): ?>
+        <div class="page-header-actions">
+          <button type="submit" form="edit-form" class="btn btn-primary">Save Changes</button>
+          <a href="/pages/users/public.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+        </div>
       <?php endif; ?>
     </header>
 
     <?php if ($isEditMode): ?>
     <!-- ─── Edit Mode ──────────────────────────────────────────── -->
-    <form method="POST" action="/actions/users/edit.php" class="form">
+    <form id="edit-form" method="POST" action="/actions/users/edit.php" class="form">
       <?= csrf_field() ?>
       <input type="hidden" name="user_id" value="<?= $userId ?>">
 
@@ -190,7 +195,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
           <div class="profile-attr-grid">
 
-            <div class="card-section">
+            <section class="card-section">
               <header class="card-header">
                 <h2 class="card-title">Specializations</h2>
               </header>
@@ -206,9 +211,9 @@ require __DIR__ . '/../../includes/layout/header.php';
                 <button type="button" class="btn btn-outline btn-sm repeatable-add mt-xs"
                         data-target="specs-list" data-name="specializations[]">+ Add specialization</button>
               </div>
-            </div>
+            </section>
 
-            <div class="card-section">
+            <section class="card-section">
               <header class="card-header">
                 <h2 class="card-title">Certifications</h2>
               </header>
@@ -224,18 +229,13 @@ require __DIR__ . '/../../includes/layout/header.php';
                 <button type="button" class="btn btn-outline btn-sm repeatable-add mt-xs"
                         data-target="certs-list" data-name="certifications[]">+ Add certification</button>
               </div>
-            </div>
+            </section>
 
           </div>
 
         </div>
 
       </section>
-
-      <div class="profile-form-footer mt-m">
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="/pages/users/public.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
-      </div>
 
     </form>
 
@@ -303,41 +303,43 @@ require __DIR__ . '/../../includes/layout/header.php';
             </div>
           </div>
 
-          <div class="input-group mt-m">
-            <span class="label">Name</span>
-            <p class="field-value"><?= e($profile['full_name']) ?></p>
-          </div>
+          <dl class="profile-details mt-m">
+            <div class="input-group">
+              <dt class="label">Name</dt>
+              <dd class="field-value"><?= e($profile['full_name']) ?></dd>
+            </div>
 
-          <div class="input-group mt-s">
-            <span class="label">Username</span>
-            <p class="field-value">@<?= e($profile['username']) ?></p>
-          </div>
+            <div class="input-group mt-s">
+              <dt class="label">Username</dt>
+              <dd class="field-value">@<?= e($profile['username']) ?></dd>
+            </div>
 
-          <?php if ($isAdmin): ?>
-          <div class="input-group mt-s">
-            <span class="label">Email</span>
-            <p class="field-value"><?= e($profile['email']) ?></p>
-          </div>
-          <div class="input-group mt-s">
-            <span class="label">Plan</span>
-            <p class="field-value"><?= e(ucfirst($profile['plan'] ?? 'none')) ?></p>
-          </div>
-          <div class="input-group mt-s">
-            <span class="label">Status</span>
-            <p class="field-value">
-              <?php if ($profile['is_active']): ?>
-                <span class="status-dot status-dot--available">Active</span>
-              <?php else: ?>
-                <span class="status-dot status-dot--maintenance">Inactive</span>
-              <?php endif; ?>
-            </p>
-          </div>
-          <?php endif; ?>
+            <?php if ($isAdmin): ?>
+            <div class="input-group mt-s">
+              <dt class="label">Email</dt>
+              <dd class="field-value"><?= e($profile['email']) ?></dd>
+            </div>
+            <div class="input-group mt-s">
+              <dt class="label">Plan</dt>
+              <dd class="field-value"><?= e(ucfirst($profile['plan'] ?? 'none')) ?></dd>
+            </div>
+            <div class="input-group mt-s">
+              <dt class="label">Status</dt>
+              <dd class="field-value">
+                <?php if ($profile['is_active']): ?>
+                  <span class="status-dot status-dot--available">Active</span>
+                <?php else: ?>
+                  <span class="status-dot status-dot--maintenance">Inactive</span>
+                <?php endif; ?>
+              </dd>
+            </div>
+            <?php endif; ?>
 
-          <div class="input-group mt-s">
-            <span class="label">Member since</span>
-            <p class="field-value"><?= e(date('d M Y', strtotime($profile['created_at']))) ?></p>
-          </div>
+            <div class="input-group mt-s">
+              <dt class="label">Member since</dt>
+              <dd class="field-value"><?= e(date('d M Y', strtotime($profile['created_at']))) ?></dd>
+            </div>
+          </dl>
         </div>
       </aside>
 
@@ -357,7 +359,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
         <div class="profile-attr-grid">
 
-          <div class="card-section">
+          <section class="card-section">
             <header class="card-header">
               <h2 class="card-title">Specializations</h2>
             </header>
@@ -365,16 +367,16 @@ require __DIR__ . '/../../includes/layout/header.php';
               <?php if (empty($specs)): ?>
                 <p class="text-muted">Not specified.</p>
               <?php else: ?>
-                <div class="tag-list">
+                <ul class="tag-list" role="list">
                   <?php foreach ($specs as $spec): ?>
-                    <span class="badge"><?= e($spec) ?></span>
+                    <li><span class="badge"><?= e($spec) ?></span></li>
                   <?php endforeach; ?>
-                </div>
+                </ul>
               <?php endif; ?>
             </div>
-          </div>
+          </section>
 
-          <div class="card-section">
+          <section class="card-section">
             <header class="card-header">
               <h2 class="card-title">Certifications</h2>
             </header>
@@ -382,14 +384,14 @@ require __DIR__ . '/../../includes/layout/header.php';
               <?php if (empty($certs)): ?>
                 <p class="text-muted">Not specified.</p>
               <?php else: ?>
-                <div class="tag-list">
+                <ul class="tag-list" role="list">
                   <?php foreach ($certs as $cert): ?>
-                    <span class="badge"><?= e($cert) ?></span>
+                    <li><span class="badge"><?= e($cert) ?></span></li>
                   <?php endforeach; ?>
-                </div>
+                </ul>
               <?php endif; ?>
             </div>
-          </div>
+          </section>
 
         </div>
 

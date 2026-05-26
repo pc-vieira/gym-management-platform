@@ -81,7 +81,7 @@ require __DIR__ . '/../../includes/layout/header.php';
       <dt class="stat-label">Enrolled</dt>
       <dd class="stat-number"><?= $enrolledCount ?></dd>
     </div>
-    <div class="stat-divider" aria-hidden="true"></div>
+
     <div class="stat-item">
       <dt class="stat-label">Waitlisted</dt>
       <dd class="stat-number stat-number--warning"><?= $waitlistCount ?></dd>
@@ -137,7 +137,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
   <?php if ($tier >= 1): ?>
   <section id="schedule" aria-labelledby="schedule-heading">
-    <div class="section-header mt-m">
+    <header class="section-header mt-m">
       <h2 id="schedule-heading">Your Schedule</h2>
       <div class="week-nav" data-week="<?= $weekOffset ?>">
         <a href="?week=<?= $weekOffset - 1 ?>#schedule" class="btn btn-outline btn-sm" data-delta="-1">← Prev</a>
@@ -147,7 +147,7 @@ require __DIR__ . '/../../includes/layout/header.php';
         </span>
         <a href="?week=<?= $weekOffset + 1 ?>#schedule" class="btn btn-outline btn-sm" data-delta="1">Next →</a>
       </div>
-    </div>
+    </header>
 
     <div id="schedule-region">
     <?php if (empty($enrollments)): ?>

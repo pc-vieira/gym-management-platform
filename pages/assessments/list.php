@@ -122,35 +122,35 @@ require __DIR__ . '/../../includes/layout/header.php';
       <!-- Top: Latest Metrics centered and full width -->
       <article class="card card-featured card-centered mt-l">
         <header class="card-header">
-          <h3 class="card-title">Latest Metrics</h3>
+          <h2 class="card-title">Latest Metrics</h2>
         </header>
         <p class="text-muted mb-s"><?= e(date('d M Y', strtotime($latest['assessment_date']))) ?></p>
         
-        <div class="metrics-horizontal">
+        <dl class="metrics-horizontal">
           <div class="metric-card-item">
-            <span class="metric-label">Weight</span>
-            <span class="metric-value"><?= e($latest['weight']) ?> kg</span>
+            <dt class="metric-label">Weight</dt>
+            <dd class="metric-value"><?= e($latest['weight']) ?> kg</dd>
           </div>
           <div class="metric-card-item">
-            <span class="metric-label">Body Fat</span>
-            <span class="metric-value"><?= e($latest['body_fat_percent']) ?>%</span>
+            <dt class="metric-label">Body Fat</dt>
+            <dd class="metric-value"><?= e($latest['body_fat_percent']) ?>%</dd>
           </div>
           <div class="metric-card-item">
-            <span class="metric-label">Muscle Mass</span>
-            <span class="metric-value"><?= e($latest['muscle_mass']) ?> kg</span>
+            <dt class="metric-label">Muscle Mass</dt>
+            <dd class="metric-value"><?= e($latest['muscle_mass']) ?> kg</dd>
           </div>
           <div class="metric-card-item">
-            <span class="metric-label">Height</span>
-            <span class="metric-value"><?= e($latest['height']) ?> cm</span>
+            <dt class="metric-label">Height</dt>
+            <dd class="metric-value"><?= e($latest['height']) ?> cm</dd>
           </div>
-        </div>
+        </dl>
       </article>
 
       <!-- Middle: Two charts (weight progress left, body fat progress right) -->
       <div class="grid grid-2-col mt-l">
         <article class="card">
           <header class="card-header">
-            <h3 class="card-title">Weight Progress (kg)</h3>
+            <h2 class="card-title">Weight Progress (kg)</h2>
           </header>
           <div class="chart-container mt-s">
             <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
@@ -159,7 +159,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
         <article class="card">
           <header class="card-header">
-            <h3 class="card-title">Body Fat Progress (%)</h3>
+            <h2 class="card-title">Body Fat Progress (%)</h2>
           </header>
           <div class="chart-container mt-s">
             <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
@@ -170,7 +170,7 @@ require __DIR__ . '/../../includes/layout/header.php';
       <!-- Bottom: Assessment History table -->
       <article class="card mt-l">
         <header class="card-header">
-          <h3 class="card-title">Assessment History</h3>
+          <h2 class="card-title">Assessment History</h2>
         </header>
         <div class="table-wrap">
           <table class="data-table data-table--centered">
@@ -259,7 +259,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                       <?= e($m['full_name']) ?>
                     </a>
                   </td>
-                  <td><code><?= e($m['username']) ?></code></td>
+                  <td>@<?= e($m['username']) ?></td>
                   <td><?= e($m['email']) ?></td>
                   <td><?= count(get_member_assessments((int)$m['id'])) ?></td>
                   <td>
@@ -348,7 +348,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                 <?php else: ?>
                   <article class="card">
                     <header class="card-header">
-                      <h3 class="card-title">Weight Progress (kg)</h3>
+                      <h2 class="card-title">Weight Progress (kg)</h2>
                     </header>
                     <div class="chart-container mt-s">
                       <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
@@ -356,7 +356,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                   </article>
                   <article class="card mt-m">
                     <header class="card-header">
-                      <h3 class="card-title">Body Fat Progress (%)</h3>
+                      <h2 class="card-title">Body Fat Progress (%)</h2>
                     </header>
                     <div class="chart-container mt-s">
                       <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>

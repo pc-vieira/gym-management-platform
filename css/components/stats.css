@@ -15,6 +15,18 @@
     align-items: center;
     flex: 1;
     gap: 4px;
+    position: relative;
+}
+
+.stat-item + .stat-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--space-m) / 2 - 0.5px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 40px;
+    background: var(--border);
 }
 
 .stat-number {
@@ -39,17 +51,11 @@
     color: var(--text-muted);
 }
 
-.stat-divider {
-    width: 1px;
-    height: 40px;
-    background: var(--border);
-}
-
 @media (max-width: 768px) {
     .stats-bar {
         flex-wrap: wrap;
         gap: var(--space-s);
     }
-    .stat-divider { display: none; }
+    .stat-item + .stat-item::before { display: none; }
     .stat-item { min-width: 80px; }
 }

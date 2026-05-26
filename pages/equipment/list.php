@@ -59,12 +59,12 @@ require __DIR__ . '/../../includes/layout/header.php';
       <dt class="stat-label">Available</dt>
       <dd class="stat-number"><?= e($stats['available'] ?? 0) ?></dd>
     </div>
-    <div class="stat-divider" aria-hidden="true"></div>
+
     <div class="stat-item">
       <dt class="stat-label">In Use</dt>
       <dd class="stat-number stat-number--warning"><?= e($stats['in_use'] ?? 0) ?></dd>
     </div>
-    <div class="stat-divider" aria-hidden="true"></div>
+
     <div class="stat-item">
       <dt class="stat-label">Maintenance</dt>
       <dd class="stat-number stat-number--primary"><?= e($stats['maintenance'] ?? 0) ?></dd>
