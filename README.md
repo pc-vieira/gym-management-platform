@@ -12,7 +12,7 @@
 - [x] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
 - [x] View trainer profiles, including their specializations and the classes they teach.
 - [x] Check the current availability of equipment in the main training area.
-- [ ] Leave ratings and reviews for classes they have attended.
+- [x] Leave ratings and reviews for classes they have attended.
 
 **Trainers:**
 - [x] Manage their public profile, including bio, specializations, and certifications.
@@ -37,8 +37,8 @@
 - [x] **Dynamic UI State:** Forms (like the profile page) toggle between read-only and editable states without page reloads.
 - [x] **Auto-hiding Notifications:** Flash messages automatically fade out and disappear after 3.5 seconds to improve UX.
 - [x] **Horario Trainers**
-- [ ] **Avaliações físicas**
-- [ ] **Aulas privadas**
+- [x] **Avaliações físicas**
+- [x] **Aulas privadas**
 - [x] **Pagina de simulação de pagamento para memberships**
 - [x] **Cards da homepage de memberships refletem subscrição atual**
 - [x] **Indicador de tier de subscrição e opção de upgrade no perfil**
