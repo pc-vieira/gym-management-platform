@@ -200,7 +200,17 @@ require __DIR__ . '/../includes/header.php';
   <?php elseif ($role === 'trainer'): ?>
 
     <section class="main-content mt-l">
-      <article class="card">
+      <div class="admin-filters">
+        <input type="search" id="sessions-search" placeholder="Search member…">
+        <select id="sessions-status">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <article class="card mt-m">
         <header class="card-header">
           <h2 class="card-title">Private Bookings Schedule</h2>
         </header>
@@ -209,7 +219,7 @@ require __DIR__ . '/../includes/header.php';
           <p class="text-muted card-body">No members have booked private sessions with you yet.</p>
         <?php else: ?>
           <div class="table-wrap">
-            <table class="roster-table">
+            <table class="roster-table" id="sessions-table">
               <thead>
                 <tr>
                   <th scope="col">Date</th>
@@ -229,7 +239,8 @@ require __DIR__ . '/../includes/header.php';
                       default     => ''
                   };
                 ?>
-                  <tr>
+                  <tr data-search="<?= e(strtolower($b['member_name'] . ' ' . $b['member_username'])) ?>"
+                      data-status="<?= e($b['status']) ?>">
                     <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                     <td><strong><?= e($b['booking_time']) ?></strong></td>
                     <td><?= e($b['member_name']) ?> <span class="text-muted">(@<?= e($b['member_username']) ?>)</span></td>
@@ -268,12 +279,23 @@ require __DIR__ . '/../includes/header.php';
                     </td>
                   </tr>
                 <?php endforeach; ?>
+                <tr id="sessions-table-empty" style="display:none">
+                  <td colspan="6" class="text-muted" style="text-align:center;padding:var(--space-m)">No bookings match the current filters.</td>
+                </tr>
               </tbody>
             </table>
           </div>
         <?php endif; ?>
       </article>
     </section>
+    <script src="/js/admin-filter.js"></script>
+    <script>
+      initAdminTableFilter({
+        tableId:  'sessions-table',
+        searchId: 'sessions-search',
+        filters:  [{ id: 'sessions-status', attr: 'status' }]
+      });
+    </script>
 
   <?php endif; ?>
 </main>

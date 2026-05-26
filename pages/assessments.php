@@ -213,7 +213,6 @@ require __DIR__ . '/../includes/header.php';
     $assessments = [];
 
     if ($selectedMemberId > 0) {
-        // Verify this member is indeed one of the trainer's members
         foreach ($members as $m) {
             if ((int)$m['id'] === $selectedMemberId) {
                 $selectedMember = $m;
@@ -226,55 +225,60 @@ require __DIR__ . '/../includes/header.php';
     }
     ?>
 
-    <div class="sidebar-layout mt-l">
-      <!-- Left side: Members roster selection -->
-      <aside class="card sidebar-sticky" aria-label="Trainer Member List">
-        <header class="card-header">
-          <h2 class="card-title">Your Members</h2>
+    <?php if (!$selectedMember): ?>
+      <!-- Member list (admin-style) -->
+      <div class="admin-filters mt-l">
+        <input type="search" id="members-search" placeholder="Search name, username or email…">
+      </div>
+
+      <?php if (empty($members)): ?>
+        <p class="text-muted mt-m">No members enrolled in your classes yet.</p>
+      <?php else: ?>
+        <div class="table-wrapper mt-m">
+          <table class="admin-table" id="members-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Assessments</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($members as $m): ?>
+                <tr data-search="<?= e(strtolower($m['full_name'] . ' ' . $m['username'] . ' ' . $m['email'])) ?>">
+                  <td><?= e($m['full_name']) ?></td>
+                  <td><code><?= e($m['username']) ?></code></td>
+                  <td><?= e($m['email']) ?></td>
+                  <td><?= count(get_member_assessments((int)$m['id'])) ?></td>
+                  <td>
+                    <a href="?member_id=<?= (int)$m['id'] ?>" class="btn btn-sm btn-outline">View / Add</a>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+              <tr id="members-table-empty" style="display:none">
+                <td colspan="5" class="text-muted" style="text-align:center;padding:var(--space-m)">No members match your search.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <script src="/js/admin-filter.js"></script>
+        <script>
+          initAdminTableFilter({ tableId: 'members-table', searchId: 'members-search', filters: [] });
+        </script>
+      <?php endif; ?>
+
+    <?php else: ?>
+      <!-- Assessment content for selected member -->
+      <div class="mt-l">
+        <a href="/pages/assessments.php" class="btn btn-outline btn-sm">← Back to Members</a>
+        <header class="standalone-card-header mb-s mt-m">
+          <h2>Progress: <span><?= e($selectedMember['full_name']) ?></span></h2>
+          <p class="text-muted">@<?= e($selectedMember['username']) ?> &mdash; <?= e($selectedMember['email']) ?></p>
         </header>
-        <?php if (empty($members)): ?>
-          <p class="text-muted card-body">No members enrolled in your classes yet.</p>
-        <?php else: ?>
-          <ul class="member-list" role="list">
-            <?php foreach ($members as $m): 
-              $isActive = $selectedMemberId === (int)$m['id'];
-              $initial = e(strtoupper(substr($m['username'], 0, 1)));
-            ?>
-              <li>
-                <a href="?member_id=<?= (int)$m['id'] ?>" class="member-link-item <?= $isActive ? 'active' : '' ?>">
-                  <div class="profile-photo profile-photo--sm" aria-hidden="true">
-                    <?php if ($m['profile_picture']): ?>
-                      <img src="<?= attr($m['profile_picture']) ?>" alt="" />
-                    <?php else: ?>
-                      <span class="profile-photo-placeholder"><?= $initial ?></span>
-                    <?php endif; ?>
-                  </div>
-                  <div>
-                    <span class="member-name"><?= e($m['full_name']) ?></span>
-                    <span class="member-username">@<?= e($m['username']) ?></span>
-                  </div>
-                </a>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
-      </aside>
 
-      <!-- Right side: History view & Add Assessment form -->
-      <section class="main-content">
-        <?php if (!$selectedMember): ?>
-          <article class="card card-centered">
-            <h2 class="card-title">Select a Member</h2>
-            <p class="card-body">Select a member from the sidebar to view their fitness history or create a new assessment.</p>
-          </article>
-        <?php else: ?>
-          <div class="tabs-container">
-            <header class="standalone-card-header mb-s">
-              <h2>Progress: <span><?= e($selectedMember['full_name']) ?></span></h2>
-              <p class="text-muted">@<?= e($selectedMember['username']) ?> &mdash; <?= e($selectedMember['email']) ?></p>
-            </header>
-
-            <div class="grid grid-2-col">
+        <div class="grid grid-2-col">
               <article class="card">
                 <h3 class="card-title" id="form-title">Add Assessment</h3>
                 <form action="/actions/assessments/add.php" method="POST" class="form mt-s">
@@ -388,10 +392,9 @@ require __DIR__ . '/../includes/header.php';
                 </div>
               </article>
             <?php endif; ?>
-          </div>
-        <?php endif; ?>
-      </section>
-    </div>
+          </div><!-- grid -->
+        </div><!-- assessment content -->
+    <?php endif; ?>
   <?php endif; ?>
 </main>
 

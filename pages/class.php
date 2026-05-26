@@ -427,6 +427,7 @@ require __DIR__ . '/../includes/header.php';
                 </th>
                 <td class="roster-muted">@<?= e($member['username']) ?></td>
                 <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
+                <?php if ($isAdmin): ?>
                 <td>
                   <form action="/actions/enrollments/remove.php" method="POST" class="inline-form">
                     <?= csrf_field() ?>
@@ -439,6 +440,9 @@ require __DIR__ . '/../includes/header.php';
                     </button>
                   </form>
                 </td>
+                <?php else: ?>
+                <td></td>
+                <?php endif; ?>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -478,6 +482,7 @@ require __DIR__ . '/../includes/header.php';
               </th>
               <td class="roster-muted">@<?= e($member['username']) ?></td>
               <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
+              <?php if ($isAdmin): ?>
               <td>
                 <form action="/actions/enrollments/remove.php" method="POST" class="inline-form">
                   <?= csrf_field() ?>
@@ -490,6 +495,9 @@ require __DIR__ . '/../includes/header.php';
                   </button>
                 </form>
               </td>
+              <?php else: ?>
+              <td></td>
+              <?php endif; ?>
             </tr>
           <?php endforeach; ?>
         </tbody>
