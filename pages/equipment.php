@@ -49,9 +49,7 @@ require __DIR__ . '/../includes/header.php';
   <header class="page-header">
     <span class="badge">Training Area</span>
     <h1>Equipment<br /><span>Availability</span></h1>
-    <p class="page-subtitle">
-      Check live status of every machine before you arrive. Updated in real time.
-    </p>
+    <p class="text-muted">Check live status of every machine before you arrive. Updated in real time.</p>
   </header>
 
   <!-- Stats Bar -->

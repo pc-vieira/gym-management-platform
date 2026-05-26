@@ -68,21 +68,27 @@ require __DIR__ . '/../../includes/header.php';
     <ul class="grid mt-l" role="list">
         <li>
             <article class="card card-centered">
-                <h2 class="card-title">View Schedule</h2>
+                <header class="card-header">
+                  <h2 class="card-title">View Schedule</h2>
+                </header>
                 <p class="card-body">Check your weekly classes and upcoming sessions.</p>
                 <a href="#schedule-heading" class="btn btn-primary btn-full mt-s">Open Schedule</a>
             </article>
         </li>
         <li>
             <article class="card card-centered">
-                <h2 class="card-title">Physical Assessments</h2>
+                <header class="card-header">
+                  <h2 class="card-title">Physical Assessments</h2>
+                </header>
                 <p class="card-body">Create and manage member fitness evaluations.</p>
                 <a href="/pages/assessments.php" class="btn btn-primary btn-full mt-s">Manage Assessments</a>
             </article>
         </li>
         <li>
             <article class="card card-centered">
-                <h2 class="card-title">Private Sessions</h2>
+                <header class="card-header">
+                  <h2 class="card-title">Private Sessions</h2>
+                </header>
                 <p class="card-body">Manage private training bookings from members.</p>
                 <a href="/pages/sessions.php" class="btn btn-primary btn-full mt-s">Manage Bookings</a>
             </article>

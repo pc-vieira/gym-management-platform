@@ -121,7 +121,9 @@ require __DIR__ . '/../includes/header.php';
       
       <!-- Top: Latest Metrics centered and full width -->
       <article class="card card-featured card-centered mt-l">
-        <h3 class="card-title">Latest Metrics</h3>
+        <header class="card-header">
+          <h3 class="card-title">Latest Metrics</h3>
+        </header>
         <p class="text-muted mb-s"><?= e(date('d M Y', strtotime($latest['assessment_date']))) ?></p>
         
         <div class="metrics-horizontal">
@@ -147,14 +149,18 @@ require __DIR__ . '/../includes/header.php';
       <!-- Middle: Two charts (weight progress left, body fat progress right) -->
       <div class="grid grid-2-col mt-l">
         <article class="card">
-          <h3 class="card-title">Weight Progress (kg)</h3>
+          <header class="card-header">
+            <h3 class="card-title">Weight Progress (kg)</h3>
+          </header>
           <div class="chart-container mt-s">
             <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
           </div>
         </article>
 
         <article class="card">
-          <h3 class="card-title">Body Fat Progress (%)</h3>
+          <header class="card-header">
+            <h3 class="card-title">Body Fat Progress (%)</h3>
+          </header>
           <div class="chart-container mt-s">
             <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
           </div>
@@ -234,7 +240,7 @@ require __DIR__ . '/../includes/header.php';
       <?php if (empty($members)): ?>
         <p class="text-muted mt-m">No members enrolled in your classes yet.</p>
       <?php else: ?>
-        <div class="table-wrapper mt-m">
+        <div class="table-wrap mt-m">
           <table class="admin-table" id="members-table">
             <thead>
               <tr>
@@ -248,7 +254,11 @@ require __DIR__ . '/../includes/header.php';
             <tbody>
               <?php foreach ($members as $m): ?>
                 <tr data-search="<?= e(strtolower($m['full_name'] . ' ' . $m['username'] . ' ' . $m['email'])) ?>">
-                  <td><?= e($m['full_name']) ?></td>
+                  <td>
+                    <a href="/pages/user.php?id=<?= (int)$m['id'] ?>&from=/pages/assessments.php" class="trainer-link">
+                      <?= e($m['full_name']) ?>
+                    </a>
+                  </td>
                   <td><code><?= e($m['username']) ?></code></td>
                   <td><?= e($m['email']) ?></td>
                   <td><?= count(get_member_assessments((int)$m['id'])) ?></td>
@@ -272,7 +282,10 @@ require __DIR__ . '/../includes/header.php';
     <?php else: ?>
       <!-- Assessment content for selected member -->
       <div class="mt-l">
-        <a href="/pages/assessments.php" class="btn btn-outline btn-sm">← Back to Members</a>
+        <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap">
+          <a href="/pages/assessments.php" class="btn btn-outline btn-sm">← Back to Members</a>
+          <a href="/pages/user.php?id=<?= $selectedMemberId ?>&from=<?= rawurlencode('/pages/assessments.php?member_id=' . $selectedMemberId) ?>" class="btn btn-outline btn-sm">View Profile</a>
+        </div>
         <header class="standalone-card-header mb-s mt-m">
           <h2>Progress: <span><?= e($selectedMember['full_name']) ?></span></h2>
           <p class="text-muted">@<?= e($selectedMember['username']) ?> &mdash; <?= e($selectedMember['email']) ?></p>
@@ -280,7 +293,9 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="grid grid-2-col">
               <article class="card">
-                <h3 class="card-title" id="form-title">Add Assessment</h3>
+                <header class="card-header">
+                  <h3 class="card-title" id="form-title">Add Assessment</h3>
+                </header>
                 <form action="/actions/assessments/add.php" method="POST" class="form mt-s">
                   <?= csrf_field() ?>
                   <input type="hidden" name="member_id" value="<?= $selectedMemberId ?>">
@@ -326,18 +341,24 @@ require __DIR__ . '/../includes/header.php';
               <div class="grid-vertical">
                 <?php if (empty($assessments)): ?>
                   <article class="card card-centered">
-                    <h3 class="card-title">No Assessments Yet</h3>
+                    <header class="card-header">
+                      <h3 class="card-title">No Assessments Yet</h3>
+                    </header>
                     <p class="card-body">Add the first assessment on the left.</p>
                   </article>
                 <?php else: ?>
                   <article class="card">
-                    <h3 class="card-title">Weight Progress (kg)</h3>
+                    <header class="card-header">
+                      <h3 class="card-title">Weight Progress (kg)</h3>
+                    </header>
                     <div class="chart-container mt-s">
                       <?= generate_svg_chart($assessments, 'weight', 'var(--info)', 'Weight') ?>
                     </div>
                   </article>
                   <article class="card mt-m">
-                    <h3 class="card-title">Body Fat Progress (%)</h3>
+                    <header class="card-header">
+                      <h3 class="card-title">Body Fat Progress (%)</h3>
+                    </header>
                     <div class="chart-container mt-s">
                       <?= generate_svg_chart($assessments, 'body_fat_percent', 'var(--warning)', 'Body Fat') ?>
                     </div>

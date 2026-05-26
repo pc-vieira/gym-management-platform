@@ -416,7 +416,7 @@ require __DIR__ . '/../includes/header.php';
 
       <div id="schedule-region">
       <?php if (empty($classes)): ?>
-        <p class="text-muted card-body">No sessions this week.</p>
+        <p class="card-body text-muted">No sessions this week.</p>
       <?php else: ?>
         <?php render_weekly_schedule($classes, [
           'link_resolver' => fn(array $class): string => !empty($class['is_private'])

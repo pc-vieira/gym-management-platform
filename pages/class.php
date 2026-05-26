@@ -423,7 +423,7 @@ require __DIR__ . '/../includes/header.php';
                   </div>
                 </td>
                 <th scope="row" class="roster-name-cell">
-                  <a href="/pages/user.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>"><?= e($member['full_name']) ?></a>
+                  <a href="/pages/user.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>" class="trainer-link"><?= e($member['full_name']) ?></a>
                 </th>
                 <td class="roster-muted">@<?= e($member['username']) ?></td>
                 <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
@@ -478,7 +478,7 @@ require __DIR__ . '/../includes/header.php';
                 </div>
               </td>
               <th scope="row" class="roster-name-cell">
-                <a href="/pages/user.php?id=<?= (int)$member['id'] ?>"><?= e($member['full_name']) ?></a>
+                <a href="/pages/user.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>"><?= e($member['full_name']) ?></a>
               </th>
               <td class="roster-muted">@<?= e($member['username']) ?></td>
               <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>

@@ -48,21 +48,27 @@ require __DIR__ . '/../../includes/header.php';
   <ul class="grid mt-l" role="list">
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">Manage Users</h2>
+          <header class="card-header">
+            <h2 class="card-title">Manage Users</h2>
+          </header>
           <p class="card-body">View, edit, or deactivate members and trainers.</p>
           <a href="/pages/admin/users.php" class="btn btn-primary btn-full mt-s">Manage Users</a>
         </article>
       </li>
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">Manage Classes</h2>
+          <header class="card-header">
+            <h2 class="card-title">Manage Classes</h2>
+          </header>
           <p class="card-body">Create new classes or assign trainers.</p>
           <a href="/pages/admin/classes.php" class="btn btn-primary btn-full mt-s">Manage Classes</a>
         </article>
       </li>
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">Manage Equipment</h2>
+          <header class="card-header">
+            <h2 class="card-title">Manage Equipment</h2>
+          </header>
           <p class="card-body">Update equipment status and details.</p>
           <a href="/pages/admin/equipment.php" class="btn btn-primary btn-full mt-s">Manage Equipment</a>
         </article>

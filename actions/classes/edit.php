@@ -50,6 +50,12 @@ if ($dayOfWeek   === '') $errors[] = 'Day is required.';
 if ($startTime   === '') $errors[] = 'Start time is required.';
 elseif (!\DateTime::createFromFormat('H:i', $startTime)) $errors[] = 'Invalid start time format.';
 
+$enrollInfo    = get_class_enrollment_info($classId);
+$currentlyEnrolled = (int)$enrollInfo['enrolled'];
+if ($capacity < $currentlyEnrolled) {
+    $errors[] = "Capacity cannot be less than the number of currently enrolled members ({$currentlyEnrolled}).";
+}
+
 if (empty($errors) && $trainerId !== null) {
     $dayLabels = ['mon'=>'Monday','tue'=>'Tuesday','wed'=>'Wednesday','thu'=>'Thursday','fri'=>'Friday','sat'=>'Saturday','sun'=>'Sunday'];
     $conflict  = trainer_schedule_conflict($trainerId, $dayOfWeek, $startTime, $durationMin, $classId);

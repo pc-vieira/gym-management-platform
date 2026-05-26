@@ -74,7 +74,9 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Book a Private Session -->
     <article class="card mt-l">
-      <h2 class="card-title">Book a Private Session</h2>
+      <header class="card-header">
+        <h2 class="card-title">Book a Private Session</h2>
+      </header>
       <form id="booking-selection-form" method="GET" class="form mt-s">
         <div class="grid grid-2-col">
           <div class="input-group">
@@ -141,7 +143,7 @@ require __DIR__ . '/../includes/header.php';
       </header>
 
       <?php if (empty($bookings)): ?>
-        <p class="text-muted card-body">You have no private sessions booked yet.</p>
+        <p class="card-body text-muted">You have no private sessions booked yet.</p>
       <?php else: ?>
         <div class="table-wrap">
           <table class="roster-table table-centered">
@@ -216,7 +218,7 @@ require __DIR__ . '/../includes/header.php';
         </header>
 
         <?php if (empty($bookings)): ?>
-          <p class="text-muted card-body">No members have booked private sessions with you yet.</p>
+          <p class="card-body text-muted">No members have booked private sessions with you yet.</p>
         <?php else: ?>
           <div class="table-wrap">
             <table class="roster-table" id="sessions-table">
@@ -243,7 +245,12 @@ require __DIR__ . '/../includes/header.php';
                       data-status="<?= e($b['status']) ?>">
                     <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                     <td><strong><?= e($b['booking_time']) ?></strong></td>
-                    <td><?= e($b['member_name']) ?> <span class="text-muted">(@<?= e($b['member_username']) ?>)</span></td>
+                    <td>
+                      <a href="/pages/user.php?id=<?= (int)$b['member_id'] ?>&from=/pages/sessions.php" class="trainer-link">
+                        <?= e($b['member_name']) ?>
+                      </a>
+                      <span class="text-muted">(@<?= e($b['member_username']) ?>)</span>
+                    </td>
                     <td>
                       <span class="status-badge <?= $statusClass ?>">
                         <?= e(ucfirst($b['status'])) ?>

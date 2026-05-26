@@ -17,11 +17,11 @@ require __DIR__ . '/../../includes/header.php';
 ?>
  
 <main class="container">
+  <a href="/pages/dashboard/admin.php" class="btn btn-outline btn-sm btn-back">← Back</a>
   <header class="page-header">
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Users</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/dashboard/admin.php" class="btn btn-outline">← Dashboard</a>
       <a href="/pages/admin/new_user.php" class="btn btn-primary">+ New User</a>
     </div>
   </header>
@@ -41,7 +41,7 @@ require __DIR__ . '/../../includes/header.php';
     </select>
   </div>
 
-  <div class="table-wrapper mt-m">
+  <div class="table-wrap mt-m">
     <table class="admin-table" id="users-table">
       <thead>
         <tr>
@@ -74,9 +74,9 @@ require __DIR__ . '/../../includes/header.php';
           <td><?= $user['plan'] !== 'none' ? e($user['plan']) : '—' ?></td>
           <td>
             <?php if ($user['is_active']): ?>
-              <span class="status-dot status-dot--available">Active</span>
+              <span class="status-badge status-available">Active</span>
             <?php else: ?>
-              <span class="status-dot status-dot--maintenance">Inactive</span>
+              <span class="status-badge status-maintenance">Inactive</span>
             <?php endif; ?>
           </td>
           <td>

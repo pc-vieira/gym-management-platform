@@ -42,9 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $values['zone']           = trim($_POST['zone'] ?? '');
  
     if ($values['name'] === '')           $errors[] = 'Name is required.';
+    if ($values['description'] === '')    $errors[] = 'Description is required.';
     if ($values['category'] === '')       $errors[] = 'Invalid category.';
     if ($values['status'] === '')         $errors[] = 'Invalid status.';
     if ($values['equipment_code'] === '') $errors[] = 'Equipment code is required.';
+    if ($values['zone'] === '')           $errors[] = 'Zone is required.';
  
     if (empty($errors)) {
         if ($isEdit) {
@@ -87,7 +89,7 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>Equipment</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/equipment.php" class="btn btn-outline">← Back</a>
+      <a href="/pages/admin/equipment.php" class="btn btn-outline btn-sm">← Back</a>
     </div>
   </header>
  
@@ -110,7 +112,7 @@ require __DIR__ . '/../../includes/header.php';
  
       <div class="form-group">
         <label for="description">Description</label>
-        <textarea id="description" name="description" rows="3"><?= e($values['description']) ?></textarea>
+        <textarea id="description" name="description" rows="3" required><?= e($values['description']) ?></textarea>
       </div>
  
       <div class="form-row">
@@ -144,7 +146,7 @@ require __DIR__ . '/../../includes/header.php';
           <label for="zone">Zone</label>
           <input type="text" id="zone" name="zone"
                  value="<?= e($values['zone']) ?>"
-                 placeholder="e.g. Cardio Zone">
+                 placeholder="e.g. Cardio Zone" required>
         </div>
       </div>
  

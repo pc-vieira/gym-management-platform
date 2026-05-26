@@ -92,7 +92,9 @@ require __DIR__ . '/../../includes/header.php';
 
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">My Schedule</h2>
+          <header class="card-header">
+            <h2 class="card-title">My Schedule</h2>
+          </header>
           <p class="card-body">Your enrolled classes and upcoming sessions.</p>
           <?php if ($tier >= 1): ?>
             <a href="#schedule" class="btn btn-primary btn-full mt-s">View Schedule</a>
@@ -104,7 +106,9 @@ require __DIR__ . '/../../includes/header.php';
 
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">Physical Assessments</h2>
+          <header class="card-header">
+            <h2 class="card-title">Physical Assessments</h2>
+          </header>
           <p class="card-body">Progress reports and evaluations from your trainer.</p>
           <?php if ($tier >= 2): ?>
             <a href="/pages/assessments.php" class="btn btn-primary btn-full mt-s">View Assessments</a>
@@ -116,7 +120,9 @@ require __DIR__ . '/../../includes/header.php';
 
       <li>
         <article class="card card-centered">
-          <h2 class="card-title">Private Sessions</h2>
+          <header class="card-header">
+            <h2 class="card-title">Private Sessions</h2>
+          </header>
           <p class="card-body">Book one-on-one coaching with a personal trainer.</p>
           <?php if ($tier >= 3): ?>
             <a href="/pages/sessions.php" class="btn btn-primary btn-full mt-s">Book Private</a>

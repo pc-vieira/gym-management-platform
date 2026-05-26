@@ -9,11 +9,7 @@ require_once __DIR__ . '/../../includes/data.php';
 require_login();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    $redirect = $_POST['redirect_to'] ?? '/pages/dashboard/';
-    if (!str_starts_with($redirect, '/')) {
-        $redirect = '/pages/dashboard/';
-    }
-    redirect($redirect);
+    redirect('/pages/dashboard/');
 }
 
 csrf_verify();
