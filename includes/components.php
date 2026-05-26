@@ -119,7 +119,22 @@ function weekly_schedule_days(): array {
 function render_weekly_schedule(array $classes, array $options = []): void {
     $days = weekly_schedule_days();
     $startHour = (int)($options['start_hour'] ?? 6);
-    $endHour = (int)($options['end_hour'] ?? 22);
+    $endHour   = (int)($options['end_hour']   ?? 22);
+
+    // Auto-shrink to the actual range of classes (+1h padding on each side)
+    if (!empty($classes) && !array_key_exists('start_hour', $options) && !array_key_exists('end_hour', $options)) {
+        $minHour = PHP_INT_MAX;
+        $maxEnd  = 0;
+        foreach ($classes as $c) {
+            $h = (int)substr($c['start_time'], 0, 2);
+            $m = (int)substr($c['start_time'], 3, 2);
+            $endMin = $h * 60 + $m + (int)($c['duration_min'] ?? 60);
+            $minHour = min($minHour, $h);
+            $maxEnd  = max($maxEnd, (int)ceil($endMin / 60));
+        }
+        $startHour = max(6, $minHour - 1);
+        $endHour   = min(23, $maxEnd);
+    }
     $compact = !empty($options['compact']);
     $linkResolver = $options['link_resolver'] ?? null;
     $statusResolver = $options['status_resolver'] ?? null;
