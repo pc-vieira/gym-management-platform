@@ -267,7 +267,7 @@ function class_availability_meta(int $enrolled, int $capacity): array {
 }
 
 function enroll_action_html(int $classId, bool $isFull, string $redirectTo = ''): string {
-    $label = $isFull ? 'Join Waitlist' : 'Book';
+    $label = $isFull ? 'Waitlist' : 'Book';
     $class = $isFull ? 'btn btn-outline btn-waitlist btn-sm' : 'btn btn-outline btn-sm';
 
     if (!$redirectTo) {

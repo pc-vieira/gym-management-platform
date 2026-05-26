@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../includes/data.php';
 require_login('/pages/auth/login.php');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('/pages/payment.php');
+    redirect('/pages/payment/');
 }
 
 $isAjax = isset($_POST['ajax']);
@@ -20,7 +20,7 @@ $fail = function (string $msg) use ($isAjax): never {
         echo json_encode(['success' => false, 'message' => $msg]);
     } else {
         flash_set('error', $msg);
-        redirect('/pages/payment.php');
+        redirect('/pages/payment/');
     }
     exit;
 };

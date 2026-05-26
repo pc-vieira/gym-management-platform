@@ -243,6 +243,9 @@ require __DIR__ . '/../includes/header.php';
             <span class="status-badge <?= e(enrollment_status_class($myEnrollment['status'])) ?>">
               <?= e(enrollment_status_label($myEnrollment['status'])) ?>
             </span>
+            <?php if ($myEnrollment['status'] === 'waitlist' && isset($myEnrollment['waitlist_position'])): ?>
+              <span class="text-muted" style="font-size:0.85em">Position #<?= (int)$myEnrollment['waitlist_position'] ?></span>
+            <?php endif; ?>
             <?= cancel_action_html($classId, '/pages/class.php?id=' . $classId) ?>
           </div>
         <?php elseif ($isMember && $memberHasPlan): ?>
@@ -251,7 +254,7 @@ require __DIR__ . '/../includes/header.php';
           </div>
         <?php elseif ($isMember): ?>
           <div class="mt-m">
-            <a href="/pages/payment.php" class="btn btn-outline btn-sm">Get a Plan to Book</a>
+            <a href="/pages/payment/" class="btn btn-outline btn-sm">Get a Plan to Book</a>
           </div>
         <?php elseif (!$isLoggedIn): ?>
           <div class="mt-m">

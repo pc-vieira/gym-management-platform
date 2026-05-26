@@ -15,7 +15,7 @@ if ($role === 'trainer') {
 } else {
     if ((current_user()['plan'] ?? 'none') === 'none') {
         flash_set('error', 'Please choose a membership plan to access the dashboard.');
-        redirect('/pages/payment.php');
+        redirect('/pages/payment/');
     }
     require __DIR__ . '/member.php';
 }

@@ -64,7 +64,7 @@ $flash = flash_get();
       <?php if (is_logged_in()): ?>
         <?php if ($isMemberWithNoPlan): ?>
           <li>
-            <a href="/pages/payment.php"
+            <a href="/pages/payment/"
                <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
               Membership
             </a>
@@ -85,7 +85,7 @@ $flash = flash_get();
         </li>
       <?php else: ?>
         <li>
-          <a href="/pages/payment.php"
+          <a href="/pages/payment/"
              <?= $activePage === 'payment' ? 'class="active" aria-current="page"' : '' ?>>
             Membership
           </a>

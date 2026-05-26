@@ -14,7 +14,7 @@ if (!is_logged_in()) {
     redirect('/pages/auth/login.php');
 } elseif (current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
     flash_set('error', 'Please choose a membership plan to access gym classes.');
-    redirect('/pages/payment.php');
+    redirect('/pages/payment/');
 }
 
 $pageTitle       = 'Classes | LTW Gym';
@@ -234,7 +234,7 @@ require __DIR__ . '/../includes/header.php';
                   $cardStatus = $isFull ? 'waitlist-available' : '';
                   $actionHtml = $viewDetails . enroll_action_html($classId, $isFull);
               } elseif ($isMember) {
-                  $actionHtml = $viewDetails . '<a href="/pages/payment.php" class="btn btn-outline btn-sm">Get a Plan</a>';
+                  $actionHtml = $viewDetails . '<a href="/pages/payment/" class="btn btn-outline btn-sm">Get a Plan</a>';
               } elseif ($isAdmin || $isTrainer) {
                   $actionHtml = $viewDetails;
               }

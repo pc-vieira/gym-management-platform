@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/includes/session.php';
-require_once __DIR__ . '/includes/sanitize.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/sanitize.php';
 
 require_role('member', '/index.php');
 
 $pageTitle  = 'Processing Payment | LTW Gym';
 $activePage = '';
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <main class="standalone-page">
@@ -34,7 +34,7 @@ require __DIR__ . '/includes/header.php';
             <div id="state-error" class="hidden">
                 <p class="proc-icon text-danger">✗</p>
                 <p class="proc-result-title text-danger" id="error-msg-el"></p>
-                <a href="/pages/payment.php" class="btn btn-outline btn-sm">Try again</a>
+                <a href="/pages/payment/" class="btn btn-outline btn-sm">Try again</a>
             </div>
 
         </div>
@@ -44,7 +44,7 @@ require __DIR__ . '/includes/header.php';
 <script>
 (async () => {
     const pending = sessionStorage.getItem('pending_payment');
-    if (!pending) { window.location.replace('/pages/payment.php'); return; }
+    if (!pending) { window.location.replace('/pages/payment/'); return; }
     sessionStorage.removeItem('pending_payment');
 
     const paymentData = JSON.parse(pending);
@@ -109,4 +109,4 @@ require __DIR__ . '/includes/header.php';
 })();
 </script>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

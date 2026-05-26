@@ -218,7 +218,7 @@ $currentPlan = $user['plan'] ?? 'none';
                       <span class="text-muted">— <?= e($planPrices[$currentPlan]) ?></span>
                     </p>
                   <?php endif; ?>
-                  <a href="/pages/payment.php" class="btn btn-primary btn-sm mt-s">
+                  <a href="/pages/payment/" class="btn btn-primary btn-sm mt-s">
                     <?= $currentPlan === 'none' ? 'Choose a Plan' : 'Manage Plan' ?>
                   </a>
                 </div>

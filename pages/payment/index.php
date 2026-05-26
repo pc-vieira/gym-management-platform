@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/helpers.php';
 
 if (is_logged_in() && current_role() !== 'member') {
     redirect('/index.php?error=unauthorized');
@@ -30,7 +30,7 @@ $tiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
 
 $selectedPlan = valid_filter($_GET['plan'] ?? '', ['starter', 'pro', 'elite']);
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <main class="container" <?= !is_logged_in() ? 'data-guest="1"' : '' ?>>
@@ -214,4 +214,4 @@ require __DIR__ . '/../includes/header.php';
 </main>
 
 <script src="/js/payment.js"></script>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

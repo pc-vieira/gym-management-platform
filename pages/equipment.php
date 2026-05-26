@@ -14,7 +14,7 @@ if (!is_logged_in()) {
     redirect('/pages/auth/login.php');
 } elseif (current_role() === 'member' && (current_user()['plan'] ?? 'none') === 'none') {
     flash_set('error', 'Please choose a membership plan to view gym equipment.');
-    redirect('/pages/payment.php');
+    redirect('/pages/payment/');
 }
 
 $pageTitle       = 'Equipment | LTW Gym';

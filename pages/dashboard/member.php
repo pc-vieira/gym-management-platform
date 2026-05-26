@@ -94,7 +94,7 @@ require __DIR__ . '/../../includes/header.php';
           <?php if ($tier >= 1): ?>
             <a href="#schedule" class="btn btn-primary btn-full mt-s">View Schedule</a>
           <?php else: ?>
-            <a href="/pages/payment.php" class="btn btn-outline btn-full mt-s">Requires Starter</a>
+            <a href="/pages/payment/" class="btn btn-outline btn-full mt-s">Requires Starter</a>
           <?php endif; ?>
         </article>
       </li>
@@ -106,7 +106,7 @@ require __DIR__ . '/../../includes/header.php';
           <?php if ($tier >= 2): ?>
             <a href="/pages/assessments.php" class="btn btn-primary btn-full mt-s">View Assessments</a>
           <?php else: ?>
-            <a href="/pages/payment.php?plan=pro" class="btn btn-outline btn-full mt-s">Requires Pro</a>
+            <a href="/pages/payment/?plan=pro" class="btn btn-outline btn-full mt-s">Requires Pro</a>
           <?php endif; ?>
         </article>
       </li>
@@ -118,7 +118,7 @@ require __DIR__ . '/../../includes/header.php';
           <?php if ($tier >= 3): ?>
             <a href="/pages/sessions.php" class="btn btn-primary btn-full mt-s">Book Private</a>
           <?php else: ?>
-            <a href="/pages/payment.php?plan=elite" class="btn btn-outline btn-full mt-s">Requires Elite</a>
+            <a href="/pages/payment/?plan=elite" class="btn btn-outline btn-full mt-s">Requires Elite</a>
           <?php endif; ?>
         </article>
       </li>

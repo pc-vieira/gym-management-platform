@@ -105,7 +105,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($isCurrent): ?>
               <span class="status-badge status-available card-plan-status">Current Plan</span>
             <?php elseif (!$isDowngrade): ?>
-              <a href="<?= is_logged_in() ? '/pages/payment.php?plan=' . $key : '/pages/auth/register.php' ?>"
+              <a href="<?= is_logged_in() ? '/pages/payment/?plan=' . $key : '/pages/auth/register.php' ?>"
                  class="btn <?= $featured ? 'btn-primary' : 'btn-outline' ?> btn-full">
                 <?= $userPlan === 'none' ? $plan['cta'] : 'Upgrade' ?>
               </a>

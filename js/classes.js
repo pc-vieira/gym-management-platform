@@ -104,7 +104,7 @@
             actionHtml   = viewDetails + buildEnrollForm(cls.id, cls.is_full, csrfToken);
             enrollStatus = cls.is_full ? 'waitlist-available' : '';
         } else if (isMember) {
-            actionHtml = viewDetails + '<a href="/pages/payment.php" class="btn btn-outline btn-sm">Get a Plan</a>';
+            actionHtml = viewDetails + '<a href="/pages/payment/" class="btn btn-outline btn-sm">Get a Plan</a>';
         } else if (isAdmin || isTrainer) {
             actionHtml = viewDetails;
         }

@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         sessionStorage.setItem('pending_payment', JSON.stringify(serializeForm(e.target)));
-        window.location.href = '/processing.php';
+        window.location.href = '/pages/payment/processing.php';
     });
 
     // ─── Downgrade form ───────────────────────────────────────────
@@ -375,6 +375,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('downgrade-form')?.addEventListener('submit', e => {
         e.preventDefault();
         sessionStorage.setItem('pending_payment', JSON.stringify(serializeForm(e.target)));
-        window.location.href = '/processing.php';
+        window.location.href = '/pages/payment/processing.php';
     });
 });
