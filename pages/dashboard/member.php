@@ -133,16 +133,17 @@ require __DIR__ . '/../../includes/header.php';
   <section id="schedule" aria-labelledby="schedule-heading">
     <div class="section-header mt-m">
       <h2 id="schedule-heading">Your Schedule</h2>
-      <div class="week-nav">
-        <a href="?week=<?= $weekOffset - 1 ?>#schedule" class="btn btn-outline btn-sm">← Prev</a>
+      <div class="week-nav" data-week="<?= $weekOffset ?>">
+        <a href="?week=<?= $weekOffset - 1 ?>#schedule" class="btn btn-outline btn-sm" data-delta="-1">← Prev</a>
         <span class="week-nav-label">
           <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
           <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
         </span>
-        <a href="?week=<?= $weekOffset + 1 ?>#schedule" class="btn btn-outline btn-sm">Next →</a>
+        <a href="?week=<?= $weekOffset + 1 ?>#schedule" class="btn btn-outline btn-sm" data-delta="1">Next →</a>
       </div>
     </div>
 
+    <div id="schedule-region">
     <?php if (empty($enrollments)): ?>
       <p class="text-muted">
         <?= $weekOffset === 0 ? 'You have no classes this week.' : 'No sessions this week.' ?>
@@ -156,9 +157,11 @@ require __DIR__ . '/../../includes/header.php';
           'status_resolver' => fn(array $class): string => (string)$class['enroll_status'],
       ]); ?>
     <?php endif; ?>
+    </div>
   </section>
   <?php endif; ?>
 
 </main>
 
+<script src="/js/schedule.js"></script>
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

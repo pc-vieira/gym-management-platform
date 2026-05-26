@@ -11,14 +11,12 @@ require_once __DIR__ . '/../includes/data.php';
 
 require_login();
 
-$user = current_user();
+$user   = current_user();
 $userId = (int)$user['id'];
-$role = current_role();
+$role   = current_role();
 
-// Restrict access for members based on plan tier (must be Elite)
 if ($role === 'member') {
-    $plan = $user['plan'] ?? 'none';
-    if ($plan !== 'elite') {
+    if (($user['plan'] ?? 'none') !== 'elite') {
         flash_set('error', 'Private sessions are exclusive to Elite Club members.');
         redirect('/pages/dashboard/');
     }
@@ -26,13 +24,42 @@ if ($role === 'member') {
     redirect('/pages/dashboard/');
 }
 
-$pageTitle = 'Private Sessions | LTW Gym';
+// ─── Define standard training slots ──────────────────────────
+$timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+$today     = date('Y-m-d');
+
+// ─── Member data ──────────────────────────────────────────────
+$trainers    = [];
+$bookings    = [];
+$bookedSlots = [];
+$selectedTrainerId = 0;
+$selectedDate      = '';
+
+if ($role === 'member') {
+    $trainers          = get_trainers();
+    $bookings          = get_member_private_bookings($userId);
+    $selectedTrainerId = positive_int_filter($_GET['trainer_id'] ?? 0);
+    $selectedDate      = trim($_GET['date'] ?? '');
+
+    if ($selectedDate !== '') {
+        if ($selectedDate < $today) {
+            flash_set('error', 'Please select a future date.');
+            $selectedDate = '';
+        } elseif ($selectedTrainerId > 0) {
+            $bookedSlots = get_trainer_booked_slots($selectedTrainerId, $selectedDate);
+        }
+    }
+}
+
+// ─── Trainer data ─────────────────────────────────────────────
+if ($role === 'trainer') {
+    $bookings = get_trainer_private_bookings($userId);
+}
+
+$pageTitle  = 'Private Sessions | LTW Gym';
 $activePage = 'dashboard';
 
 require __DIR__ . '/../includes/header.php';
-
-// Define standard training slots (hourly)
-$timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 ?>
 
 <main class="container">
@@ -44,25 +71,6 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
   </header>
 
   <?php if ($role === 'member'): ?>
-    <?php
-    $trainers = get_trainers();
-    $bookings = get_member_private_bookings($userId);
-
-    // Get current booking inputs
-    $selectedTrainerId = positive_int_filter($_GET['trainer_id'] ?? 0);
-    $selectedDate = trim($_GET['date'] ?? '');
-    
-    // Ensure selected date is not in the past
-    $today = date('Y-m-d');
-    if ($selectedDate !== '' && $selectedDate < $today) {
-        $selectedDate = $today;
-    }
-
-    $bookedSlots = [];
-    if ($selectedTrainerId > 0 && $selectedDate !== '') {
-        $bookedSlots = get_trainer_booked_slots($selectedTrainerId, $selectedDate);
-    }
-    ?>
 
     <!-- Book a Private Session -->
     <article class="card mt-l">
@@ -83,7 +91,9 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
 
           <div class="input-group">
             <label for="date" class="label">Select Date</label>
-            <input type="date" name="date" id="date" class="input" min="<?= $today ?>" value="<?= e($selectedDate) ?>" onchange="this.form.submit()" required>
+            <input type="date" name="date" id="date" class="input"
+                   min="<?= $today ?>" value="<?= e($selectedDate) ?>"
+                   onblur="if(this.value) this.form.submit()" required>
           </div>
         </div>
       </form>
@@ -97,7 +107,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
           <fieldset class="input-group">
             <legend class="label">Choose Time Slot</legend>
             <div class="time-slots-grid">
-              <?php foreach ($timeSlots as $time): 
+              <?php foreach ($timeSlots as $time):
                 $isBooked = in_array($time, $bookedSlots, true);
               ?>
                 <label class="time-slot-label <?= $isBooked ? 'time-slot-label--booked' : '' ?>">
@@ -113,7 +123,8 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
 
           <div class="input-group mt-s">
             <label for="notes" class="label">Notes for the trainer (optional)</label>
-            <textarea name="notes" id="notes" class="input textarea" rows="2" placeholder="e.g. Focus on mobility, rehabilitation, conditioning..."></textarea>
+            <textarea name="notes" id="notes" class="input textarea" rows="2"
+                      placeholder="e.g. Focus on mobility, rehabilitation, conditioning..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary btn-full mt-s">Book Session</button>
@@ -128,7 +139,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
       <header class="card-header">
         <h2 class="card-title">Your Private Bookings</h2>
       </header>
-      
+
       <?php if (empty($bookings)): ?>
         <p class="text-muted card-body">You have no private sessions booked yet.</p>
       <?php else: ?>
@@ -145,7 +156,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($bookings as $b): 
+              <?php foreach ($bookings as $b):
                 $statusClass = match($b['status']) {
                     'confirmed' => 'status-available',
                     'pending'   => 'status-waitlist',
@@ -157,7 +168,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
                   <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                   <td><strong><?= e($b['booking_time']) ?></strong></td>
                   <td>
-                    <a href="/trainer.php?id=<?= (int)$b['trainer_id'] ?>" class="trainer-link">
+                    <a href="/pages/user.php?id=<?= (int)$b['trainer_id'] ?>" class="trainer-link">
                       <?= e($b['trainer_name']) ?>
                     </a>
                   </td>
@@ -169,7 +180,8 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
                   <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
                   <td>
                     <?php if ($b['status'] === 'pending' || $b['status'] === 'confirmed'): ?>
-                      <form action="/actions/sessions/update.php" method="POST" onsubmit="return confirm('Cancel this booking?');">
+                      <form action="/actions/sessions/update.php" method="POST"
+                            onsubmit="return confirm('Cancel this booking?');">
                         <?= csrf_field() ?>
                         <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                         <input type="hidden" name="status" value="cancelled">
@@ -186,9 +198,6 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
     </article>
 
   <?php elseif ($role === 'trainer'): ?>
-    <?php
-    $bookings = get_trainer_private_bookings($userId);
-    ?>
 
     <section class="main-content mt-l">
       <article class="card">
@@ -212,7 +221,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
                 </tr>
               </thead>
               <tbody>
-                <?php foreach ($bookings as $b): 
+                <?php foreach ($bookings as $b):
                   $statusClass = match($b['status']) {
                       'confirmed' => 'status-available',
                       'pending'   => 'status-waitlist',
@@ -231,22 +240,24 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
                     </td>
                     <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
                     <td>
-                      <div class="card-actions" style="display: flex; gap: var(--space-xs);">
+                      <div class="card-actions" style="display:flex;gap:var(--space-xs);">
                         <?php if ($b['status'] === 'pending'): ?>
-                          <form action="/actions/sessions/update.php" method="POST" style="display: inline;">
+                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="confirmed">
                             <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
                           </form>
-                          <form action="/actions/sessions/update.php" method="POST" style="display: inline;" onsubmit="return confirm('Cancel this booking?');">
+                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;"
+                                onsubmit="return confirm('Decline this booking?');">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="cancelled">
                             <button type="submit" class="btn btn-outline btn-sm">Decline</button>
                           </form>
                         <?php elseif ($b['status'] === 'confirmed'): ?>
-                          <form action="/actions/sessions/update.php" method="POST" style="display: inline;" onsubmit="return confirm('Cancel this booking?');">
+                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;"
+                                onsubmit="return confirm('Cancel this booking?');">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="cancelled">
@@ -263,6 +274,7 @@ $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16
         <?php endif; ?>
       </article>
     </section>
+
   <?php endif; ?>
 </main>
 

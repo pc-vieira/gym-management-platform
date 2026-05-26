@@ -404,16 +404,17 @@ require __DIR__ . '/../includes/header.php';
     <section class="card-section mt-l" id="schedule">
       <header class="card-header" style="flex-wrap:wrap;gap:var(--space-s)">
         <h2 class="card-title">Weekly Schedule</h2>
-        <div class="week-nav">
-          <a href="?id=<?= $userId ?>&week=<?= $weekOffset - 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm">← Prev</a>
+        <div class="week-nav" data-week="<?= $weekOffset ?>" data-trainer-id="<?= $userId ?>">
+          <a href="?id=<?= $userId ?>&week=<?= $weekOffset - 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm" data-delta="-1">← Prev</a>
           <span class="week-nav-label">
             <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
             <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
           </span>
-          <a href="?id=<?= $userId ?>&week=<?= $weekOffset + 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm">Next →</a>
+          <a href="?id=<?= $userId ?>&week=<?= $weekOffset + 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm" data-delta="1">Next →</a>
         </div>
       </header>
 
+      <div id="schedule-region">
       <?php if (empty($classes)): ?>
         <p class="text-muted card-body">No sessions this week.</p>
       <?php else: ?>
@@ -423,6 +424,7 @@ require __DIR__ . '/../includes/header.php';
             : '/pages/class.php?id=' . (int)$class['id'] . '&from=' . rawurlencode('/pages/user.php?id=' . $userId),
         ]); ?>
       <?php endif; ?>
+      </div>
     </section>
     <?php endif; ?>
 
@@ -431,4 +433,7 @@ require __DIR__ . '/../includes/header.php';
   </div>
 </main>
 
+<?php if ($isTrainerProfile && !$isEditMode): ?>
+<script src="/js/schedule.js"></script>
+<?php endif; ?>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

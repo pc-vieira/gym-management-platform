@@ -94,15 +94,16 @@ require __DIR__ . '/../../includes/header.php';
     <section aria-labelledby="schedule-heading" class="mt-xl">
         <header class="section-header">
             <h2 id="schedule-heading">Weekly Schedule</h2>
-            <div class="week-nav">
-                <a href="?week=<?= $weekOffset - 1 ?>#schedule-heading" class="btn btn-outline btn-sm">← Prev</a>
+            <div class="week-nav" data-week="<?= $weekOffset ?>">
+                <a href="?week=<?= $weekOffset - 1 ?>#schedule-heading" class="btn btn-outline btn-sm" data-delta="-1">← Prev</a>
                 <span class="week-nav-label">
                     <?php if ($weekOffset === 0): ?>This week · <?php elseif ($weekOffset === 1): ?>Next week · <?php elseif ($weekOffset === -1): ?>Last week · <?php endif; ?>
                     <?= date('d M', strtotime($startOfWeek)) ?> – <?= date('d M', strtotime($endOfWeek)) ?>
                 </span>
-                <a href="?week=<?= $weekOffset + 1 ?>#schedule-heading" class="btn btn-outline btn-sm">Next →</a>
+                <a href="?week=<?= $weekOffset + 1 ?>#schedule-heading" class="btn btn-outline btn-sm" data-delta="1">Next →</a>
             </div>
         </header>
+        <div id="schedule-region">
         <?php if (empty($classes)): ?>
             <p class="text-muted">No sessions this week.</p>
         <?php else: ?>
@@ -115,7 +116,9 @@ require __DIR__ . '/../../includes/header.php';
                     : '',
             ]); ?>
         <?php endif; ?>
+        </div>
     </section>
 </main>
 
+<script src="/js/schedule.js"></script>
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

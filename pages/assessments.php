@@ -187,7 +187,15 @@ require __DIR__ . '/../includes/header.php';
                   <td><?= e($pa['body_fat_percent']) ?> %</td>
                   <td><?= e($pa['muscle_mass']) ?> kg</td>
                   <td><?= e($pa['height']) ?> cm</td>
-                  <td class="text-muted"><?= e($pa['trainer_name'] ?? 'TBA') ?></td>
+                  <td>
+                    <?php if (!empty($pa['trainer_id'])): ?>
+                      <a href="/pages/user.php?id=<?= (int)$pa['trainer_id'] ?>&from=/pages/assessments.php" class="trainer-link">
+                        <?= e($pa['trainer_name'] ?? 'Trainer') ?>
+                      </a>
+                    <?php else: ?>
+                      <span class="text-muted">TBA</span>
+                    <?php endif; ?>
+                  </td>
                   <td class="text-muted small"><?= e($pa['notes'] ?? '—') ?></td>
                 </tr>
               <?php endforeach; ?>
