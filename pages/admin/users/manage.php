@@ -22,7 +22,7 @@ require __DIR__ . '/../../../includes/layout/header.php';
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Users</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/users/create.php" class="btn btn-primary">+ New User</a>
+      <a href="/pages/admin/users/create.php" class="btn btn-primary btn-sm">+ New User</a>
     </div>
   </header>
  

@@ -80,12 +80,12 @@ require __DIR__ . '/../../includes/layout/header.php';
       </div>
       <?php if ($isAdmin && !$isEditMode): ?>
         <div class="page-header-actions">
-          <a href="/pages/users/public.php?id=<?= $userId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Profile</a>
+          <a href="/pages/users/public.php?id=<?= $userId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline btn-sm">Edit Profile</a>
         </div>
       <?php elseif ($isEditMode): ?>
         <div class="page-header-actions">
-          <button type="submit" form="edit-form" class="btn btn-primary">Save Changes</button>
-          <a href="/pages/users/public.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+          <button type="submit" form="edit-form" class="btn btn-primary btn-sm">Save Changes</button>
+          <a href="/pages/users/public.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline btn-sm">Cancel</a>
         </div>
       <?php endif; ?>
     </header>

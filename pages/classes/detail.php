@@ -86,11 +86,12 @@ require __DIR__ . '/../../includes/layout/header.php';
     <h1><?= e($class['name']) ?><br/><span><?= $isEditMode ? 'Edit Class' : 'Class Details' ?></span></h1>
     <?php if ($isAdmin && !$isEditMode): ?>
       <div class="page-header-actions">
-        <a href="/pages/classes/detail.php?id=<?= $classId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Class</a>
+        <a href="/pages/classes/detail.php?id=<?= $classId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline btn-sm">Edit Class</a>
       </div>
     <?php elseif ($isEditMode): ?>
       <div class="page-header-actions">
-        <a href="/pages/classes/detail.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+        <button type="submit" form="edit-form" class="btn btn-primary btn-sm">Save Changes</button>
+        <a href="/pages/classes/detail.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline btn-sm">Cancel</a>
       </div>
     <?php endif; ?>
   </header>
@@ -98,7 +99,7 @@ require __DIR__ . '/../../includes/layout/header.php';
   <?php if ($isEditMode): ?>
   <!-- ─── Edit Mode ──────────────────────────────────────────── -->
   <div class="form-card mt-l">
-    <form method="POST" action="/actions/classes/edit.php">
+    <form id="edit-form" method="POST" action="/actions/classes/edit.php">
       <?= csrf_field() ?>
       <input type="hidden" name="class_id" value="<?= $classId ?>">
 
@@ -182,10 +183,6 @@ require __DIR__ . '/../../includes/layout/header.php';
         </div>
       </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="/pages/classes/detail.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
-      </div>
     </form>
   </div>
 

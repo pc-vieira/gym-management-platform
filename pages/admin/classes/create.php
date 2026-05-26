@@ -110,7 +110,8 @@ require __DIR__ . '/../../../includes/layout/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>Class</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/classes/manage.php" class="btn btn-outline">← Back</a>
+      <button type="submit" form="edit-form" class="btn btn-primary btn-sm">Create Class</button>
+      <a href="/pages/admin/classes/manage.php" class="btn btn-outline btn-sm">Cancel</a>
     </div>
   </header>
 
@@ -123,7 +124,7 @@ require __DIR__ . '/../../../includes/layout/header.php';
   <?php endif; ?>
 
   <div class="form-card mt-l">
-    <form method="post" action="">
+    <form id="edit-form" method="post" action="">
       <?= csrf_field() ?>
 
       <div class="form-group">
@@ -209,12 +210,6 @@ require __DIR__ . '/../../../includes/layout/header.php';
         <?php endif; ?>
       </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">
-          <?= $isEdit ? 'Save Changes' : 'Create Class' ?>
-        </button>
-        <a href="/pages/admin/classes/manage.php" class="btn btn-outline">Cancel</a>
-      </div>
     </form>
   </div>
 </main>

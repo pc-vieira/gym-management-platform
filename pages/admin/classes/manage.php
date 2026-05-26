@@ -27,7 +27,7 @@ require __DIR__ . '/../../../includes/layout/header.php';
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Classes</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/classes/create.php" class="btn btn-primary">+ New Class</a>
+      <a href="/pages/admin/classes/create.php" class="btn btn-primary btn-sm">+ New Class</a>
     </div>
   </header>
  
