@@ -321,11 +321,12 @@ function waitlist_position_meta(?int $position): array {
     ];
 }
 
-function render_equipment_card(array $item): void {
+function render_equipment_card(array $item, array $options = []): void {
     $status      = $item['status'];
     $statusClass = equipment_status_class($status);
     $statusLabel = equipment_status_label($status);
     $categoryLabel = category_label($item['category']);
+    $editUrl     = $options['edit_url'] ?? null;
     ?>
     <article
       class="card"
@@ -343,6 +344,13 @@ function render_equipment_card(array $item): void {
         </span>
       </header>
       <p class="card-body"><?= e($item['description'] ?? '') ?></p>
+      <?php if ($editUrl): ?>
+        <footer class="card-footer">
+          <div class="card-actions">
+            <a href="<?= attr($editUrl) ?>" class="btn btn-outline btn-sm">Edit</a>
+          </div>
+        </footer>
+      <?php endif; ?>
     </article>
     <?php
 }

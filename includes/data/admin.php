@@ -163,8 +163,13 @@ function admin_update_class(int $id, string $name, string $description, string $
 }
  
 function admin_set_class_active(int $id, int $isActive): void {
-    $stmt = getDB()->prepare('UPDATE Classes SET is_active = :active WHERE id = :id');
-    $stmt->execute([':active' => $isActive, ':id' => $id]);
+    $db = getDB();
+    $db->prepare('UPDATE Classes SET is_active = :active WHERE id = :id')
+       ->execute([':active' => $isActive, ':id' => $id]);
+    if (!$isActive) {
+        $db->prepare('DELETE FROM ClassEnrollments WHERE class_id = :id')
+           ->execute([':id' => $id]);
+    }
 }
 
 /**

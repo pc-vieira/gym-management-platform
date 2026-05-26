@@ -92,8 +92,13 @@ function delete_member_review(int $memberId, int $classId): void {
 }
 
 function member_can_review(int $memberId, int $classId): bool {
-    // Member can review or update their review if they are enrolled (not waitlisted)
-    $stmt = getDB()->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? AND status = 'enrolled' LIMIT 1");
+    $db = getDB();
+    // New review: must be currently enrolled
+    $stmt = $db->prepare("SELECT 1 FROM ClassEnrollments WHERE member_id = ? AND class_id = ? AND status = 'enrolled' LIMIT 1");
+    $stmt->execute([$memberId, $classId]);
+    if ($stmt->fetchColumn()) return true;
+    // Edit existing review: allowed even after cancelling enrollment
+    $stmt = $db->prepare("SELECT 1 FROM ClassReviews WHERE member_id = ? AND class_id = ? LIMIT 1");
     $stmt->execute([$memberId, $classId]);
     return (bool)$stmt->fetchColumn();
 }

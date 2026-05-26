@@ -20,6 +20,7 @@ if (!is_logged_in()) {
 $pageTitle       = 'Equipment | LTW Gym';
 $pageDescription = 'Check real-time availability of gym equipment in the main training area.';
 $activePage      = 'equipment';
+$isAdmin         = current_role() === 'admin';
 
 // ─── Filters from GET ──────────────────────────────────────────
 $validCategories = ['cardio', 'strength', 'functional', 'recovery'];
@@ -161,7 +162,7 @@ require __DIR__ . '/../../includes/layout/header.php';
               </h3>
               <ul class="grid" role="list">
                 <?php foreach ($items as $item): ?>
-                  <li><?php render_equipment_card($item); ?></li>
+                  <li><?php render_equipment_card($item, $isAdmin ? ['edit_url' => '/pages/admin/equipment/create.php?id=' . (int)$item['id'] . '&from=' . rawurlencode('/pages/equipment/list.php')] : []); ?></li>
                 <?php endforeach; ?>
               </ul>
             </section>

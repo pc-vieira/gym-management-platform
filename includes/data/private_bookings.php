@@ -78,7 +78,13 @@ function update_private_booking_status(int $bookingId, string $status): bool {
     if (!in_array($status, $validStatuses, true)) {
         return false;
     }
-    
     $stmt = getDB()->prepare("UPDATE PrivateBookings SET status = ? WHERE id = ?");
     return $stmt->execute([$status, $bookingId]);
+}
+
+function cancel_expired_pending_bookings(): void {
+    getDB()->prepare(
+        "UPDATE PrivateBookings SET status = 'cancelled'
+         WHERE status = 'pending' AND booking_date < date('now')"
+    )->execute();
 }

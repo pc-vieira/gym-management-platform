@@ -35,10 +35,9 @@ if ($isMember) {
     $memberHasPlan  = ($currentUser['plan'] ?? 'none') !== 'none';
     $allEnrollments = get_member_enrollment_details((int)$currentUser['id']);
     $myEnrollment   = $allEnrollments[$classId] ?? null;
-    $canReview      = ($myEnrollment['status'] ?? '') === 'enrolled';
-    if ($canReview) {
-        $myReview = get_member_class_review((int)$currentUser['id'], $classId);
-    }
+    $isEnrolled = ($myEnrollment['status'] ?? '') === 'enrolled';
+    $myReview   = get_member_class_review((int)$currentUser['id'], $classId);
+    $canReview  = $isEnrolled || $myReview !== null;
 }
 
 // ─── Capacity ───────────────────────────────────────────────
@@ -221,7 +220,7 @@ require __DIR__ . '/../../includes/layout/header.php';
             <dt class="sr-only">Duration</dt>
             <dd>Duration: <strong><?= (int)$class['duration_min'] ?> min</strong></dd>
           </div>
-          <div class="meta-item">
+          <div class="meta-item" data-meta="spots">
             <dt class="sr-only">Spots</dt>
             <dd>
               <?php
@@ -238,6 +237,7 @@ require __DIR__ . '/../../includes/layout/header.php';
           </div>
         </dl>
 
+        <div id="detail-enroll-area">
         <?php if ($isMember && $myEnrollment): ?>
           <div class="btn-row mt-m">
             <span class="status-badge <?= e(enrollment_status_class($myEnrollment['status'])) ?>">
@@ -261,6 +261,7 @@ require __DIR__ . '/../../includes/layout/header.php';
             <a href="/pages/auth/login.php" class="btn btn-outline btn-sm">Log in to Book</a>
           </div>
         <?php endif; ?>
+        </div>
       </article>
     </div>
 
@@ -304,20 +305,31 @@ require __DIR__ . '/../../includes/layout/header.php';
                       <span class="text-muted"> · <?= e(date('d M Y', strtotime($review['created_at']))) ?></span>
                     </div>
                     <?= render_star_rating((float)$review['rating']) ?>
-                    <?php if ($canReview && (int)$review['member_id'] === (int)$currentUser['id']): ?>
+                    <?php if ($isMember && (int)$review['member_id'] === (int)$currentUser['id']): ?>
                       <div class="review-actions">
+                        <?php if ($canReview): ?>
                         <button type="button" class="btn btn-outline btn-sm" id="edit-review-btn"
                                 onclick="document.getElementById('review-form').hidden=false;this.hidden=true;document.getElementById('review-form').scrollIntoView({behavior:'smooth'})">
                           Edit
                         </button>
-                        <form action="/actions/reviews/delete.php" method="POST" class="inline-form">
+                        <?php endif; ?>
+                        <form action="/actions/reviews/delete.php" method="POST" class="inline-form review-delete-form"
+                              data-confirm="Remove your review? This cannot be undone.">
                           <?= csrf_field() ?>
                           <input type="hidden" name="class_id" value="<?= $classId ?>">
                           <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#reviews">
-                          <button type="submit" class="btn btn-sm btn-danger"
-                                  onclick="return confirm('Delete your review? This cannot be undone.')">
-                            Delete
-                          </button>
+                          <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                        </form>
+                      </div>
+                    <?php elseif ($isAdmin): ?>
+                      <div class="review-actions">
+                        <form action="/actions/reviews/delete.php" method="POST" class="inline-form review-delete-form"
+                              data-confirm="Remove this review?">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="class_id" value="<?= $classId ?>">
+                          <input type="hidden" name="member_id" value="<?= (int)$review['member_id'] ?>">
+                          <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#reviews">
+                          <button type="submit" class="btn btn-sm btn-danger">Remove</button>
                         </form>
                       </div>
                     <?php endif; ?>
@@ -511,4 +523,5 @@ require __DIR__ . '/../../includes/layout/header.php';
 
 </main>
 
+<script src="/js/class-detail.js"></script>
 <?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

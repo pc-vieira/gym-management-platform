@@ -41,6 +41,10 @@ $isAdmin       = $currentUser && $currentUser['role'] === 'admin';
 $filterEnrollment = $isMember
     ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
     : '';
+$filterMyClasses = $isTrainer && !empty($_GET['my_classes']);
+if ($filterMyClasses) {
+    $filterTrainerId = (int)$currentUser['id'];
+}
 
 // ─── Trainers for dropdown ────────────────────────────────────
 $trainers = get_trainers();
@@ -178,6 +182,16 @@ require __DIR__ . '/../../includes/layout/header.php';
             </div>
           <?php endif; ?>
 
+          <?php if ($isTrainer): ?>
+            <div class="input-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="my_classes" value="1"
+                  <?= $filterMyClasses ? 'checked' : '' ?> />
+                My Classes only
+              </label>
+            </div>
+          <?php endif; ?>
+
           <button type="submit" class="btn btn-primary btn-full btn-sm mt-s">
             Apply Filters
           </button>
@@ -185,7 +199,7 @@ require __DIR__ . '/../../includes/layout/header.php';
           <a
             href="/pages/classes/list.php"
             id="class-clear-filters"
-            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterEnrollment) ? '' : ' hidden' ?>"
+            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterEnrollment || $filterMyClasses) ? '' : ' hidden' ?>"
           >
             Clear Filters
           </a>

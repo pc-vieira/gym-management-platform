@@ -39,6 +39,10 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
     flash_set('error', 'Invalid date format. Use YYYY-MM-DD.');
     redirect('/pages/assessments/list.php?member_id=' . $memberId);
 }
+if ($date > date('Y-m-d')) {
+    flash_set('error', 'Assessment date cannot be in the future.');
+    redirect('/pages/assessments/list.php?member_id=' . $memberId);
+}
 
 if ($memberId <= 0 || $weight <= 0 || $bodyFat <= 0 || $muscle <= 0 || $height <= 0) {
     flash_set('error', 'Please fill all numeric fields with valid positive values.');

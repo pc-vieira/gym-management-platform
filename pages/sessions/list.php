@@ -27,6 +27,7 @@ if ($role === 'member') {
 // ─── Define standard training slots ──────────────────────────
 $timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 $today     = date('Y-m-d');
+cancel_expired_pending_bookings();
 
 // ─── Member data ──────────────────────────────────────────────
 $trainers    = [];
@@ -159,11 +160,14 @@ require __DIR__ . '/../../includes/layout/header.php';
             </thead>
             <tbody>
               <?php foreach ($bookings as $b):
-                $statusClass = match($b['status']) {
-                    'confirmed' => 'status-available',
-                    'pending'   => 'status-waitlist',
-                    'cancelled' => 'status-maintenance',
-                    default     => ''
+                $isPast        = $b['booking_date'] < $today;
+                $displayStatus = ($b['status'] === 'confirmed' && $isPast) ? 'completed' : $b['status'];
+                $statusClass   = match($displayStatus) {
+                    'confirmed'  => 'status-available',
+                    'completed'  => 'status-in-use',
+                    'pending'    => 'status-waitlist',
+                    'cancelled'  => 'status-maintenance',
+                    default      => ''
                 };
               ?>
                 <tr>
@@ -176,14 +180,14 @@ require __DIR__ . '/../../includes/layout/header.php';
                   </td>
                   <td>
                     <span class="status-badge <?= $statusClass ?>">
-                      <?= e(ucfirst($b['status'])) ?>
+                      <?= e(ucfirst($displayStatus)) ?>
                     </span>
                   </td>
                   <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
                   <td>
-                    <?php if ($b['status'] === 'pending' || $b['status'] === 'confirmed'): ?>
+                    <?php if (!$isPast && ($b['status'] === 'pending' || $b['status'] === 'confirmed')): ?>
                       <form action="/actions/sessions/update.php" method="POST"
-                            onsubmit="return confirm('Cancel this booking?');">
+                            data-confirm="Cancel this booking?">
                         <?= csrf_field() ?>
                         <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                         <input type="hidden" name="status" value="cancelled">
@@ -208,6 +212,7 @@ require __DIR__ . '/../../includes/layout/header.php';
           <option value="">All statuses</option>
           <option value="pending">Pending</option>
           <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
           <option value="cancelled">Cancelled</option>
         </select>
       </div>
@@ -234,15 +239,18 @@ require __DIR__ . '/../../includes/layout/header.php';
               </thead>
               <tbody>
                 <?php foreach ($bookings as $b):
-                  $statusClass = match($b['status']) {
-                      'confirmed' => 'status-available',
-                      'pending'   => 'status-waitlist',
-                      'cancelled' => 'status-maintenance',
-                      default     => ''
+                  $isPast        = $b['booking_date'] < $today;
+                  $displayStatus = ($b['status'] === 'confirmed' && $isPast) ? 'completed' : $b['status'];
+                  $statusClass   = match($displayStatus) {
+                      'confirmed'  => 'status-available',
+                      'completed'  => 'status-in-use',
+                      'pending'    => 'status-waitlist',
+                      'cancelled'  => 'status-maintenance',
+                      default      => ''
                   };
                 ?>
                   <tr data-search="<?= e(strtolower($b['member_name'] . ' ' . $b['member_username'])) ?>"
-                      data-status="<?= e($b['status']) ?>">
+                      data-status="<?= e($displayStatus) ?>">
                     <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                     <td><strong><?= e($b['booking_time']) ?></strong></td>
                     <td>
@@ -253,13 +261,13 @@ require __DIR__ . '/../../includes/layout/header.php';
                     </td>
                     <td>
                       <span class="status-badge <?= $statusClass ?>">
-                        <?= e(ucfirst($b['status'])) ?>
+                        <?= e(ucfirst($displayStatus)) ?>
                       </span>
                     </td>
                     <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
                     <td>
                       <div class="card-actions">
-                        <?php if ($b['status'] === 'pending'): ?>
+                        <?php if (!$isPast && $b['status'] === 'pending'): ?>
                           <form action="/actions/sessions/update.php" method="POST">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
@@ -267,15 +275,15 @@ require __DIR__ . '/../../includes/layout/header.php';
                             <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
                           </form>
                           <form action="/actions/sessions/update.php" method="POST"
-                                onsubmit="return confirm('Decline this booking?');">
+                                data-confirm="Decline this booking?">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="cancelled">
                             <button type="submit" class="btn btn-outline btn-sm">Decline</button>
                           </form>
-                        <?php elseif ($b['status'] === 'confirmed'): ?>
+                        <?php elseif (!$isPast && $b['status'] === 'confirmed'): ?>
                           <form action="/actions/sessions/update.php" method="POST"
-                                onsubmit="return confirm('Cancel this booking?');">
+                                data-confirm="Cancel this booking?">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="cancelled">
@@ -296,6 +304,7 @@ require __DIR__ . '/../../includes/layout/header.php';
       </article>
     </section>
     <script src="/js/table-filter.js"></script>
+    <script src="/js/sessions.js"></script>
     <script>
       initTableFilter({
         tableId:  'sessions-table',

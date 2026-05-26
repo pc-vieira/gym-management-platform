@@ -14,20 +14,24 @@ $validDays   = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 $validLevels = ['beginner', 'intermediate', 'advanced'];
 $validEnrollmentStatuses = ['enrolled', 'waitlist'];
 
-$filters = [
-    'type'       => valid_filter($_GET['type'] ?? '', $validTypes),
-    'day'        => valid_filter($_GET['day'] ?? '', $validDays),
-    'level'      => valid_filter($_GET['level'] ?? '', $validLevels),
-    'trainer_id' => positive_int_filter($_GET['trainer'] ?? 0),
-];
-
 $currentUser = current_user();
 $isMember    = $currentUser && $currentUser['role'] === 'member';
 $isTrainer   = $currentUser && $currentUser['role'] === 'trainer';
+$isAdmin     = $currentUser && $currentUser['role'] === 'admin';
 $memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
 $filterEnrollment = $isMember
     ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
     : '';
+$filterMyClasses = $isTrainer && !empty($_GET['my_classes']);
+
+$filters = [
+    'type'       => valid_filter($_GET['type'] ?? '', $validTypes),
+    'day'        => valid_filter($_GET['day'] ?? '', $validDays),
+    'level'      => valid_filter($_GET['level'] ?? '', $validLevels),
+    'trainer_id' => $filterMyClasses
+        ? (int)($currentUser['id'] ?? 0)
+        : positive_int_filter($_GET['trainer'] ?? 0),
+];
 
 $classes      = get_active_classes($filters);
 $enrollCounts = get_enrollment_counts();
@@ -78,9 +82,6 @@ foreach ($classes as $class) {
     ];
 
 }
-
-
-$isAdmin = $currentUser && $currentUser['role'] === 'admin';
 
 echo json_encode([
     'classes'         => $output,

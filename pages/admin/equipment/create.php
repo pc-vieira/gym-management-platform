@@ -10,6 +10,10 @@ require_role('admin', '/pages/dashboard/');
  
 $editId = positive_int_filter($_GET['id'] ?? 0);
 $isEdit = $editId > 0;
+$backUrl = trim($_GET['from'] ?? '');
+if ($backUrl === '' || !str_starts_with($backUrl, '/')) {
+    $backUrl = '/pages/admin/equipment/manage.php';
+}
 $item   = null;
  
 if ($isEdit) {
@@ -89,7 +93,7 @@ require __DIR__ . '/../../../includes/layout/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>Equipment</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/equipment/manage.php" class="btn btn-outline btn-sm">← Back</a>
+      <a href="<?= htmlspecialchars($backUrl) ?>" class="btn btn-outline btn-sm">← Back</a>
     </div>
   </header>
  

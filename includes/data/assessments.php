@@ -64,7 +64,7 @@ function get_trainer_members(int $trainerId): array {
          FROM ClassEnrollments ce
          JOIN Classes c ON ce.class_id = c.id
          JOIN Users u ON ce.member_id = u.id
-         WHERE c.trainer_id = ?
+         WHERE c.trainer_id = ? AND u.role = 'member'
          ORDER BY u.full_name"
     );
     $stmt->execute([$trainerId]);

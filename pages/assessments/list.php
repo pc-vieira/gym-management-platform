@@ -283,7 +283,6 @@ require __DIR__ . '/../../includes/layout/header.php';
       <!-- Assessment content for selected member -->
       <div class="mt-l">
         <div class="btn-row">
-          <a href="/pages/assessments/list.php" class="btn btn-outline btn-sm">← Back to Members</a>
           <a href="/pages/users/public.php?id=<?= $selectedMemberId ?>&from=<?= rawurlencode('/pages/assessments/list.php?member_id=' . $selectedMemberId) ?>" class="btn btn-outline btn-sm">View Profile</a>
         </div>
         <header class="standalone-card-header mb-s mt-m">
@@ -303,7 +302,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
                   <div class="input-group">
                     <label for="assessment_date" class="label">Assessment Date</label>
-                    <input type="date" name="assessment_date" id="assessment_date" class="input" required value="<?= date('Y-m-d') ?>">
+                    <input type="date" name="assessment_date" id="assessment_date" class="input" required value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>">
                   </div>
 
                   <div class="input-group">
