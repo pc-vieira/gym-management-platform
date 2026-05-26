@@ -1,0 +1,57 @@
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero-section {
+    position: relative;
+    padding: var(--space-xl) 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('/images/homepage.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    margin-bottom: var(--space-s);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--space-m);
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--space-s);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ─── Membership Section ─────────────────────────────────── */
+.membership-section {
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 60vh;
+        padding: var(--space-l) 0;
+        background-attachment: scroll;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+}

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
@@ -25,7 +25,7 @@ if ($plan !== 'elite') {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     flash_set('error', 'Invalid request method.');
-    redirect('/pages/sessions.php');
+    redirect('/pages/sessions/list.php');
 }
 
 csrf_verify();
@@ -39,12 +39,12 @@ $today = date('Y-m-d');
 
 if ($trainerId <= 0 || $date === '' || $time === '') {
     flash_set('error', 'Please fill in all required booking fields.');
-    redirect('/pages/sessions.php');
+    redirect('/pages/sessions/list.php');
 }
 
 if ($date < $today) {
     flash_set('error', 'You cannot book a session in the past.');
-    redirect('/pages/sessions.php?trainer_id=' . $trainerId . '&date=' . $date);
+    redirect('/pages/sessions/list.php?trainer_id=' . $trainerId . '&date=' . $date);
 }
 
 try {
@@ -58,7 +58,7 @@ try {
         } else {
             flash_set('error', 'This slot is no longer available.');
         }
-        redirect('/pages/sessions.php?trainer_id=' . $trainerId . '&date=' . $date);
+        redirect('/pages/sessions/list.php?trainer_id=' . $trainerId . '&date=' . $date);
     }
     
     flash_set('success', 'Private session requested successfully! Awaiting trainer confirmation.');
@@ -66,4 +66,4 @@ try {
     flash_set('error', 'An error occurred while booking your session.');
 }
 
-redirect('/pages/sessions.php');
+redirect('/pages/sessions/list.php');

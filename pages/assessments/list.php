@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
 
@@ -93,7 +93,7 @@ function generate_svg_chart(array $assessments, string $metric, string $color, s
 $pageTitle = 'Physical Assessments | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -173,7 +173,7 @@ require __DIR__ . '/../includes/header.php';
           <h3 class="card-title">Assessment History</h3>
         </header>
         <div class="table-wrap">
-          <table class="roster-table table-centered">
+          <table class="data-table data-table--centered">
             <thead>
               <tr>
                 <th scope="col">Date</th>
@@ -195,7 +195,7 @@ require __DIR__ . '/../includes/header.php';
                   <td><?= e($pa['height']) ?> cm</td>
                   <td>
                     <?php if (!empty($pa['trainer_id'])): ?>
-                      <a href="/pages/user.php?id=<?= (int)$pa['trainer_id'] ?>&from=/pages/assessments.php" class="trainer-link">
+                      <a href="/pages/users/public.php?id=<?= (int)$pa['trainer_id'] ?>&from=/pages/assessments/list.php" class="trainer-link">
                         <?= e($pa['trainer_name'] ?? 'Trainer') ?>
                       </a>
                     <?php else: ?>
@@ -233,7 +233,7 @@ require __DIR__ . '/../includes/header.php';
 
     <?php if (!$selectedMember): ?>
       <!-- Member list (admin-style) -->
-      <div class="admin-filters mt-l">
+      <div class="filter-bar mt-l">
         <input type="search" id="members-search" placeholder="Search name, username or email…">
       </div>
 
@@ -241,7 +241,7 @@ require __DIR__ . '/../includes/header.php';
         <p class="text-muted mt-m">No members enrolled in your classes yet.</p>
       <?php else: ?>
         <div class="table-wrap mt-m">
-          <table class="admin-table" id="members-table">
+          <table class="data-table" id="members-table">
             <thead>
               <tr>
                 <th>Name</th>
@@ -255,7 +255,7 @@ require __DIR__ . '/../includes/header.php';
               <?php foreach ($members as $m): ?>
                 <tr data-search="<?= e(strtolower($m['full_name'] . ' ' . $m['username'] . ' ' . $m['email'])) ?>">
                   <td>
-                    <a href="/pages/user.php?id=<?= (int)$m['id'] ?>&from=/pages/assessments.php" class="trainer-link">
+                    <a href="/pages/users/public.php?id=<?= (int)$m['id'] ?>&from=/pages/assessments/list.php" class="trainer-link">
                       <?= e($m['full_name']) ?>
                     </a>
                   </td>
@@ -267,24 +267,24 @@ require __DIR__ . '/../includes/header.php';
                   </td>
                 </tr>
               <?php endforeach; ?>
-              <tr id="members-table-empty" style="display:none">
-                <td colspan="5" class="text-muted" style="text-align:center;padding:var(--space-m)">No members match your search.</td>
+              <tr id="members-table-empty" class="table-empty-state hidden">
+                <td colspan="5">No members match your search.</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <script src="/js/admin-filter.js"></script>
+        <script src="/js/table-filter.js"></script>
         <script>
-          initAdminTableFilter({ tableId: 'members-table', searchId: 'members-search', filters: [] });
+          initTableFilter({ tableId: 'members-table', searchId: 'members-search', filters: [] });
         </script>
       <?php endif; ?>
 
     <?php else: ?>
       <!-- Assessment content for selected member -->
       <div class="mt-l">
-        <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap">
-          <a href="/pages/assessments.php" class="btn btn-outline btn-sm">← Back to Members</a>
-          <a href="/pages/user.php?id=<?= $selectedMemberId ?>&from=<?= rawurlencode('/pages/assessments.php?member_id=' . $selectedMemberId) ?>" class="btn btn-outline btn-sm">View Profile</a>
+        <div class="btn-row">
+          <a href="/pages/assessments/list.php" class="btn btn-outline btn-sm">← Back to Members</a>
+          <a href="/pages/users/public.php?id=<?= $selectedMemberId ?>&from=<?= rawurlencode('/pages/assessments/list.php?member_id=' . $selectedMemberId) ?>" class="btn btn-outline btn-sm">View Profile</a>
         </div>
         <header class="standalone-card-header mb-s mt-m">
           <h2>Progress: <span><?= e($selectedMember['full_name']) ?></span></h2>
@@ -331,9 +331,9 @@ require __DIR__ . '/../includes/header.php';
                     <textarea name="notes" id="notes" class="input textarea" rows="3"></textarea>
                   </div>
 
-                  <div style="display: flex; gap: var(--space-xs); width: 100%; margin-top: var(--space-s);">
+                  <div class="btn-row mt-s">
                     <button type="submit" class="btn btn-primary btn-full">Save Assessment</button>
-                    <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display: none; white-space: nowrap;" onclick="cancelEdit()">Cancel</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden" onclick="cancelEdit()">Cancel</button>
                   </div>
                 </form>
               </article>
@@ -374,7 +374,7 @@ require __DIR__ . '/../includes/header.php';
                   <h3 class="card-title">Assessment History</h3>
                 </header>
                 <div class="table-wrap">
-                  <table class="roster-table table-centered">
+                  <table class="data-table data-table--centered">
                     <thead>
                       <tr>
                         <th scope="col">Date</th>
@@ -446,7 +446,7 @@ function editAssessment(assessment) {
     if (notesInput) notesInput.value = assessment.notes;
     
     const cancelBtn = document.getElementById('cancel-edit-btn');
-    if (cancelBtn) cancelBtn.style.display = 'inline-block';
+    if (cancelBtn) cancelBtn.classList.remove('hidden');
     
     const formElement = document.querySelector('.sidebar-layout .main-content article.card form');
     if (formElement) {
@@ -480,8 +480,8 @@ function cancelEdit() {
     if (notesInput) notesInput.value = '';
     
     const cancelBtn = document.getElementById('cancel-edit-btn');
-    if (cancelBtn) cancelBtn.style.display = 'none';
+    if (cancelBtn) cancelBtn.classList.add('hidden');
 }
 </script>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

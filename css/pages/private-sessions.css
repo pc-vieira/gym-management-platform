@@ -1,0 +1,64 @@
+/* ─── Private Sessions (PT Bookings) ─────────────────────── */
+.time-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--space-xs);
+    margin-top: 0.5rem;
+}
+
+.time-slot-label {
+    cursor: pointer;
+}
+
+.time-slot-label input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.time-slot-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-s) var(--space-xs);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    font-weight: 600;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.time-slot-status {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--success);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+}
+
+.time-slot-label input:checked + .time-slot-box {
+    border-color: var(--primary);
+    background: rgba(151, 20, 39, 0.15);
+    color: var(--text);
+}
+
+.time-slot-label:hover:not(.time-slot-label--booked) .time-slot-box {
+    border-color: var(--text-muted);
+}
+
+.time-slot-label--booked {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.time-slot-label--booked .time-slot-box {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.time-slot-label--booked .time-slot-status {
+    color: var(--danger);
+}

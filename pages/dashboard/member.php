@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/helpers.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 require_once __DIR__ . '/../../includes/components.php';
 
@@ -67,7 +67,7 @@ $waitlistCount = count(array_filter($enrollments, fn($e) => $e['enroll_status'] 
 $pageTitle  = 'Dashboard | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -111,7 +111,7 @@ require __DIR__ . '/../../includes/header.php';
           </header>
           <p class="card-body">Progress reports and evaluations from your trainer.</p>
           <?php if ($tier >= 2): ?>
-            <a href="/pages/assessments.php" class="btn btn-primary btn-full mt-s">View Assessments</a>
+            <a href="/pages/assessments/list.php" class="btn btn-primary btn-full mt-s">View Assessments</a>
           <?php else: ?>
             <a href="/pages/payment/?plan=pro" class="btn btn-outline btn-full mt-s">Requires Pro</a>
           <?php endif; ?>
@@ -125,7 +125,7 @@ require __DIR__ . '/../../includes/header.php';
           </header>
           <p class="card-body">Book one-on-one coaching with a personal trainer.</p>
           <?php if ($tier >= 3): ?>
-            <a href="/pages/sessions.php" class="btn btn-primary btn-full mt-s">Book Private</a>
+            <a href="/pages/sessions/list.php" class="btn btn-primary btn-full mt-s">Book Private</a>
           <?php else: ?>
             <a href="/pages/payment/?plan=elite" class="btn btn-outline btn-full mt-s">Requires Elite</a>
           <?php endif; ?>
@@ -153,13 +153,13 @@ require __DIR__ . '/../../includes/header.php';
     <?php if (empty($enrollments)): ?>
       <p class="text-muted">
         <?= $weekOffset === 0 ? 'You have no classes this week.' : 'No sessions this week.' ?>
-        <?php if ($weekOffset === 0): ?><a href="/pages/classes.php" class="text-primary">Browse the schedule</a>.<?php endif; ?>
+        <?php if ($weekOffset === 0): ?><a href="/pages/classes/list.php" class="text-primary">Browse the schedule</a>.<?php endif; ?>
       </p>
     <?php else: ?>
       <?php render_weekly_schedule($enrollments, [
           'link_resolver' => fn(array $class): string => !empty($class['is_private'])
-              ? '/pages/sessions.php'
-              : '/pages/class.php?id=' . (int)$class['id'] . '&from=/pages/dashboard/',
+              ? '/pages/sessions/list.php'
+              : '/pages/classes/detail.php?id=' . (int)$class['id'] . '&from=/pages/dashboard/',
           'status_resolver' => fn(array $class): string => (string)$class['enroll_status'],
       ]); ?>
     <?php endif; ?>
@@ -170,4 +170,4 @@ require __DIR__ . '/../../includes/header.php';
 </main>
 
 <script src="/js/schedule.js"></script>
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

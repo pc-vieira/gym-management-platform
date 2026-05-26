@@ -1,0 +1,24 @@
+/* ─── Class Detail: Roster/Waitlist Cells ────────────────── */
+.roster-photo-cell {
+    width: 56px;
+}
+
+.roster-name-cell {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.roster-muted {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.data-table .roster-position-cell {
+    width: 2.5rem;
+    text-align: center;
+}
+
+.data-table tbody .roster-position-cell {
+    color: var(--warning);
+    font-weight: 700;
+}

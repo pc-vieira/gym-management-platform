@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../database/database.php';
+require_once __DIR__ . '/../lib/db.php';
 
 function weekday_order_sql(string $column): string {
     return "CASE $column

@@ -3,11 +3,11 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
-require_once __DIR__ . '/../includes/components.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../includes/components.php';
 
 $userId      = positive_int_filter($_GET['id'] ?? 0);
 $currentUser = current_user();
@@ -16,7 +16,7 @@ $isEditMode  = $isAdmin && isset($_GET['edit']);
 
 if ($userId <= 0) {
     flash_set('error', 'User not found.');
-    redirect('/pages/classes.php');
+    redirect('/pages/classes/list.php');
 }
 
 // Admins get full record (email, plan, is_active, bio, created_at, profile_picture)
@@ -24,7 +24,7 @@ $profile = $isAdmin ? admin_get_user($userId) : get_user_public_profile($userId)
 
 if (!$profile) {
     flash_set('error', 'User not found.');
-    redirect('/pages/classes.php');
+    redirect('/pages/classes/list.php');
 }
 
 $isTrainerProfile = $profile['role'] === 'trainer';
@@ -60,12 +60,12 @@ if ($isTrainerProfile) {
     }
 }
 
-$from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes.php');
+$from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes/list.php');
 
 $pageTitle  = e($profile['full_name']) . ' | LTW Gym';
 $activePage = 'classes';
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="standalone-page">
@@ -80,7 +80,7 @@ require __DIR__ . '/../includes/header.php';
       </div>
       <?php if ($isAdmin && !$isEditMode): ?>
         <div class="page-header-actions">
-          <a href="/pages/user.php?id=<?= $userId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Profile</a>
+          <a href="/pages/users/public.php?id=<?= $userId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Profile</a>
         </div>
       <?php endif; ?>
     </header>
@@ -107,7 +107,7 @@ require __DIR__ . '/../includes/header.php';
                 <?php endif; ?>
               </div>
               <?php if (!empty($profile['profile_picture'])): ?>
-                <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;margin-top:.5rem;font-size:.85rem">
+                <label class="checkbox-label mt-xs">
                   <input type="checkbox" name="remove_photo" value="1">
                   <span class="text-muted">Remove photo</span>
                 </label>
@@ -141,8 +141,7 @@ require __DIR__ . '/../includes/header.php';
               </select>
             </div>
 
-            <div class="input-group mt-s" id="plan-field"
-                 <?= $profile['role'] !== 'member' ? 'style="display:none"' : '' ?>>
+            <div class="input-group mt-s<?= $profile['role'] !== 'member' ? ' hidden' : '' ?>" id="plan-field">
               <label for="plan" class="label">Plan</label>
               <select id="plan" name="plan" class="input">
                 <option value="none"    <?= ($profile['plan'] ?? 'none') === 'none'    ? 'selected' : '' ?>>None</option>
@@ -154,7 +153,7 @@ require __DIR__ . '/../includes/header.php';
 
             <div class="input-group mt-s">
               <span class="label">Account Status</span>
-              <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;margin-top:.25rem">
+              <label class="checkbox-label">
                 <input type="checkbox" name="is_active" value="1"
                        <?= ($profile['is_active'] ?? 1) ? 'checked' : '' ?>>
                 Active <span class="text-muted">(inactive users cannot log in)</span>
@@ -169,7 +168,7 @@ require __DIR__ . '/../includes/header.php';
                      minlength="8" placeholder="Leave blank to keep current">
             </div>
 
-            <div class="input-group mt-s" id="password-confirm-wrap" style="display:none">
+            <div class="input-group mt-s hidden" id="password-confirm-wrap">
               <label for="confirm_password" class="label">Confirm Password</label>
               <input type="password" id="confirm_password" name="password_confirm" class="input" minlength="8">
             </div>
@@ -177,8 +176,7 @@ require __DIR__ . '/../includes/header.php';
           </div>
         </aside>
 
-        <div class="profile-main" id="trainer-fields"
-             <?= $profile['role'] !== 'trainer' ? 'style="display:none"' : '' ?>>
+        <div class="profile-main<?= $profile['role'] !== 'trainer' ? ' hidden' : '' ?>" id="trainer-fields">
 
           <section class="card-section">
             <header class="card-header">
@@ -234,9 +232,9 @@ require __DIR__ . '/../includes/header.php';
 
       </section>
 
-      <div class="mt-m" style="display:flex;gap:var(--space-s);padding:0 var(--space-m) var(--space-m)">
+      <div class="profile-form-footer mt-m">
         <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="/pages/user.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+        <a href="/pages/users/public.php?id=<?= $userId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
       </div>
 
     </form>
@@ -252,15 +250,15 @@ require __DIR__ . '/../includes/header.php';
 
         function syncRole() {
             const role = roleSelect.value;
-            planField.style.display     = role === 'member'  ? '' : 'none';
-            trainerFields.style.display = role === 'trainer' ? '' : 'none';
+            planField.classList.toggle('hidden', role !== 'member');
+            trainerFields.classList.toggle('hidden', role !== 'trainer');
         }
         roleSelect.addEventListener('change', syncRole);
 
         function syncPassword() {
             const filled = passwordInput.value !== '';
-            confirmWrap.style.display = filled ? '' : 'none';
-            confirmInput.required     = filled;
+            confirmWrap.classList.toggle('hidden', !filled);
+            confirmInput.required = filled;
             if (!filled) confirmInput.value = '';
         }
         passwordInput.addEventListener('input', syncPassword);
@@ -402,7 +400,7 @@ require __DIR__ . '/../includes/header.php';
 
     <?php if ($isTrainerProfile): ?>
     <section class="card-section mt-l" id="schedule">
-      <header class="card-header" style="flex-wrap:wrap;gap:var(--space-s)">
+      <header class="card-header">
         <h2 class="card-title">Weekly Schedule</h2>
         <div class="week-nav" data-week="<?= $weekOffset ?>" data-trainer-id="<?= $userId ?>">
           <a href="?id=<?= $userId ?>&week=<?= $weekOffset - 1 ?>&from=<?= rawurlencode($from) ?>#schedule" class="btn btn-outline btn-sm" data-delta="-1">← Prev</a>
@@ -421,7 +419,7 @@ require __DIR__ . '/../includes/header.php';
         <?php render_weekly_schedule($classes, [
           'link_resolver' => fn(array $class): string => !empty($class['is_private'])
             ? '#'
-            : '/pages/class.php?id=' . (int)$class['id'] . '&from=' . rawurlencode('/pages/user.php?id=' . $userId),
+            : '/pages/classes/detail.php?id=' . (int)$class['id'] . '&from=' . rawurlencode('/pages/users/public.php?id=' . $userId),
         ]); ?>
       <?php endif; ?>
       </div>
@@ -436,4 +434,4 @@ require __DIR__ . '/../includes/header.php';
 <?php if ($isTrainerProfile && !$isEditMode): ?>
 <script src="/js/schedule.js"></script>
 <?php endif; ?>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

@@ -72,7 +72,7 @@ section {
 
 .week-nav-label {
     font-size: 0.85em;
-    color: var(--color-text-muted);
+    color: var(--text-muted);
     min-width: 160px;
     text-align: center;
 }

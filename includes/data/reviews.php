@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../database/database.php';
+require_once __DIR__ . '/../lib/db.php';
 
 function get_class_reviews(int $classId): array {
     $stmt = getDB()->prepare(

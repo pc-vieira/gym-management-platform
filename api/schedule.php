@@ -3,8 +3,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
+require_once __DIR__ . '/../includes/lib/session.php';
+require_once __DIR__ . '/../includes/lib/sanitize.php';
 require_once __DIR__ . '/../includes/data.php';
 require_once __DIR__ . '/../includes/components.php';
 
@@ -65,7 +65,7 @@ if ($trainerId > 0) {
 
     $linkResolver = fn(array $c): string => !empty($c['is_private'])
         ? '#'
-        : '/pages/class.php?id=' . (int)$c['id'] . '&from=' . rawurlencode('/pages/user.php?id=' . $trainerId);
+        : '/pages/classes/detail.php?id=' . (int)$c['id'] . '&from=' . rawurlencode('/pages/users/public.php?id=' . $trainerId);
 
 } elseif ($role === 'trainer') {
     // ── Trainer dashboard ─────────────────────────────────────
@@ -73,7 +73,7 @@ if ($trainerId > 0) {
         get_trainer_classes($userId),
         filter_private_sessions(get_trainer_private_bookings($userId), $startOfWeek, $endOfWeek, 'member_name', 'status')
     );
-    $linkResolver   = fn(array $c): string => !empty($c['is_private']) ? '/pages/sessions.php' : '/pages/class.php?id=' . (int)$c['id'] . '&from=/pages/dashboard/';
+    $linkResolver   = fn(array $c): string => !empty($c['is_private']) ? '/pages/sessions/list.php' : '/pages/classes/detail.php?id=' . (int)$c['id'] . '&from=/pages/dashboard/';
     $statusResolver = fn(array $c): string => !empty($c['is_private']) ? (string)($c['status'] ?? '') : '';
 
 } elseif ($role === 'member') {
@@ -87,7 +87,7 @@ if ($trainerId > 0) {
             $classes[] = $p;
         }
     }
-    $linkResolver   = fn(array $c): string => !empty($c['is_private']) ? '/pages/sessions.php' : '/pages/class.php?id=' . (int)$c['id'] . '&from=/pages/dashboard/';
+    $linkResolver   = fn(array $c): string => !empty($c['is_private']) ? '/pages/sessions/list.php' : '/pages/classes/detail.php?id=' . (int)$c['id'] . '&from=/pages/dashboard/';
     $statusResolver = fn(array $c): string => (string)($c['enroll_status'] ?? '');
 }
 

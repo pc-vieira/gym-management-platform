@@ -3,15 +3,15 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/helpers.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('/pages/admin/classes.php');
+    redirect('/pages/admin/classes/manage.php');
 }
 
 csrf_verify();
@@ -19,13 +19,13 @@ csrf_verify();
 $classId = positive_int_filter($_POST['class_id'] ?? 0);
 if ($classId <= 0) {
     flash_set('error', 'Invalid class.');
-    redirect('/pages/admin/classes.php');
+    redirect('/pages/admin/classes/manage.php');
 }
 
 $class = admin_get_class($classId);
 if (!$class) {
     flash_set('error', 'Class not found.');
-    redirect('/pages/admin/classes.php');
+    redirect('/pages/admin/classes/manage.php');
 }
 
 $name        = trim($_POST['name'] ?? '');
@@ -69,11 +69,11 @@ if (empty($errors) && $trainerId !== null) {
 
 if (!empty($errors)) {
     flash_set('error', implode(' ', $errors));
-    redirect('/pages/class.php?id=' . $classId . '&edit=1');
+    redirect('/pages/classes/detail.php?id=' . $classId . '&edit=1');
 }
 
 admin_update_class($classId, $name, $description, $category, $level, $trainerId,
                    $dayOfWeek, $startTime, $durationMin, $capacity, $isActive);
 
 flash_set('success', 'Class updated successfully.');
-redirect('/pages/class.php?id=' . $classId);
+redirect('/pages/classes/detail.php?id=' . $classId);

@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
 
 require_role('member', '/index.php');
 
 $pageTitle  = 'Processing Payment | LTW Gym';
 $activePage = '';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="standalone-page">
@@ -100,7 +100,7 @@ require __DIR__ . '/../../includes/header.php';
 
         if (data.success) {
             document.getElementById('state-success').classList.remove('hidden');
-            setTimeout(() => window.location.href = data.redirect ?? '/pages/profile.php', 2000);
+            setTimeout(() => window.location.href = data.redirect ?? '/pages/users/profile.php', 2000);
         } else {
             document.getElementById('state-error').classList.remove('hidden');
             document.getElementById('error-msg-el').textContent = data.message;
@@ -109,4 +109,4 @@ require __DIR__ . '/../../includes/header.php';
 })();
 </script>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

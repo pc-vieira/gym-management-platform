@@ -1,0 +1,25 @@
+/* ─── Payment Page ───────────────────────────────────────── */
+.card-inset-error {
+    margin: 0 1.5rem;
+}
+
+.expiry-cvv-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.expiry-cvv-row .input-group {
+    flex: 1;
+}
+
+/* ─── Processing Page ────────────────────────────────────── */
+.proc-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+.proc-result-title {
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+}

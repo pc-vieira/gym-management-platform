@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../database/database.php';
+require_once __DIR__ . '/../lib/db.php';
 
 function get_equipment(array $filters = []): array {
     $sql = 'SELECT id, name, description, category, status, equipment_code, zone FROM Equipment WHERE 1=1';

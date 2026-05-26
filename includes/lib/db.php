@@ -1,10 +1,10 @@
 <?php
-// database/database.php
-// Central PDO connection — include this in every PHP page that needs the DB
+// includes/lib/db.php
+// Central PDO connection — required by all data modules
 
 declare(strict_types=1);
 
-define('DB_PATH', __DIR__ . '/gym.db');
+define('DB_PATH', __DIR__ . '/../../database/gym.db');
 
 function getDB(): PDO {
     static $pdo = null;
@@ -16,7 +16,6 @@ function getDB(): PDO {
             $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
             $pdo->exec('PRAGMA foreign_keys = ON;');
         } catch (PDOException $e) {
-            // In production, log this instead of echoing
             die('Database connection failed: ' . $e->getMessage());
         }
     }

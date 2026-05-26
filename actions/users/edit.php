@@ -3,15 +3,15 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/helpers.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('/pages/admin/users.php');
+    redirect('/pages/admin/users/manage.php');
 }
 
 csrf_verify();
@@ -19,13 +19,13 @@ csrf_verify();
 $userId = positive_int_filter($_POST['user_id'] ?? 0);
 if ($userId <= 0) {
     flash_set('error', 'Invalid user.');
-    redirect('/pages/admin/users.php');
+    redirect('/pages/admin/users/manage.php');
 }
 
 $user = admin_get_user($userId);
 if (!$user) {
     flash_set('error', 'User not found.');
-    redirect('/pages/admin/users.php');
+    redirect('/pages/admin/users/manage.php');
 }
 
 $fullName        = trim($_POST['full_name'] ?? '');
@@ -68,7 +68,7 @@ if (empty($errors)) {
 
 if (!empty($errors)) {
     flash_set('error', implode(' ', $errors));
-    redirect('/pages/user.php?id=' . $userId . '&edit=1');
+    redirect('/pages/users/public.php?id=' . $userId . '&edit=1');
 }
 
 admin_update_user($userId, $fullName, $username, $email, $role, $plan, $isActive);
@@ -88,4 +88,4 @@ if ($role === 'trainer') {
 }
 
 flash_set('success', 'Profile updated successfully.');
-redirect('/pages/user.php?id=' . $userId);
+redirect('/pages/users/public.php?id=' . $userId);

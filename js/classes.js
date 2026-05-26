@@ -87,7 +87,7 @@
         let statusBadge  = '';
         let actionHtml   = '';
 
-        const viewDetails = `<a href="/pages/class.php?id=${cls.id}&from=/pages/classes.php" class="btn btn-outline btn-sm">View Details</a>`;
+        const viewDetails = `<a href="/pages/classes/detail.php?id=${cls.id}&from=/pages/classes/list.php" class="btn btn-outline btn-sm">View Details</a>`;
 
         if (!isLoggedIn) {
             actionHtml = '<a href="/pages/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
@@ -113,7 +113,7 @@
 
         const trainerName = escHtml(cls.trainer_name ?? 'TBA');
         const trainerHtml = cls.trainer_id
-            ? `<a class="trainer-link" href="/pages/user.php?id=${cls.trainer_id}">${trainerName}</a>`
+            ? `<a class="trainer-link" href="/pages/users/public.php?id=${cls.trainer_id}">${trainerName}</a>`
             : trainerName;
 
         let ratingHtml = '';
@@ -121,7 +121,7 @@
             ratingHtml = `<div class="class-rating-wrapper" data-class-id="${cls.id}">
                 ${buildStarRatingHtml(cls.avg_rating)}
                 <span class="rating-value">${Number(cls.avg_rating).toFixed(1)}</span>
-                <a href="/pages/class.php?id=${cls.id}#reviews">
+                <a href="/pages/classes/detail.php?id=${cls.id}#reviews">
                     ${cls.review_count} ${cls.review_count === 1 ? 'review' : 'reviews'}
                 </a>
             </div>`;
@@ -131,7 +131,7 @@
   <header class="card-header">
     <div>
       <span class="badge">${escHtml(ucfirst(cls.category))}</span>
-      <h3 class="card-title"><a href="/pages/class.php?id=${cls.id}&from=/pages/classes.php">${escHtml(cls.name)}</a></h3>
+      <h3 class="card-title"><a href="/pages/classes/detail.php?id=${cls.id}&from=/pages/classes/list.php">${escHtml(cls.name)}</a></h3>
       ${ratingHtml}
     </div>
     ${statusBadge}
@@ -149,7 +149,7 @@
       <span class="day-label">${escHtml(DAY_LABELS[cls.day_of_week] ?? cls.day_of_week)}</span>
       <time datetime="${escHtml(cls.start_time)}">${escHtml(formatTime(cls.start_time))}</time>
     </div>
-    <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
+    <div class="card-actions">
       ${actionHtml}
     </div>
   </footer>
@@ -194,7 +194,7 @@
         function renderGrid(data) {
             if (!data.classes.length) {
                 classRegion.innerHTML =
-                    '<p class="empty-state">No classes match your filters. <a href="/pages/classes.php">Clear filters</a></p>';
+                    '<p class="empty-state">No classes match your filters. <a href="/pages/classes/list.php">Clear filters</a></p>';
                 return;
             }
             classRegion.innerHTML = `<ul class="grid" role="list">${
@@ -253,7 +253,7 @@
 
         const actions = card.querySelector('.card-actions');
         if (actions) {
-            actions.innerHTML = `<a href="/pages/class.php?id=${classId}&from=/pages/classes.php" class="btn btn-outline btn-sm">View Details</a>`;
+            actions.innerHTML = `<a href="/pages/classes/detail.php?id=${classId}&from=/pages/classes/list.php" class="btn btn-outline btn-sm">View Details</a>`;
             actions.insertAdjacentHTML('beforeend', buildCancelForm(classId, csrfToken));
         }
 
@@ -268,7 +268,7 @@
 
         const actions = card.querySelector('.card-actions');
         if (actions) {
-            actions.innerHTML = `<a href="/pages/class.php?id=${classId}&from=/pages/classes.php" class="btn btn-outline btn-sm">View Details</a>`;
+            actions.innerHTML = `<a href="/pages/classes/detail.php?id=${classId}&from=/pages/classes/list.php" class="btn btn-outline btn-sm">View Details</a>`;
             actions.insertAdjacentHTML('beforeend', buildEnrollForm(classId, data.is_full, csrfToken));
         }
 
@@ -297,7 +297,7 @@
 
         if (!classRegion.querySelector('.class-card')) {
             classRegion.innerHTML =
-                '<p class="empty-state">No classes match your filters. <a href="/pages/classes.php">Clear filters</a></p>';
+                '<p class="empty-state">No classes match your filters. <a href="/pages/classes/list.php">Clear filters</a></p>';
         }
     }
 

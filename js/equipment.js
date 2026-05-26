@@ -120,7 +120,7 @@
     function renderEquipment(data) {
         if (!data.equipment.length) {
             equipmentRegion.innerHTML =
-                '<p class="empty-state">No equipment matches your filters. <a href="/pages/equipment.php">Clear filters</a></p>';
+                '<p class="empty-state">No equipment matches your filters. <a href="/pages/equipment/list.php">Clear filters</a></p>';
             return;
         }
 

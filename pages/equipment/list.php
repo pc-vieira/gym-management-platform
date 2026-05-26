@@ -3,11 +3,11 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/components.php';
-require_once __DIR__ . '/../includes/data.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/components.php';
+require_once __DIR__ . '/../../includes/data.php';
 
 if (!is_logged_in()) {
     flash_set('error', 'Please log in to view gym equipment.');
@@ -42,7 +42,7 @@ $stats = get_equipment_stats();
 // ─── Group by zone ─────────────────────────────────────────────
 $zones = group_equipment_by_zone($equipment);
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -74,7 +74,7 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Filter Sidebar -->
     <aside class="card sidebar-sticky" aria-label="Equipment filters">
-      <form id="equipment-filter-form" action="/pages/equipment.php" method="GET" class="filters-form">
+      <form id="equipment-filter-form" action="/pages/equipment/list.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Equipment</legend>
 
@@ -133,7 +133,7 @@ require __DIR__ . '/../includes/header.php';
           </button>
 
           <a
-            href="/pages/equipment.php"
+            href="/pages/equipment/list.php"
             id="equipment-clear-filters"
             class="btn btn-outline btn-full btn-sm mt-s<?= ($filterCategory || $filterStatus || $filterSearch) ? '' : ' hidden' ?>"
           >
@@ -150,7 +150,7 @@ require __DIR__ . '/../includes/header.php';
       <div id="equipment-region">
         <?php if (empty($zones)): ?>
           <p class="empty-state">
-            No equipment matches your filters. <a href="/pages/equipment.php">Clear filters</a>
+            No equipment matches your filters. <a href="/pages/equipment/list.php">Clear filters</a>
           </p>
         <?php else: ?>
           <?php $zoneIndex = 0; foreach ($zones as $zoneName => $items): $zoneIndex++; $zoneHeadingId = 'zone-' . $zoneIndex; ?>
@@ -174,4 +174,4 @@ require __DIR__ . '/../includes/header.php';
 </main>
 
 <script src="/js/equipment.js"></script>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

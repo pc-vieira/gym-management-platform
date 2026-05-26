@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../database/database.php';
+require_once __DIR__ . '/../lib/db.php';
 require_once __DIR__ . '/classes.php';
 
 function get_enrollment_counts(): array {

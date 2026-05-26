@@ -3,8 +3,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
@@ -14,7 +14,7 @@ $stats = get_admin_stats();
 $pageTitle  = 'Admin Dashboard | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -52,7 +52,7 @@ require __DIR__ . '/../../includes/header.php';
             <h2 class="card-title">Manage Users</h2>
           </header>
           <p class="card-body">View, edit, or deactivate members and trainers.</p>
-          <a href="/pages/admin/users.php" class="btn btn-primary btn-full mt-s">Manage Users</a>
+          <a href="/pages/admin/users/manage.php" class="btn btn-primary btn-full mt-s">Manage Users</a>
         </article>
       </li>
       <li>
@@ -61,7 +61,7 @@ require __DIR__ . '/../../includes/header.php';
             <h2 class="card-title">Manage Classes</h2>
           </header>
           <p class="card-body">Create new classes or assign trainers.</p>
-          <a href="/pages/admin/classes.php" class="btn btn-primary btn-full mt-s">Manage Classes</a>
+          <a href="/pages/admin/classes/manage.php" class="btn btn-primary btn-full mt-s">Manage Classes</a>
         </article>
       </li>
       <li>
@@ -70,10 +70,10 @@ require __DIR__ . '/../../includes/header.php';
             <h2 class="card-title">Manage Equipment</h2>
           </header>
           <p class="card-body">Update equipment status and details.</p>
-          <a href="/pages/admin/equipment.php" class="btn btn-primary btn-full mt-s">Manage Equipment</a>
+          <a href="/pages/admin/equipment/manage.php" class="btn btn-primary btn-full mt-s">Manage Equipment</a>
         </article>
       </li>
     </ul>
 </main>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

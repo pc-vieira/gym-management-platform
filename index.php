@@ -3,14 +3,14 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/includes/session.php';
-require_once __DIR__ . '/includes/sanitize.php';
+require_once __DIR__ . '/includes/lib/session.php';
+require_once __DIR__ . '/includes/lib/sanitize.php';
 
 $pageTitle       = 'LTW Gym | Home';
 $pageDescription = 'LTW Gym — High-performance training and community well-being.';
 $activePage      = 'home';
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/layout/header.php';
 ?>
 
 <main>
@@ -21,7 +21,7 @@ require __DIR__ . '/includes/header.php';
       <h1 id="hero-heading">Forge your<br /><span>Path to Power.</span></h1>
       <p>Professional coaching and premium equipment in a space built for results.</p>
       <div class="hero-actions">
-        <a href="/pages/classes.php" class="btn btn-primary">Browse Classes</a>
+        <a href="/pages/classes/list.php" class="btn btn-primary">Browse Classes</a>
         <?php if (!is_logged_in()): ?>
           <a href="/pages/auth/register.php" class="btn btn-primary">Join the Club</a>
         <?php endif; ?>
@@ -119,4 +119,4 @@ require __DIR__ . '/includes/header.php';
   <?php endif; ?>
 </main>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/layout/footer.php'; ?>

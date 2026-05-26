@@ -3,14 +3,14 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login('/pages/auth/login.php');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('/pages/profile.php');
+    redirect('/pages/users/profile.php');
 }
 
 $isAjax = isset($_POST['ajax']);
@@ -21,7 +21,7 @@ $fail = function (string $msg, string $field = 'profile') use ($isAjax): never {
         echo json_encode(['success' => false, 'message' => $msg, 'field' => $field]);
     } else {
         flash_set('error', $msg);
-        redirect('/pages/profile.php');
+        redirect('/pages/users/profile.php');
     }
     exit;
 };
@@ -159,4 +159,4 @@ try {
     $fail('An error occurred while updating your profile.');
 }
 
-redirect('/pages/profile.php');
+redirect('/pages/users/profile.php');

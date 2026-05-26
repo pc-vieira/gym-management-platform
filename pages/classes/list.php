@@ -3,11 +3,11 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
-require_once __DIR__ . '/../includes/components.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../includes/components.php';
 
 if (!is_logged_in()) {
     flash_set('error', 'Please log in to access gym classes.');
@@ -76,7 +76,7 @@ if ($isMember && $filterEnrollment !== '') {
 
 $dayLabels = day_labels();
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -89,7 +89,7 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- ─── Filters sidebar ──────────────────────────────────── -->
     <aside class="card sidebar-sticky" aria-label="Class filters">
-      <form id="class-filter-form" action="/pages/classes.php" method="GET" class="filters-form">
+      <form id="class-filter-form" action="/pages/classes/list.php" method="GET" class="filters-form">
         <fieldset>
           <legend>Filter Classes</legend>
 
@@ -183,7 +183,7 @@ require __DIR__ . '/../includes/header.php';
           </button>
 
           <a
-            href="/pages/classes.php"
+            href="/pages/classes/list.php"
             id="class-clear-filters"
             class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterEnrollment) ? '' : ' hidden' ?>"
           >
@@ -200,7 +200,7 @@ require __DIR__ . '/../includes/header.php';
       <div id="classes-region">
         <?php if (empty($classes)): ?>
           <p class="empty-state">
-            No classes match your filters. <a href="/pages/classes.php">Clear filters</a>
+            No classes match your filters. <a href="/pages/classes/list.php">Clear filters</a>
           </p>
         <?php else: ?>
           <ul class="grid" role="list">
@@ -217,7 +217,7 @@ require __DIR__ . '/../includes/header.php';
               $actionHtml  = '';
               $cardStatus  = '';
 
-              $viewDetails = '<a href="/pages/class.php?id=' . $classId . '&from=/pages/classes.php" class="btn btn-outline btn-sm">View Details</a>';
+              $viewDetails = '<a href="/pages/classes/detail.php?id=' . $classId . '&from=/pages/classes/list.php" class="btn btn-outline btn-sm">View Details</a>';
 
               if (!is_logged_in()) {
                   $actionHtml = '<a href="/pages/auth/login.php" class="btn btn-outline btn-sm">Book</a>';
@@ -240,7 +240,7 @@ require __DIR__ . '/../includes/header.php';
               }
 
               $meta = array_merge(
-                  default_class_meta($class, '/pages/classes.php'),
+                  default_class_meta($class, '/pages/classes/list.php'),
                   [class_availability_meta($enrolled, (int)$class['capacity'])]
               );
 
@@ -258,7 +258,7 @@ require __DIR__ . '/../includes/header.php';
                   'enrollment_status' => $cardStatus,
                   'rating_summary'    => $ratingSummaries[$classId] ?? null,
                   'member_review'     => $myReviews[$classId] ?? null,
-                  'from'              => '/pages/classes.php',
+                  'from'              => '/pages/classes/list.php',
               ]); ?>
             </li>
             <?php endforeach; ?>
@@ -270,5 +270,5 @@ require __DIR__ . '/../includes/header.php';
 </main>
 
 <script src="/js/classes.js"></script>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>
 

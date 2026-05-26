@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            window.location.href = '/pages/profile.php';
+            window.location.href = '/pages/users/profile.php';
         } catch {
             showError('profile', 'Something went wrong. Please try again.');
         }

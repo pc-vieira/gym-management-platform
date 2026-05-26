@@ -2,9 +2,9 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
@@ -18,7 +18,7 @@ $dayLabels = [
 $pageTitle  = 'Manage Classes | LTW Gym';
 $activePage = 'dashboard';
  
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
  
 <main class="container">
@@ -27,11 +27,11 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Classes</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/new_class.php" class="btn btn-primary">+ New Class</a>
+      <a href="/pages/admin/classes/create.php" class="btn btn-primary">+ New Class</a>
     </div>
   </header>
  
-  <div class="admin-filters">
+  <div class="filter-bar">
     <input type="search" id="classes-search" placeholder="Search name or trainer…">
     <select id="classes-category">
       <option value="">All categories</option>
@@ -54,7 +54,7 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 
   <div class="table-wrap mt-m">
-    <table class="admin-table" id="classes-table">
+    <table class="data-table" id="classes-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -89,7 +89,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
           <td>
             <div class="actions-cell">
-              <a href="/pages/class.php?id=<?= (int)$class['id'] ?>&from=/pages/admin/classes.php" class="btn btn-sm btn-outline">View/Edit</a>
+              <a href="/pages/classes/detail.php?id=<?= (int)$class['id'] ?>&from=/pages/admin/classes/manage.php" class="btn btn-sm btn-outline">View/Edit</a>
 
               <?php if ($class['is_active']): ?>
                 <form method="post" action="/actions/classes/toggle.php">
@@ -122,7 +122,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
         </tr>
         <?php endforeach; ?>
-        <tr id="classes-table-empty" class="table-empty-state" style="display:none">
+        <tr id="classes-table-empty" class="table-empty-state hidden">
           <td colspan="8">No classes match your filters.</td>
         </tr>
       </tbody>
@@ -130,9 +130,9 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 </main>
 
-<script src="/js/admin-filter.js"></script>
+<script src="/js/table-filter.js"></script>
 <script>
-initAdminTableFilter({
+initTableFilter({
     tableId:  'classes-table',
     searchId: 'classes-search',
     filters:  [
@@ -143,4 +143,4 @@ initAdminTableFilter({
 });
 </script>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
 
@@ -11,7 +11,7 @@ $editId = positive_int_filter($_GET['id'] ?? 0);
 
 // Editing is now handled on the class detail page
 if ($editId > 0) {
-    header('Location: /pages/class.php?id=' . $editId . '&edit=1');
+    header('Location: /pages/classes/detail.php?id=' . $editId . '&edit=1');
     exit;
 }
 
@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             flash_set('success', 'Class created successfully.');
         }
-        header('Location: /pages/admin/classes.php');
+        header('Location: /pages/admin/classes/manage.php');
         exit;
     }
 }
@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle  = ($isEdit ? 'Edit Class' : 'New Class') . ' | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -110,7 +110,7 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>Class</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/classes.php" class="btn btn-outline">← Back</a>
+      <a href="/pages/admin/classes/manage.php" class="btn btn-outline">← Back</a>
     </div>
   </header>
 
@@ -199,7 +199,7 @@ require __DIR__ . '/../../includes/header.php';
                  value="<?= (int)$values['capacity'] ?>" min="1" required>
         </div>
         <?php if ($isEdit): ?>
-        <div class="form-group form-checkbox" style="justify-content:flex-end;">
+        <div class="form-group form-checkbox justify-end">
           <label>
             <input type="checkbox" name="is_active" value="1"
                    <?= $values['is_active'] ? 'checked' : '' ?>>
@@ -213,10 +213,10 @@ require __DIR__ . '/../../includes/header.php';
         <button type="submit" class="btn btn-primary">
           <?= $isEdit ? 'Save Changes' : 'Create Class' ?>
         </button>
-        <a href="/pages/admin/classes.php" class="btn btn-outline">Cancel</a>
+        <a href="/pages/admin/classes/manage.php" class="btn btn-outline">Cancel</a>
       </div>
     </form>
   </div>
 </main>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>

@@ -2,9 +2,9 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
@@ -13,7 +13,7 @@ $users = admin_get_all_users();
 $pageTitle  = 'Manage Users | LTW Gym';
 $activePage = 'dashboard';
  
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
  
 <main class="container">
@@ -22,11 +22,11 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Users</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/new_user.php" class="btn btn-primary">+ New User</a>
+      <a href="/pages/admin/users/create.php" class="btn btn-primary">+ New User</a>
     </div>
   </header>
  
-  <div class="admin-filters">
+  <div class="filter-bar">
     <input type="search" id="users-search" placeholder="Search name, username or email…">
     <select id="users-role">
       <option value="">All roles</option>
@@ -42,7 +42,7 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 
   <div class="table-wrap mt-m">
-    <table class="admin-table" id="users-table">
+    <table class="data-table" id="users-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -81,7 +81,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
           <td>
             <div class="actions-cell">
-              <a href="/pages/user.php?id=<?= (int)$user['id'] ?>&from=/pages/admin/users.php" class="btn btn-sm btn-outline">View/Edit</a>
+              <a href="/pages/users/public.php?id=<?= (int)$user['id'] ?>&from=/pages/admin/users/manage.php" class="btn btn-sm btn-outline">View/Edit</a>
 
               <?php if ($user['is_active'] && (int)$user['id'] !== $currentUserId): ?>
                 <form method="post" action="/actions/users/toggle.php">
@@ -126,7 +126,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
         </tr>
         <?php endforeach; ?>
-        <tr id="users-table-empty" class="table-empty-state" style="display:none">
+        <tr id="users-table-empty" class="table-empty-state hidden">
           <td colspan="7">No users match your filters.</td>
         </tr>
       </tbody>
@@ -134,9 +134,9 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 </main>
 
-<script src="/js/admin-filter.js"></script>
+<script src="/js/table-filter.js"></script>
 <script>
-initAdminTableFilter({
+initTableFilter({
     tableId:  'users-table',
     searchId: 'users-search',
     filters:  [
@@ -146,5 +146,5 @@ initAdminTableFilter({
 });
 </script>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>
  

@@ -8,8 +8,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/session.php';
-require_once __DIR__ . '/sanitize.php';
+require_once __DIR__ . '/../lib/session.php';
+require_once __DIR__ . '/../lib/sanitize.php';
 
 $pageTitle       ??= 'LTW Gym';
 $pageDescription ??= 'LTW Gym — High-performance training and community well-being.';
@@ -26,9 +26,26 @@ $flash = flash_get();
   <title><?= e($pageTitle) ?></title>
   <link rel="stylesheet" href="/css/reset.css" />
   <link rel="stylesheet" href="/css/base.css" />
-  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/components/badges.css" />
+  <link rel="stylesheet" href="/css/components/buttons.css" />
+  <link rel="stylesheet" href="/css/components/cards.css" />
+  <link rel="stylesheet" href="/css/components/avatar.css" />
+  <link rel="stylesheet" href="/css/components/schedule.css" />
+  <link rel="stylesheet" href="/css/components/stats.css" />
+  <link rel="stylesheet" href="/css/components/forms.css" />
+  <link rel="stylesheet" href="/css/components/flash.css" />
+  <link rel="stylesheet" href="/css/components/status.css" />
+  <link rel="stylesheet" href="/css/components/utilities.css" />
+  <link rel="stylesheet" href="/css/components/tables.css" />
   <link rel="stylesheet" href="/css/layout.css" />
-  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/pages/home.css" />
+  <link rel="stylesheet" href="/css/pages/equipment.css" />
+  <link rel="stylesheet" href="/css/pages/class.css" />
+  <link rel="stylesheet" href="/css/pages/profile.css" />
+  <link rel="stylesheet" href="/css/pages/payment.css" />
+  <link rel="stylesheet" href="/css/pages/reviews.css" />
+  <link rel="stylesheet" href="/css/pages/assessments.css" />
+  <link rel="stylesheet" href="/css/pages/private-sessions.css" />
 </head>
 <body>
 
@@ -49,13 +66,13 @@ $flash = flash_get();
       </li>
       <?php if (!$hideClassesAndEquipment): ?>
         <li>
-          <a href="/pages/classes.php"
+          <a href="/pages/classes/list.php"
              <?= $activePage === 'classes' ? 'class="active" aria-current="page"' : '' ?>>
             Classes
           </a>
         </li>
         <li>
-          <a href="/pages/equipment.php"
+          <a href="/pages/equipment/list.php"
              <?= $activePage === 'equipment' ? 'class="active" aria-current="page"' : '' ?>>
             Equipment
           </a>
@@ -78,7 +95,7 @@ $flash = flash_get();
           </li>
         <?php endif; ?>
         <li>
-          <a href="/pages/profile.php"
+          <a href="/pages/users/profile.php"
              <?= $activePage === 'profile' ? 'class="active" aria-current="page"' : '' ?>>
             Profile
           </a>

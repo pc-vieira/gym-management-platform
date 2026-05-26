@@ -3,14 +3,14 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
 require_once __DIR__ . '/../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /pages/admin/equipment.php');
+    header('Location: /pages/admin/equipment/manage.php');
     exit;
 }
  
@@ -20,11 +20,11 @@ $equipmentId = positive_int_filter($_POST['equipment_id'] ?? 0);
  
 if ($equipmentId <= 0) {
     flash_set('error', 'Invalid equipment.');
-    header('Location: /pages/admin/equipment.php');
+    header('Location: /pages/admin/equipment/manage.php');
     exit;
 }
  
 admin_delete_equipment($equipmentId);
 flash_set('success', 'Equipment deleted successfully.');
-header('Location: /pages/admin/equipment.php');
+header('Location: /pages/admin/equipment/manage.php');
 exit;

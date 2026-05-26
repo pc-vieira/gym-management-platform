@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/sanitize.php';
-require_once __DIR__ . '/session.php';
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/lib/sanitize.php';
+require_once __DIR__ . '/lib/session.php';
+require_once __DIR__ . '/lib/helpers.php';
 require_once __DIR__ . '/data.php';
 
 function render_star_rating(float $rating): string {
@@ -38,7 +38,7 @@ function render_class_card(array $class, array $options = []): void {
     $ratingSummary    = $options['rating_summary'] ?? get_class_rating_summary((int)$class['id']);
     $memberReview     = $options['member_review'] ?? null;
     $fromParam        = $cardFrom !== '' ? '&from=' . rawurlencode($cardFrom) : '';
-    $detailUrl        = !empty($class['id']) ? '/pages/class.php?id=' . (int)$class['id'] . $fromParam : null;
+    $detailUrl        = !empty($class['id']) ? '/pages/classes/detail.php?id=' . (int)$class['id'] . $fromParam : null;
     ?>
     <article
       class="card class-card"
@@ -93,7 +93,7 @@ function render_class_card(array $class, array $options = []): void {
           <span class="day-label"><?= e(day_label($class['day_of_week'])) ?></span>
           <time datetime="<?= attr($class['start_time']) ?>"><?= e(format_class_time($class['start_time'])) ?></time>
         </div>
-        <div class="card-actions" style="display: flex; gap: var(--space-xs); align-items: center;">
+        <div class="card-actions">
           <?= $actionHtml ?>
         </div>
       </footer>
@@ -175,7 +175,7 @@ function render_weekly_schedule(array $classes, array $options = []): void {
           $rowStart = (($hour - $startHour) * 2) + ($minute >= 30 ? 3 : 2);
           $durationBlocks = max(2, (int)ceil(((int)$class['duration_min']) / 30));
           $column = $days[$class['day_of_week']]['column'];
-          $href = is_callable($linkResolver) ? (string)$linkResolver($class) : '/pages/classes.php';
+          $href = is_callable($linkResolver) ? (string)$linkResolver($class) : '/pages/classes/list.php';
           $status = is_callable($statusResolver) ? (string)$statusResolver($class) : '';
           $details = trim(
               $class['name'] . ' • '
@@ -224,7 +224,7 @@ function default_class_meta(array $class, string $from = ''): array {
         $trainerName = e($class['trainer_name'] ?? 'TBA');
         $fromParam   = $from !== '' ? '&from=' . rawurlencode($from) : '';
         $trainerHtml = $trainerId
-            ? '<a class="trainer-link" href="/pages/user.php?id=' . (int)$trainerId . $fromParam . '">' . $trainerName . '</a>'
+            ? '<a class="trainer-link" href="/pages/users/public.php?id=' . (int)$trainerId . $fromParam . '">' . $trainerName . '</a>'
             : $trainerName;
         $items[] = [
             'label' => 'Trainer',

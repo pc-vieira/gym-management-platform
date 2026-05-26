@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
 
@@ -59,7 +59,7 @@ if ($role === 'trainer') {
 $pageTitle  = 'Private Sessions | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -146,7 +146,7 @@ require __DIR__ . '/../includes/header.php';
         <p class="card-body text-muted">You have no private sessions booked yet.</p>
       <?php else: ?>
         <div class="table-wrap">
-          <table class="roster-table table-centered">
+          <table class="data-table data-table--centered">
             <thead>
               <tr>
                 <th scope="col">Date</th>
@@ -170,7 +170,7 @@ require __DIR__ . '/../includes/header.php';
                   <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                   <td><strong><?= e($b['booking_time']) ?></strong></td>
                   <td>
-                    <a href="/pages/user.php?id=<?= (int)$b['trainer_id'] ?>" class="trainer-link">
+                    <a href="/pages/users/public.php?id=<?= (int)$b['trainer_id'] ?>" class="trainer-link">
                       <?= e($b['trainer_name']) ?>
                     </a>
                   </td>
@@ -202,7 +202,7 @@ require __DIR__ . '/../includes/header.php';
   <?php elseif ($role === 'trainer'): ?>
 
     <section class="main-content mt-l">
-      <div class="admin-filters">
+      <div class="filter-bar">
         <input type="search" id="sessions-search" placeholder="Search member…">
         <select id="sessions-status">
           <option value="">All statuses</option>
@@ -221,7 +221,7 @@ require __DIR__ . '/../includes/header.php';
           <p class="card-body text-muted">No members have booked private sessions with you yet.</p>
         <?php else: ?>
           <div class="table-wrap">
-            <table class="roster-table" id="sessions-table">
+            <table class="data-table" id="sessions-table">
               <thead>
                 <tr>
                   <th scope="col">Date</th>
@@ -246,7 +246,7 @@ require __DIR__ . '/../includes/header.php';
                     <th scope="row"><?= e(date('d M Y', strtotime($b['booking_date']))) ?></th>
                     <td><strong><?= e($b['booking_time']) ?></strong></td>
                     <td>
-                      <a href="/pages/user.php?id=<?= (int)$b['member_id'] ?>&from=/pages/sessions.php" class="trainer-link">
+                      <a href="/pages/users/public.php?id=<?= (int)$b['member_id'] ?>&from=/pages/sessions/list.php" class="trainer-link">
                         <?= e($b['member_name']) ?>
                       </a>
                       <span class="text-muted">(@<?= e($b['member_username']) ?>)</span>
@@ -258,15 +258,15 @@ require __DIR__ . '/../includes/header.php';
                     </td>
                     <td class="text-muted small"><?= e($b['notes'] ?? '—') ?></td>
                     <td>
-                      <div class="card-actions" style="display:flex;gap:var(--space-xs);">
+                      <div class="card-actions">
                         <?php if ($b['status'] === 'pending'): ?>
-                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;">
+                          <form action="/actions/sessions/update.php" method="POST">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
                             <input type="hidden" name="status" value="confirmed">
                             <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
                           </form>
-                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;"
+                          <form action="/actions/sessions/update.php" method="POST"
                                 onsubmit="return confirm('Decline this booking?');">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
@@ -274,7 +274,7 @@ require __DIR__ . '/../includes/header.php';
                             <button type="submit" class="btn btn-outline btn-sm">Decline</button>
                           </form>
                         <?php elseif ($b['status'] === 'confirmed'): ?>
-                          <form action="/actions/sessions/update.php" method="POST" style="display:inline;"
+                          <form action="/actions/sessions/update.php" method="POST"
                                 onsubmit="return confirm('Cancel this booking?');">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
@@ -286,8 +286,8 @@ require __DIR__ . '/../includes/header.php';
                     </td>
                   </tr>
                 <?php endforeach; ?>
-                <tr id="sessions-table-empty" style="display:none">
-                  <td colspan="6" class="text-muted" style="text-align:center;padding:var(--space-m)">No bookings match the current filters.</td>
+                <tr id="sessions-table-empty" class="table-empty-state hidden">
+                  <td colspan="6">No bookings match the current filters.</td>
                 </tr>
               </tbody>
             </table>
@@ -295,9 +295,9 @@ require __DIR__ . '/../includes/header.php';
         <?php endif; ?>
       </article>
     </section>
-    <script src="/js/admin-filter.js"></script>
+    <script src="/js/table-filter.js"></script>
     <script>
-      initAdminTableFilter({
+      initTableFilter({
         tableId:  'sessions-table',
         searchId: 'sessions-search',
         filters:  [{ id: 'sessions-status', attr: 'status' }]
@@ -307,4 +307,4 @@ require __DIR__ . '/../includes/header.php';
   <?php endif; ?>
 </main>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

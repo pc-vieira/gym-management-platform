@@ -1,0 +1,55 @@
+/* ─── Stats Bar ─────────────────────────────────────────── */
+.stats-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-m);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 4px;
+}
+
+.stat-number {
+    order: 1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--success);
+    line-height: 1;
+}
+
+.stat-number--primary { color: var(--primary); }
+.stat-number--warning { color: var(--warning); }
+.stat-number--info    { color: var(--info); }
+
+.stat-label {
+    order: 2;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+}
+
+@media (max-width: 768px) {
+    .stats-bar {
+        flex-wrap: wrap;
+        gap: var(--space-s);
+    }
+    .stat-divider { display: none; }
+    .stat-item { min-width: 80px; }
+}

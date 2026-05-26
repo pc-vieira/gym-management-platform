@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../database/database.php';
+require_once __DIR__ . '/../lib/db.php';
 
 function find_active_user_by_identifier(string $identifier): ?array {
     $stmt = getDB()->prepare(

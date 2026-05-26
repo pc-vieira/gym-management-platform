@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
@@ -15,7 +15,7 @@ $role = current_role();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     flash_set('error', 'Invalid request method.');
-    redirect('/pages/sessions.php');
+    redirect('/pages/sessions/list.php');
 }
 
 csrf_verify();
@@ -25,7 +25,7 @@ $newStatus = trim($_POST['status'] ?? '');
 
 if ($bookingId <= 0 || !in_array($newStatus, ['confirmed', 'cancelled'], true)) {
     flash_set('error', 'Invalid request parameters.');
-    redirect('/pages/sessions.php');
+    redirect('/pages/sessions/list.php');
 }
 
 try {
@@ -36,7 +36,7 @@ try {
 
     if (!$booking) {
         flash_set('error', 'Booking not found.');
-        redirect('/pages/sessions.php');
+        redirect('/pages/sessions/list.php');
     }
 
     $isOwner = false;
@@ -53,13 +53,13 @@ try {
 
     if (!$isOwner) {
         flash_set('error', 'Unauthorized access to this booking.');
-        redirect('/pages/sessions.php');
+        redirect('/pages/sessions/list.php');
     }
 
     // Prevent changing cancelled bookings
     if ($booking['status'] === 'cancelled') {
         flash_set('error', 'This booking has already been cancelled.');
-        redirect('/pages/sessions.php');
+        redirect('/pages/sessions/list.php');
     }
 
     update_private_booking_status($bookingId, $newStatus);
@@ -73,4 +73,4 @@ try {
     flash_set('error', 'An error occurred while updating the booking status.');
 }
 
-redirect('/pages/sessions.php');
+redirect('/pages/sessions/list.php');

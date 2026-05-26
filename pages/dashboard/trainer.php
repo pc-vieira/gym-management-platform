@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/helpers.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 require_once __DIR__ . '/../../includes/components.php';
 
@@ -55,7 +55,7 @@ if (!empty($classes)) {
 $pageTitle  = 'Trainer Dashboard | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -81,7 +81,7 @@ require __DIR__ . '/../../includes/header.php';
                   <h2 class="card-title">Physical Assessments</h2>
                 </header>
                 <p class="card-body">Create and manage member fitness evaluations.</p>
-                <a href="/pages/assessments.php" class="btn btn-primary btn-full mt-s">Manage Assessments</a>
+                <a href="/pages/assessments/list.php" class="btn btn-primary btn-full mt-s">Manage Assessments</a>
             </article>
         </li>
         <li>
@@ -90,7 +90,7 @@ require __DIR__ . '/../../includes/header.php';
                   <h2 class="card-title">Private Sessions</h2>
                 </header>
                 <p class="card-body">Manage private training bookings from members.</p>
-                <a href="/pages/sessions.php" class="btn btn-primary btn-full mt-s">Manage Bookings</a>
+                <a href="/pages/sessions/list.php" class="btn btn-primary btn-full mt-s">Manage Bookings</a>
             </article>
         </li>
     </ul>
@@ -115,8 +115,8 @@ require __DIR__ . '/../../includes/header.php';
         <?php else: ?>
             <?php render_weekly_schedule($classes, [
                 'link_resolver' => fn(array $class): string => !empty($class['is_private'])
-                    ? '/pages/sessions.php'
-                    : '/pages/class.php?id=' . (int)$class['id'] . '&from=/pages/dashboard/',
+                    ? '/pages/sessions/list.php'
+                    : '/pages/classes/detail.php?id=' . (int)$class['id'] . '&from=/pages/dashboard/',
                 'status_resolver' => fn(array $class): string => !empty($class['is_private'])
                     ? (string)$class['status']
                     : '',
@@ -127,4 +127,4 @@ require __DIR__ . '/../../includes/header.php';
 </main>
 
 <script src="/js/schedule.js"></script>
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

@@ -3,9 +3,9 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
@@ -14,7 +14,7 @@ $equipment = admin_get_all_equipment();
 $pageTitle  = 'Manage Equipment | LTW Gym';
 $activePage = 'dashboard';
  
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
  
 <main class="container">
@@ -23,11 +23,11 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1>Manage <br/><span>Equipment</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/new_equipment.php" class="btn btn-primary">+ New Equipment</a>
+      <a href="/pages/admin/equipment/create.php" class="btn btn-primary">+ New Equipment</a>
     </div>
   </header>
  
-  <div class="admin-filters">
+  <div class="filter-bar">
     <input type="search" id="equip-search" placeholder="Search name or code…">
     <select id="equip-category">
       <option value="">All categories</option>
@@ -45,7 +45,7 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 
   <div class="table-wrap mt-m">
-    <table class="admin-table" id="equipment-table">
+    <table class="data-table" id="equipment-table">
       <thead>
         <tr>
           <th>Code</th>
@@ -80,7 +80,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
           <td>
             <div class="actions-cell">
-              <a href="/pages/admin/new_equipment.php?id=<?= (int)$item['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
+              <a href="/pages/admin/equipment/create.php?id=<?= (int)$item['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
               <form method="post" action="/actions/equipment/delete.php">
                 <?= csrf_field() ?>
                 <input type="hidden" name="equipment_id" value="<?= (int)$item['id'] ?>">
@@ -93,7 +93,7 @@ require __DIR__ . '/../../includes/header.php';
           </td>
         </tr>
         <?php endforeach; ?>
-        <tr id="equipment-table-empty" class="table-empty-state" style="display:none">
+        <tr id="equipment-table-empty" class="table-empty-state hidden">
           <td colspan="6">No equipment matches your filters.</td>
         </tr>
       </tbody>
@@ -101,9 +101,9 @@ require __DIR__ . '/../../includes/header.php';
   </div>
 </main>
 
-<script src="/js/admin-filter.js"></script>
+<script src="/js/table-filter.js"></script>
 <script>
-initAdminTableFilter({
+initTableFilter({
     tableId:  'equipment-table',
     searchId: 'equip-search',
     filters:  [
@@ -113,4 +113,4 @@ initAdminTableFilter({
 });
 </script>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>

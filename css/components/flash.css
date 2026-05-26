@@ -1,0 +1,19 @@
+/* ─── Flash Messages ─────────────────────────────────────── */
+.flash {
+    padding: var(--space-s) 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.flash--success {
+    background: rgba(var(--success-rgb), 0.12);
+    color: var(--success);
+    border-bottom: 1px solid rgba(var(--success-rgb), 0.25);
+}
+
+.flash--error {
+    background: rgba(var(--primary-rgb), 0.15);
+    color: var(--danger);
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.35);
+}

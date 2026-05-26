@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
@@ -16,7 +16,7 @@ if (current_role() !== 'trainer') {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     flash_set('error', 'Invalid request method.');
-    redirect('/pages/assessments.php');
+    redirect('/pages/assessments/list.php');
 }
 
 csrf_verify();
@@ -37,12 +37,12 @@ if ($date === '') {
 
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
     flash_set('error', 'Invalid date format. Use YYYY-MM-DD.');
-    redirect('/pages/assessments.php?member_id=' . $memberId);
+    redirect('/pages/assessments/list.php?member_id=' . $memberId);
 }
 
 if ($memberId <= 0 || $weight <= 0 || $bodyFat <= 0 || $muscle <= 0 || $height <= 0) {
     flash_set('error', 'Please fill all numeric fields with valid positive values.');
-    redirect('/pages/assessments.php?member_id=' . $memberId);
+    redirect('/pages/assessments/list.php?member_id=' . $memberId);
 }
 
 // Check authorization (must be one of the trainer's members)
@@ -57,7 +57,7 @@ foreach ($members as $m) {
 
 if (!$authorized) {
     flash_set('error', 'Unauthorized. This member is not in any of your classes.');
-    redirect('/pages/assessments.php');
+    redirect('/pages/assessments/list.php');
 }
 
 try {
@@ -76,4 +76,4 @@ try {
     flash_set('error', 'An error occurred while saving the assessment.');
 }
 
-redirect('/pages/assessments.php?member_id=' . $memberId);
+redirect('/pages/assessments/list.php?member_id=' . $memberId);

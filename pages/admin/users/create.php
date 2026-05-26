@@ -3,9 +3,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
 
@@ -13,7 +13,7 @@ $editId = positive_int_filter($_GET['id'] ?? 0);
 
 // Editing is now handled on the profile page
 if ($editId > 0) {
-    header('Location: /pages/user.php?id=' . $editId . '&edit=1');
+    header('Location: /pages/users/public.php?id=' . $editId . '&edit=1');
     exit;
 }
 
@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             flash_set('success', 'User created successfully.');
         }
-        header('Location: /pages/admin/users.php');
+        header('Location: /pages/admin/users/manage.php');
         exit;
     }
 }
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle  = ($isEdit ? 'Edit User' : 'New User') . ' | LTW Gym';
 $activePage = 'dashboard';
 
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -131,7 +131,7 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>User</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/users.php" class="btn btn-outline">← Back</a>
+      <a href="/pages/admin/users/manage.php" class="btn btn-outline">← Back</a>
     </div>
   </header>
 
@@ -175,8 +175,7 @@ require __DIR__ . '/../../includes/header.php';
             <option value="admin"   <?= $values['role'] === 'admin'   ? 'selected' : '' ?>>Admin</option>
           </select>
         </div>
-        <div class="form-group" id="plan-field"
-             <?= $values['role'] !== 'member' ? 'style="display:none"' : '' ?>>
+        <div class="form-group<?= $values['role'] !== 'member' ? ' hidden' : '' ?>" id="plan-field">
           <label for="plan">Plan</label>
           <select id="plan" name="plan">
             <option value="none"    <?= $values['plan'] === 'none'    ? 'selected' : '' ?>>None</option>
@@ -208,16 +207,16 @@ require __DIR__ . '/../../includes/header.php';
           <input type="checkbox" name="is_active" value="1"
                  <?= $values['is_active'] ? 'checked' : '' ?>>
           Active account
-          <small style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:.4rem;color:var(--text-muted)">
+          <small class="label-note">
             (inactive users cannot log in)
           </small>
         </label>
       </div>
       <?php endif; ?>
 
-      <div id="trainer-fields" <?= $values['role'] !== 'trainer' ? 'style="display:none"' : '' ?>>
-        <hr style="border-color:var(--border);margin:var(--space-m) 0">
-        <p style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:var(--space-m)">Trainer Profile</p>
+      <div id="trainer-fields"<?= $values['role'] !== 'trainer' ? ' class="hidden"' : '' ?>>
+        <hr class="divider">
+        <p class="section-label">Trainer Profile</p>
 
         <div class="form-group">
           <label for="bio">Bio</label>
@@ -258,7 +257,7 @@ require __DIR__ . '/../../includes/header.php';
         <button type="submit" class="btn btn-primary">
           <?= $isEdit ? 'Save Changes' : 'Create User' ?>
         </button>
-        <a href="/pages/admin/users.php" class="btn btn-outline">Cancel</a>
+        <a href="/pages/admin/users/manage.php" class="btn btn-outline">Cancel</a>
       </div>
     </form>
   </div>
@@ -277,8 +276,8 @@ require __DIR__ . '/../../includes/header.php';
     <?php if ($isEdit): ?>
     function syncConfirm() {
         const filled = passwordInput.value !== '';
-        confirmField.style.display = filled ? '' : 'none';
-        confirmInput.required      = filled;
+        confirmField.classList.toggle('hidden', !filled);
+        confirmInput.required = filled;
         if (!filled) confirmInput.value = '';
     }
     passwordInput.addEventListener('input', syncConfirm);
@@ -287,8 +286,8 @@ require __DIR__ . '/../../includes/header.php';
 
     function syncFields() {
         const role = roleSelect.value;
-        planField.style.display     = role === 'member'  ? '' : 'none';
-        trainerFields.style.display = role === 'trainer' ? '' : 'none';
+        planField.classList.toggle('hidden', role !== 'member');
+        trainerFields.classList.toggle('hidden', role !== 'trainer');
     }
     roleSelect.addEventListener('change', syncFields);
 
@@ -315,4 +314,4 @@ require __DIR__ . '/../../includes/header.php';
 }());
 </script>
 
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>

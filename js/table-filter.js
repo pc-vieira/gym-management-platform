@@ -1,4 +1,4 @@
-function initAdminTableFilter(config) {
+function initTableFilter(config) {
     'use strict';
 
     const { tableId, searchId, filters } = config;
@@ -21,11 +21,11 @@ function initAdminTableFilter(config) {
             const matchSearch  = !term || (row.dataset.search ?? '').includes(term);
             const matchFilters = active.every(f => !f.value || row.dataset[f.attr] === f.value);
             const show = matchSearch && matchFilters;
-            row.style.display = show ? '' : 'none';
+            row.classList.toggle('hidden', !show);
             if (show) visible++;
         });
 
-        if (emptyRow) emptyRow.style.display = visible === 0 ? '' : 'none';
+        if (emptyRow) emptyRow.classList.toggle('hidden', visible !== 0);
     }
 
     if (searchId) {

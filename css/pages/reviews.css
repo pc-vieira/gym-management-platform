@@ -1,0 +1,123 @@
+/* ─── Class Rating & Star Display ────────────────────────── */
+.class-rating-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: 0.25rem;
+}
+
+.class-rating-wrapper .rating-value {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+.star-rating {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.star-rating .star {
+    font-size: 0.95rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.star-rating .star--full {
+    color: var(--primary);
+}
+
+.star-rating .star--half {
+    position: relative;
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.star-rating .star--half > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: var(--primary);
+}
+
+.view-reviews-link {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.65rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: var(--transition);
+    line-height: 1;
+}
+
+.view-reviews-link:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Star Rating Input (Write Review) ───────────────────── */
+.star-rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    font-size: 2.2rem;
+}
+
+.star-rating-input label {
+    display: inline-block;
+    position: relative;
+    width: 0.5em;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1;
+}
+
+.star-rating-input label.full {
+    margin-right: 6px;
+}
+
+.star-rating-input label.full .inner {
+    margin-left: -0.5em;
+    display: block;
+}
+
+.star-rating-input input:checked ~ label,
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label {
+    color: var(--primary);
+}
+
+/* ─── Review Items ───────────────────────────────────────── */
+.review-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-s);
+    margin-bottom: var(--space-s);
+    text-align: left;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-xs);
+}
+
+.review-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-left: auto;
+}

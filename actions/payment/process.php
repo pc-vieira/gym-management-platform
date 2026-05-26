@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login('/pages/auth/login.php');
@@ -121,8 +121,8 @@ if ($changeMethodOnly) {
 
 if ($isAjax) {
     header('Content-Type: application/json');
-    echo json_encode(['success' => true, 'redirect' => '/pages/profile.php']);
+    echo json_encode(['success' => true, 'redirect' => '/pages/users/profile.php']);
     exit;
 }
 
-redirect('/pages/profile.php');
+redirect('/pages/users/profile.php');

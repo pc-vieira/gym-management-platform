@@ -1,0 +1,130 @@
+/* ─── Filter Bar (above tables) ─────────────────────────────── */
+.filter-bar {
+    display: flex;
+    gap: var(--space-s);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: var(--space-m);
+}
+
+.filter-bar input[type="search"],
+.filter-bar select {
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.filter-bar input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-bar select {
+    cursor: pointer;
+}
+
+.filter-bar select option {
+    background: var(--bg-card);
+}
+
+.filter-bar input[type="search"]:focus,
+.filter-bar select:focus {
+    outline: none;
+    border-color: rgba(var(--primary-rgb), 0.5);
+    background: rgba(var(--primary-rgb), 0.04);
+}
+
+/* ─── Data Table ─────────────────────────────────────────────── */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--space-xs);
+    margin-top: var(--space-xs);
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    padding: 0 var(--space-m) var(--space-xs);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.data-table tbody th,
+.data-table tbody td {
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody tr > :first-child {
+    border-left: 1px solid var(--border);
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+}
+
+.data-table tbody tr > :last-child {
+    border-right: 1px solid var(--border);
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.data-table tbody tr.row-inactive td {
+    opacity: 0.5;
+}
+
+/* Modifier: center-align all cells (used for action-heavy tables) */
+.data-table--centered th,
+.data-table--centered td {
+    text-align: center;
+}
+
+.data-table--centered td form {
+    display: inline-block;
+}
+
+/* Empty-state row shown when filters yield no matches */
+.table-empty-state td {
+    text-align: center;
+    color: var(--text-muted);
+    padding: var(--space-l);
+    font-size: 0.9rem;
+}
+
+/* Row of inline action buttons inside a cell */
+.actions-cell {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: nowrap;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.actions-cell form {
+    display: contents;
+}
+
+@media (max-width: 768px) {
+    .actions-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

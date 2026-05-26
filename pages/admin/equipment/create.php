@@ -2,9 +2,9 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
-require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../../includes/lib/session.php';
+require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
@@ -16,7 +16,7 @@ if ($isEdit) {
     $item = admin_get_equipment($editId);
     if (!$item) {
         flash_set('error', 'Equipment not found.');
-        header('Location: /pages/admin/equipment.php');
+        header('Location: /pages/admin/equipment/manage.php');
         exit;
     }
 }
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             flash_set('success', 'Equipment created successfully.');
         }
-        header('Location: /pages/admin/equipment.php');
+        header('Location: /pages/admin/equipment/manage.php');
         exit;
     }
 }
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle  = ($isEdit ? 'Edit Equipment' : 'New Equipment') . ' | LTW Gym';
 $activePage = 'dashboard';
  
-require __DIR__ . '/../../includes/header.php';
+require __DIR__ . '/../../../includes/layout/header.php';
 ?>
  
 <main class="container">
@@ -89,7 +89,7 @@ require __DIR__ . '/../../includes/header.php';
     <span class="badge">Admin</span>
     <h1><?= $isEdit ? 'Edit' : 'New' ?> <br/><span>Equipment</span></h1>
     <div class="page-header-actions">
-      <a href="/pages/admin/equipment.php" class="btn btn-outline btn-sm">← Back</a>
+      <a href="/pages/admin/equipment/manage.php" class="btn btn-outline btn-sm">← Back</a>
     </div>
   </header>
  
@@ -154,10 +154,10 @@ require __DIR__ . '/../../includes/header.php';
         <button type="submit" class="btn btn-primary">
           <?= $isEdit ? 'Save Changes' : 'Add Equipment' ?>
         </button>
-        <a href="/pages/admin/equipment.php" class="btn btn-outline">Cancel</a>
+        <a href="/pages/admin/equipment/manage.php" class="btn btn-outline">Cancel</a>
       </div>
     </form>
   </div>
 </main>
  
-<?php require __DIR__ . '/../../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../../includes/layout/footer.php'; ?>

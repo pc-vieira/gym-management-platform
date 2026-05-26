@@ -3,14 +3,14 @@
  
 declare(strict_types=1);
  
-require_once __DIR__ . '/../../includes/session.php';
-require_once __DIR__ . '/../../includes/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
 require_once __DIR__ . '/../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
  
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /pages/admin/classes.php');
+    header('Location: /pages/admin/classes/manage.php');
     exit;
 }
  
@@ -20,12 +20,12 @@ $classId = positive_int_filter($_POST['class_id'] ?? 0);
  
 if ($classId <= 0) {
     flash_set('error', 'Invalid class.');
-    header('Location: /pages/admin/classes.php');
+    header('Location: /pages/admin/classes/manage.php');
     exit;
 }
  
 admin_delete_class($classId);
 flash_set('success', 'Class removed successfully.');
-header('Location: /pages/admin/classes.php');
+header('Location: /pages/admin/classes/manage.php');
 exit;
  

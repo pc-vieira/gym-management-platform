@@ -3,18 +3,18 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
-require_once __DIR__ . '/../includes/components.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../includes/components.php';
 
 $classId = positive_int_filter($_GET['id'] ?? 0);
 $class   = $classId > 0 ? get_class_with_trainer($classId) : null;
 
 if (!$class) {
     flash_set('error', 'Class not found.');
-    redirect('/pages/classes.php');
+    redirect('/pages/classes/list.php');
 }
 
 $currentUser = current_user();
@@ -59,14 +59,14 @@ if ($isOwnClass || $isAdmin) {
     $waitlist = get_class_roster($classId, 'waitlist');
 }
 
-$from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes.php');
+$from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes/list.php');
 
 $dayLabels  = day_labels();
 $trainers   = $isEditMode ? get_trainers() : [];
 $pageTitle  = ($isEditMode ? 'Edit ' : '') . e($class['name']) . ' | LTW Gym';
 $activePage = 'classes';
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/layout/header.php';
 ?>
 
 <main class="container">
@@ -87,11 +87,11 @@ require __DIR__ . '/../includes/header.php';
     <h1><?= e($class['name']) ?><br/><span><?= $isEditMode ? 'Edit Class' : 'Class Details' ?></span></h1>
     <?php if ($isAdmin && !$isEditMode): ?>
       <div class="page-header-actions">
-        <a href="/pages/class.php?id=<?= $classId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Class</a>
+        <a href="/pages/classes/detail.php?id=<?= $classId ?>&edit=1&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Edit Class</a>
       </div>
     <?php elseif ($isEditMode): ?>
       <div class="page-header-actions">
-        <a href="/pages/class.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+        <a href="/pages/classes/detail.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
       </div>
     <?php endif; ?>
   </header>
@@ -174,7 +174,7 @@ require __DIR__ . '/../includes/header.php';
           <input type="number" id="capacity" name="capacity"
                  value="<?= (int)$class['capacity'] ?>" min="1" required>
         </div>
-        <div class="form-group form-checkbox" style="justify-content:flex-end;">
+        <div class="form-group form-checkbox justify-end">
           <label>
             <input type="checkbox" name="is_active" value="1"
                    <?= ($class['is_active'] ?? 1) ? 'checked' : '' ?>>
@@ -185,7 +185,7 @@ require __DIR__ . '/../includes/header.php';
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="/pages/class.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
+        <a href="/pages/classes/detail.php?id=<?= $classId ?>&from=<?= rawurlencode($from) ?>" class="btn btn-outline">Cancel</a>
       </div>
     </form>
   </div>
@@ -201,12 +201,12 @@ require __DIR__ . '/../includes/header.php';
         </header>
         <p class="card-body"><?= nl2br(e($class['description'] ?? 'No description available.')) ?></p>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:var(--space-s) 0 var(--space-xs)">
-        <dl class="class-meta" style="border-bottom:none;margin-top:0;padding-bottom:0">
+        <hr class="divider">
+        <dl class="class-meta class-meta--bare">
           <?php if ($class['trainer_name']): ?>
           <div class="meta-item">
             <dt class="sr-only">Trainer</dt>
-            <dd>Trainer: <strong><a class="trainer-link" href="/pages/user.php?id=<?= (int)$class['trainer_user_id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>"><?= e($class['trainer_name']) ?></a></strong></dd>
+            <dd>Trainer: <strong><a class="trainer-link" href="/pages/users/public.php?id=<?= (int)$class['trainer_user_id'] ?>&from=<?= rawurlencode('/pages/classes/detail.php?id=' . $classId) ?>"><?= e($class['trainer_name']) ?></a></strong></dd>
           </div>
           <?php endif; ?>
           <div class="meta-item">
@@ -239,18 +239,18 @@ require __DIR__ . '/../includes/header.php';
         </dl>
 
         <?php if ($isMember && $myEnrollment): ?>
-          <div class="mt-m" style="display:flex;align-items:center;gap:var(--space-xs);flex-wrap:wrap">
+          <div class="btn-row mt-m">
             <span class="status-badge <?= e(enrollment_status_class($myEnrollment['status'])) ?>">
               <?= e(enrollment_status_label($myEnrollment['status'])) ?>
             </span>
             <?php if ($myEnrollment['status'] === 'waitlist' && isset($myEnrollment['waitlist_position'])): ?>
-              <span class="text-muted" style="font-size:0.85em">Position #<?= (int)$myEnrollment['waitlist_position'] ?></span>
+              <span class="text-muted text-sm">Position #<?= (int)$myEnrollment['waitlist_position'] ?></span>
             <?php endif; ?>
-            <?= cancel_action_html($classId, '/pages/class.php?id=' . $classId) ?>
+            <?= cancel_action_html($classId, '/pages/classes/detail.php?id=' . $classId) ?>
           </div>
         <?php elseif ($isMember && $memberHasPlan): ?>
           <div class="mt-m">
-            <?= enroll_action_html($classId, $isFull, '/pages/class.php?id=' . $classId) ?>
+            <?= enroll_action_html($classId, $isFull, '/pages/classes/detail.php?id=' . $classId) ?>
           </div>
         <?php elseif ($isMember): ?>
           <div class="mt-m">
@@ -272,7 +272,7 @@ require __DIR__ . '/../includes/header.php';
             <h2 id="reviews-heading" class="card-title">
               Reviews
               <?php if ($ratingSummary['review_count'] > 0): ?>
-                <span class="text-muted" style="font-weight:400;font-size:.9rem">
+                <span class="text-muted text-sm">
                   — <?= number_format($ratingSummary['avg_rating'], 1) ?> avg
                 </span>
               <?php endif; ?>
@@ -313,7 +313,7 @@ require __DIR__ . '/../includes/header.php';
                         <form action="/actions/reviews/delete.php" method="POST" class="inline-form">
                           <?= csrf_field() ?>
                           <input type="hidden" name="class_id" value="<?= $classId ?>">
-                          <input type="hidden" name="redirect_to" value="/pages/class.php?id=<?= $classId ?>#reviews">
+                          <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#reviews">
                           <button type="submit" class="btn btn-sm btn-danger"
                                   onclick="return confirm('Delete your review? This cannot be undone.')">
                             Delete
@@ -349,7 +349,7 @@ require __DIR__ . '/../includes/header.php';
           <form action="/actions/reviews/add.php" method="POST" class="form mt-s">
             <?= csrf_field() ?>
             <input type="hidden" name="class_id" value="<?= $classId ?>">
-            <input type="hidden" name="redirect_to" value="/pages/class.php?id=<?= $classId ?>#reviews">
+            <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#reviews">
 
             <div class="input-group">
               <span class="label">Your Rating</span>
@@ -392,7 +392,7 @@ require __DIR__ . '/../includes/header.php';
     <header class="section-header">
       <h2 id="roster-heading">
         Enrolled Members
-        <span class="text-muted" style="font-weight:400;font-size:.9rem"><?= count($roster) ?> / <?= $capacity ?></span>
+        <span class="text-muted text-sm"><?= count($roster) ?> / <?= $capacity ?></span>
       </h2>
     </header>
 
@@ -400,7 +400,7 @@ require __DIR__ . '/../includes/header.php';
       <p class="text-muted">No members enrolled yet.</p>
     <?php else: ?>
       <div class="table-wrap">
-        <table class="roster-table">
+        <table class="data-table">
           <thead>
             <tr>
               <th scope="col" class="roster-photo-cell"><span class="sr-only">Photo</span></th>
@@ -423,7 +423,7 @@ require __DIR__ . '/../includes/header.php';
                   </div>
                 </td>
                 <th scope="row" class="roster-name-cell">
-                  <a href="/pages/user.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>" class="trainer-link"><?= e($member['full_name']) ?></a>
+                  <a href="/pages/users/public.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/classes/detail.php?id=' . $classId) ?>" class="trainer-link"><?= e($member['full_name']) ?></a>
                 </th>
                 <td class="roster-muted">@<?= e($member['username']) ?></td>
                 <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
@@ -433,7 +433,7 @@ require __DIR__ . '/../includes/header.php';
                     <?= csrf_field() ?>
                     <input type="hidden" name="class_id" value="<?= $classId ?>">
                     <input type="hidden" name="member_id" value="<?= (int)$member['id'] ?>">
-                    <input type="hidden" name="redirect_to" value="/pages/class.php?id=<?= $classId ?>#roster-heading">
+                    <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#roster-heading">
                     <button type="submit" class="btn btn-sm btn-danger"
                             onclick="return confirm(<?= json_encode('Remove ' . $member['full_name'] . ' from this class?') ?>)">
                       Remove
@@ -453,7 +453,7 @@ require __DIR__ . '/../includes/header.php';
     <?php if (!empty($waitlist)): ?>
     <h2 class="mt-l" id="waitlist-heading">Waitlist</h2>
     <div class="table-wrap">
-      <table class="roster-table">
+      <table class="data-table">
         <thead>
           <tr>
             <th scope="col" class="roster-position-cell">#</th>
@@ -478,7 +478,7 @@ require __DIR__ . '/../includes/header.php';
                 </div>
               </td>
               <th scope="row" class="roster-name-cell">
-                <a href="/pages/user.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/class.php?id=' . $classId) ?>"><?= e($member['full_name']) ?></a>
+                <a href="/pages/users/public.php?id=<?= (int)$member['id'] ?>&from=<?= rawurlencode('/pages/classes/detail.php?id=' . $classId) ?>"><?= e($member['full_name']) ?></a>
               </th>
               <td class="roster-muted">@<?= e($member['username']) ?></td>
               <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
@@ -488,7 +488,7 @@ require __DIR__ . '/../includes/header.php';
                   <?= csrf_field() ?>
                   <input type="hidden" name="class_id" value="<?= $classId ?>">
                   <input type="hidden" name="member_id" value="<?= (int)$member['id'] ?>">
-                  <input type="hidden" name="redirect_to" value="/pages/class.php?id=<?= $classId ?>#roster-heading">
+                  <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#roster-heading">
                   <button type="submit" class="btn btn-sm btn-danger"
                           onclick="return confirm(<?= json_encode('Remove ' . $member['full_name'] . ' from the waitlist?') ?>)">
                     Remove
@@ -511,4 +511,4 @@ require __DIR__ . '/../includes/header.php';
 
 </main>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

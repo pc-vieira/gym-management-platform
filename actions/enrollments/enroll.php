@@ -3,18 +3,18 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
 if (current_role() !== 'member') {
     flash_set('error', 'Only members can book classes.');
-    redirect('/pages/classes.php');
+    redirect('/pages/classes/list.php');
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     flash_set('error', 'Invalid request method.');
-    redirect('/pages/classes.php');
+    redirect('/pages/classes/list.php');
 }
 
 csrf_verify();

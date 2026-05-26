@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/sanitize.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/data.php';
-require_once __DIR__ . '/../includes/components.php';
+require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
+require_once __DIR__ . '/../../includes/data.php';
+require_once __DIR__ . '/../../includes/components.php';
 
 $pageTitle = 'Profile - LTW Gym';
 $activePage = 'profile';
 
 require_login();
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../../includes/layout/header.php';
 
 $user = current_user();
 
@@ -88,7 +88,7 @@ $currentPlan = $user['plan'] ?? 'none';
               </div>
 
               <?php if ($isTrainer): ?>
-                <a href="/trainer.php?id=<?= (int)$user['id'] ?>&from=profile" id="trainer-profile-btn" class="btn btn-outline btn-sm mt-m">View Public Profile</a>
+                <a href="/pages/users/public.php?id=<?= (int)$user['id'] ?>&from=<?= rawurlencode('/pages/users/profile.php') ?>" id="trainer-profile-btn" class="btn btn-outline btn-sm mt-m">View Public Profile</a>
               <?php endif; ?>
 
             </div>
@@ -239,4 +239,4 @@ $currentPlan = $user['plan'] ?? 'none';
 
 <script src="/js/profile.js"></script>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

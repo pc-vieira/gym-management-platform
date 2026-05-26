@@ -1,0 +1,43 @@
+/* ─── Avatar / Profile Photo ─────────────────────────────── */
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(var(--primary-rgb), 0.1);
+    border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-placeholder {
+    font-size: 3rem;
+    color: var(--primary);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+}
+
+.profile-photo--sm {
+    width: 40px;
+    height: 40px;
+    border-color: var(--border);
+    border-width: 1px;
+    flex-shrink: 0;
+}
+
+.profile-photo--sm .profile-photo-placeholder {
+    font-size: 1rem;
+}
+
+.profile-photo--lg {
+    width: 168px;
+    height: 168px;
+    margin-inline: auto;
+}
