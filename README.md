@@ -94,10 +94,35 @@ php -S localhost:8000
 ### 4. Testing the Application
 Open your browser and navigate to `http://localhost:8000`.
 
-You can test the different role-based dashboards, plans, and permissions using the following seed accounts (all passwords are `12345678`):
-- **Admin:** `admin` (or `admin@ltwgym.com`)
-- **Trainer:** `treinador` (or `treinador@ltwgym.com`)
-- **Member (Elite Plan):** `membro` (or `membro@ltwgym.com`)
-- **Member (Pro Plan):** `pro` (or `pro@ltwgym.com`)
-- **Member (Starter Plan):** `starter` (or `starter@ltwgym.com`)
-- **Member (No active plan):** `tiago` (or `tiago@ltwgym.com`)
+#### Test Accounts
+
+All passwords are `12345678`.
+
+| Username | Role | Plan | Notes |
+|---|---|---|---|
+| `admin` | Admin | — | Full management access |
+| `trainer` | Trainer | — | Strength & conditioning (Carlos Matos) |
+| `coachana` | Trainer | — | Mobility & recovery (Ana Ferreira) |
+| `elite` | Member | Elite | Private sessions + assessments + classes |
+| `pro` | Member | Pro | Assessments + classes |
+| `starter` | Member | Starter | Classes only |
+| `member` | Member | None | No plan — restricted access |
+| `sofia` | Member | Pro | Additional pro member |
+| `tiago` | Member | Starter | Additional starter member |
+| `ines` | Member | Pro | Additional pro member |
+
+#### Payment Simulation
+
+The payment page is a simulation — no real charges are made.
+
+**To trigger a successful payment**, use any plausible card or phone number:
+- Card: `4111 1111 1111 1111`, expiry any future date (e.g. `12/28`), CVV any 3 digits
+- MBWay: any valid Portuguese number (9 digits starting with 9, e.g. `912345678`)
+
+**To trigger a declined payment**, use the designated test values:
+- Card number: `4000 0000 0000 0002`
+- MBWay phone: `900000000`
+
+These hints are also shown directly in the payment form.
+
+> Members with a saved payment method will use it by default. Click **"Change method"** to enter new details and test the decline flow.

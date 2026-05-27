@@ -177,7 +177,6 @@ require __DIR__ . '/../../includes/layout/header.php';
                             <div class="input-group">
                                 <label for="card_number" class="label">Card Number</label>
                                 <input type="text" id="card_number" name="card_number" class="input" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19">
-                                <small class="text-muted">Test fail: 4000 0000 0000 0002</small>
                             </div>
                             <div class="expiry-cvv-row">
                                 <div class="input-group">
@@ -196,7 +195,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                             <div class="input-group">
                                 <label for="mbway_phone" class="label">Phone Number</label>
                                 <input type="tel" id="mbway_phone" name="mbway_phone" class="input" placeholder="9XXXXXXXX" maxlength="9">
-                                <small class="text-muted">Portuguese number starting with 9 (9 digits). Test fail: 900000000</small>
+                                <small class="text-muted">Portuguese number starting with 9 (9 digits).</small>
                             </div>
                         </div>
                     </div>

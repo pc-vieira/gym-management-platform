@@ -67,8 +67,8 @@ if ($useSaved) {
     if (!preg_match('/^9\d{8}$/', $phone)) {
         $fail('Phone must be a valid Portuguese number (9XXXXXXXX).');
     }
-    // Simulate decline only for real charges (not downgrade/change-method)
-    if (!$isDowngrade && !$changeMethodOnly && $phone === '900000000') {
+    // Simulate decline whenever new payment details are entered
+    if ($phone === '900000000') {
         $fail('Payment failed. Your MBWay request was declined.');
     }
 } else {
@@ -89,8 +89,8 @@ if ($useSaved) {
     }
 
     if (!preg_match('/^\d{3,4}$/', $cardCvv)) { $fail('CVV must be 3 or 4 digits.'); }
-    // Simulate decline only for real charges (not downgrade/change-method)
-    if (!$isDowngrade && !$changeMethodOnly && $cardNumber === '4000000000000002') {
+    // Simulate decline whenever new payment details are entered
+    if ($cardNumber === '4000000000000002') {
         $fail('Payment failed. Your card was declined.');
     }
 }
