@@ -123,6 +123,4 @@ The payment page is a simulation — no real charges are made.
 - Card number: `4000 0000 0000 0002`
 - MBWay phone: `900000000`
 
-These hints are also shown directly in the payment form.
-
 > Members with a saved payment method will use it by default. Click **"Change method"** to enter new details and test the decline flow.
