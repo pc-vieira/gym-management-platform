@@ -12,6 +12,7 @@ header('Content-Type: application/json');
 $validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
 $validDays   = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 $validLevels = ['beginner', 'intermediate', 'advanced'];
+$validTimes  = ['morning', 'afternoon', 'evening'];
 $validEnrollmentStatuses = ['enrolled', 'waitlist'];
 
 $currentUser = current_user();
@@ -28,6 +29,7 @@ $filters = [
     'type'       => valid_filter($_GET['type'] ?? '', $validTypes),
     'day'        => valid_filter($_GET['day'] ?? '', $validDays),
     'level'      => valid_filter($_GET['level'] ?? '', $validLevels),
+    'time'       => valid_filter($_GET['time'] ?? '', $validTimes),
     'trainer_id' => $filterMyClasses
         ? (int)($currentUser['id'] ?? 0)
         : positive_int_filter($_GET['trainer'] ?? 0),

@@ -27,21 +27,18 @@
 - [x] Oversee and ensure the smooth operation of the entire system.
 
 **Extra:**
-- [x] **Waitlist logic:** Members are automatically waitlisted when a class reaches capacity.
-- [x] **Role-based dashboards:** Members, trainers, and admins are routed to separate dashboard views.
-- [x] **Role protection:** Dashboard pages and booking actions enforce authenticated roles.
-- [x] **CSRF protection:** State-changing POST requests require CSRF tokens.
-- [x] **Equipment filtering:** Equipment can be filtered by category, status, and search text.
-- [x] **Flash messages:** Login, registration, booking, and cancellation flows show one-time feedback messages.
-- [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and size, and safely stored.
-- [x] **Dynamic UI State:** Forms (like the profile page) toggle between read-only and editable states without page reloads.
-- [x] **Auto-hiding Notifications:** Flash messages automatically fade out and disappear after 3.5 seconds to improve UX.
-- [x] **Horario Trainers**
-- [x] **Avaliações físicas**
-- [x] **Aulas privadas**
-- [x] **Pagina de simulação de pagamento para memberships**
-- [x] **Cards da homepage de memberships refletem subscrição atual**
-- [x] **Indicador de tier de subscrição e opção de upgrade no perfil**
+- [x] **Membership Plans:** Tiered memberships (Starter, Pro, Elite) gate access to features; members can subscribe, upgrade, or downgrade via a simulated payment flow supporting Credit/Debit Card and MBWay, including decline simulation.
+- [x] **Personal Training Bookings:** Elite members can browse trainer availability and book one-on-one sessions; trainers confirm, decline, or cancel bookings from their dashboard.
+- [x] **Physical Assessments:** Trainers record physical metrics (weight, body fat, muscle mass) for Pro and Elite members, with a visual progress history across sessions.
+- [x] **Class Waitlist:** When a class reaches capacity, members are automatically waitlisted and promoted when a spot opens.
+- [x] **Role-based Dashboards:** Members, trainers, and admins each have a dedicated dashboard with contextual information and quick actions.
+- [x] **AJAX-driven Interactions:** Class enrollment/cancellation, review deletion, session status updates (confirm/decline/cancel), and schedule and equipment filtering all update without a page reload.
+- [x] **Trainer Schedule View:** Trainers see their weekly class schedule on their dashboard and can filter the class list to show only their own classes.
+- [x] **Admin Inline Editing:** Admins can edit any user's profile directly on the public profile page, including role, plan, password, and trainer attributes.
+- [x] **Dynamic Profile Editing:** The own profile page toggles between read-only and editable state without a page reload, with live photo preview and repeatable fields for specializations and certifications.
+- [x] **CSRF Protection:** All state-changing POST requests are protected with anti-CSRF tokens.
+- [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and file size before being stored.
+- [x] **Flash Messages:** One-time feedback messages are displayed across all flows and auto-hide after 3.5 seconds.
 
 ---
 

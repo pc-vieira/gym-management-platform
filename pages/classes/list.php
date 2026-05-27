@@ -18,7 +18,7 @@ if (!is_logged_in()) {
 }
 
 $pageTitle       = 'Classes | LTW Gym';
-$pageDescription = 'Browse and filter available fitness classes by type, trainer, day, and experience level.';
+$pageDescription = 'Browse and filter available fitness classes by type, trainer, day, time, and experience level.';
 $activePage      = 'classes';
 
 // ─── Filters ──────────────────────────────────────────────────
@@ -26,10 +26,12 @@ $validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
 $validDays   = ['mon','tue','wed','thu','fri','sat','sun'];
 $validLevels = ['beginner','intermediate','advanced'];
 $validEnrollmentStatuses = ['enrolled', 'waitlist'];
+$validTimes      = ['morning', 'afternoon', 'evening'];
 
 $filterType      = valid_filter($_GET['type'] ?? '', $validTypes);
 $filterDay       = valid_filter($_GET['day'] ?? '', $validDays);
 $filterLevel     = valid_filter($_GET['level'] ?? '', $validLevels);
+$filterTime      = valid_filter($_GET['time'] ?? '', $validTimes);
 $filterTrainerId = positive_int_filter($_GET['trainer'] ?? 0);
 
 // ─── Current user ────────────────────────────────────────────
@@ -55,6 +57,7 @@ $classes = get_active_classes([
     'trainer_id' => $filterTrainerId,
     'day'        => $filterDay,
     'level'      => $filterLevel,
+    'time'       => $filterTime,
 ]);
 
 // ─── Enrollment counts (all classes) ─────────────────────────
@@ -134,6 +137,16 @@ require __DIR__ . '/../../includes/layout/header.php';
           </div>
 
           <div class="input-group">
+            <label for="filter-time" class="label">Time of Day</label>
+            <select id="filter-time" name="time" class="input">
+              <option value="">Any Time</option>
+              <option value="morning"   <?= $filterTime === 'morning'   ? 'selected' : '' ?>>Morning (before 12pm)</option>
+              <option value="afternoon" <?= $filterTime === 'afternoon' ? 'selected' : '' ?>>Afternoon (12pm – 5pm)</option>
+              <option value="evening"   <?= $filterTime === 'evening'   ? 'selected' : '' ?>>Evening (after 5pm)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
             <span class="label" id="level-label">Experience Level</span>
             <div class="radio-group" role="group" aria-labelledby="level-label">
               <label>
@@ -199,7 +212,7 @@ require __DIR__ . '/../../includes/layout/header.php';
           <a
             href="/pages/classes/list.php"
             id="class-clear-filters"
-            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterEnrollment || $filterMyClasses) ? '' : ' hidden' ?>"
+            class="btn btn-outline btn-full btn-sm mt-s<?= ($filterType || $filterTrainerId || $filterDay || $filterLevel || $filterTime || $filterEnrollment || $filterMyClasses) ? '' : ' hidden' ?>"
           >
             Clear Filters
           </a>

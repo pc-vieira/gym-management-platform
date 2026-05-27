@@ -42,6 +42,11 @@ function get_active_classes(array $filters = []): array {
         $sql .= ' AND c.level = :level';
         $params[':level'] = $filters['level'];
     }
+    switch ($filters['time'] ?? '') {
+        case 'morning':   $sql .= " AND c.start_time < '12:00'";  break;
+        case 'afternoon': $sql .= " AND c.start_time >= '12:00' AND c.start_time < '17:00'"; break;
+        case 'evening':   $sql .= " AND c.start_time >= '17:00'"; break;
+    }
 
     $sql .= ' ORDER BY ' . weekday_order_sql('c.day_of_week') . ', c.start_time';
 
