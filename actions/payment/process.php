@@ -98,6 +98,15 @@ if ($useSaved) {
 if (!$changeMethodOnly) {
     update_user_plan($userId, $plan);
     $_SESSION['user']['plan'] = $plan;
+
+    // Side-effects on downgrade
+    $tiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
+    if (($tiers[$currentPlan] ?? 0) > ($tiers[$plan] ?? 0)) {
+        // Losing elite: cancel all future private bookings
+        if (($tiers[$currentPlan] ?? 0) >= 3) {
+            cancel_future_member_bookings($userId);
+        }
+    }
 }
 
 if (!$useSaved) {

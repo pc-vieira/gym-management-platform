@@ -355,7 +355,7 @@ require __DIR__ . '/../../includes/layout/header.php';
               Cancel
             </button>
           </header>
-          <form action="/actions/reviews/add.php" method="POST" class="form mt-s">
+          <form id="review-submit-form" action="/actions/reviews/add.php" method="POST" class="form mt-s">
             <?= csrf_field() ?>
             <input type="hidden" name="class_id" value="<?= $classId ?>">
             <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#reviews">

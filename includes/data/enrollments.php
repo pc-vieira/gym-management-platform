@@ -170,6 +170,45 @@ function get_class_enrollment_info(int $classId): array {
     return $stmt->fetch() ?: ['capacity' => 0, 'enrolled' => 0];
 }
 
+/**
+ * Cancel ALL class enrollments for a member (e.g. on plan cancellation).
+ * For every class where they were 'enrolled', promotes the next waitlisted user.
+ */
+function cancel_all_member_enrollments(int $memberId): void {
+    $db = getDB();
+    $db->beginTransaction();
+    try {
+        // Grab every class where this member was actively enrolled (not waitlisted)
+        $stmt = $db->prepare(
+            "SELECT class_id FROM ClassEnrollments WHERE member_id = ? AND status = 'enrolled'"
+        );
+        $stmt->execute([$memberId]);
+        $enrolledClassIds = $stmt->fetchAll(\PDO::FETCH_COLUMN);
+
+        // Delete all rows for this member
+        $db->prepare('DELETE FROM ClassEnrollments WHERE member_id = ?')->execute([$memberId]);
+
+        // Promote the next waitlisted user for each class they freed
+        $promote = $db->prepare(
+            "UPDATE ClassEnrollments SET status = 'enrolled'
+             WHERE id = (
+                 SELECT id FROM ClassEnrollments
+                 WHERE class_id = ? AND status = 'waitlist'
+                 ORDER BY enrolled_at ASC, id ASC
+                 LIMIT 1
+             )"
+        );
+        foreach ($enrolledClassIds as $classId) {
+            $promote->execute([(int)$classId]);
+        }
+
+        $db->commit();
+    } catch (\Throwable $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        throw $e;
+    }
+}
+
 function cancel_member_enrollment_and_promote(int $memberId, int $classId): array {
     $db = getDB();
     $db->beginTransaction();

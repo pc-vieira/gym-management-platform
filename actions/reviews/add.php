@@ -1,23 +1,29 @@
 <?php
-// actions/add_review.php
-// POST handler to add class reviews
+// actions/reviews/add.php
+// POST handler to add/update class reviews
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/data.php';
 
-require_login();
+$isAjax = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
 
-if (current_role() !== 'member') {
-    flash_set('error', 'Only members can review classes.');
-    redirect('/pages/classes/list.php');
-}
+$fail = function (string $msg) use ($isAjax): never {
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => $msg]);
+    } else {
+        flash_set('error', $msg);
+        $redirectTo = $_POST['redirect_to'] ?? '/pages/classes/list.php';
+        redirect(str_starts_with($redirectTo, '/') ? $redirectTo : '/pages/classes/list.php');
+    }
+    exit;
+};
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    flash_set('error', 'Invalid request method.');
-    redirect('/pages/classes/list.php');
-}
+if (!is_logged_in()) { $fail('Please log in.'); }
+if (current_role() !== 'member') { $fail('Only members can review classes.'); }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { $fail('Invalid request method.'); }
 
 csrf_verify();
 
@@ -32,20 +38,42 @@ if (!str_starts_with($redirectTo, '/')) {
 }
 
 if ($classId <= 0 || $rating < 0.5 || $rating > 5.0) {
-    flash_set('error', 'Please select a valid rating (0.5 to 5 stars).');
-    redirect($redirectTo);
+    $fail('Please select a valid rating (0.5 to 5 stars).');
 }
 
 if (!member_can_review($userId, $classId)) {
-    flash_set('error', 'You cannot review this class. You must be enrolled and you can only review each class once.');
-    redirect($redirectTo);
+    $fail('You cannot review this class. You must be enrolled and you can only review each class once.');
 }
 
 try {
     add_class_review($userId, $classId, $rating, $comment);
-    flash_set('success', 'Thank you for your feedback!');
 } catch (Throwable $e) {
-    flash_set('error', 'An error occurred while saving your review.');
+    $fail('An error occurred while saving your review.');
 }
 
+if ($isAjax) {
+    $user    = current_user();
+    $review  = get_member_class_review($userId, $classId);
+    $summary = get_class_rating_summary($classId);
+    header('Content-Type: application/json');
+    echo json_encode([
+        'success'      => true,
+        'message'      => 'Thank you for your feedback!',
+        'review'       => [
+            'id'              => (int)$review['id'],
+            'rating'          => (float)$review['rating'],
+            'comment'         => $review['comment'] ?? '',
+            'created_at'      => date('d M Y', strtotime($review['created_at'])),
+            'full_name'       => $user['full_name'],
+            'username'        => $user['username'],
+            'profile_picture' => $user['profile_picture'] ?? null,
+        ],
+        'avg_rating'   => (float)$summary['avg_rating'],
+        'review_count' => (int)$summary['review_count'],
+        'csrf_token'   => csrf_token(),
+    ]);
+    exit;
+}
+
+flash_set('success', 'Thank you for your feedback!');
 redirect($redirectTo);

@@ -19,5 +19,10 @@ $userId = (int)current_user()['id'];
 update_user_plan($userId, 'none');
 $_SESSION['user']['plan'] = 'none';
 
-flash_set('success', 'Your plan has been cancelled.');
+// Cancel all class enrollments and free waitlist spots
+cancel_all_member_enrollments($userId);
+// Cancel any upcoming private sessions
+cancel_future_member_bookings($userId);
+
+flash_set('success', 'Your plan has been cancelled and your enrollments have been removed.');
 redirect('/pages/users/profile.php');

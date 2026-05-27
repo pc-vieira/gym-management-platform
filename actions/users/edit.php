@@ -71,7 +71,28 @@ if (!empty($errors)) {
     redirect('/pages/users/public.php?id=' . $userId . '&edit=1');
 }
 
+$oldRole = $user['role'];
+$oldPlan = $user['plan'] ?? 'none';
+$tiers   = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
+
 admin_update_user($userId, $fullName, $username, $email, $role, $plan, $isActive);
+
+// ── Side-effects on role / plan changes ──────────────────────────────────
+if ($oldRole === 'member' && $role !== 'member') {
+    // User lost member status: remove all class enrollments (promotes waitlist) + future bookings
+    cancel_all_member_enrollments($userId);
+    cancel_future_member_bookings($userId);
+} elseif ($role === 'member' && ($tiers[$oldPlan] ?? 0) > ($tiers[$plan] ?? 0)) {
+    // Plan downgraded while still a member
+    if (($tiers[$oldPlan] ?? 0) >= 3) {
+        // Was elite: cancel all future private sessions
+        cancel_future_member_bookings($userId);
+    }
+    if ($plan === 'none') {
+        // Lost plan entirely: cancel class enrollments too
+        cancel_all_member_enrollments($userId);
+    }
+}
 
 if (!empty($_POST['remove_photo'])) {
     remove_profile_picture($userId);

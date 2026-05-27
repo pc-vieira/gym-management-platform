@@ -82,6 +82,21 @@ function update_private_booking_status(int $bookingId, string $status): bool {
     return $stmt->execute([$status, $bookingId]);
 }
 
+/**
+ * Cancel all future (today or later) non-cancelled bookings for a member
+ * (e.g. when they lose elite status or cancel their plan entirely).
+ */
+function cancel_future_member_bookings(int $memberId): void {
+    $db = getDB();
+    $db->prepare(
+        "UPDATE PrivateBookings
+         SET status = 'cancelled'
+         WHERE member_id = ?
+           AND booking_date >= date('now')
+           AND status != 'cancelled'"
+    )->execute([$memberId]);
+}
+
 function cancel_expired_pending_bookings(): void {
     getDB()->prepare(
         "UPDATE PrivateBookings SET status = 'cancelled'
