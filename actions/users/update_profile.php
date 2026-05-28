@@ -59,31 +59,43 @@ if ($isTrainer && $bio === '') {
 // Handle optional photo upload
 if (isset($_POST['remove_photo']) && $_POST['remove_photo'] === '1') {
     if (!empty($user['profile_picture'])) {
-        $oldFile = __DIR__ . '/..' . $user['profile_picture'];
+        $oldFile = __DIR__ . '/../..' . $user['profile_picture'];
         if (file_exists($oldFile)) unlink($oldFile);
     }
     update_profile_picture($userId, '');
     $_SESSION['user']['profile_picture'] = '';
 } elseif (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-    $file         = $_FILES['photo'];
-    $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-    $maxSize      = 5 * 1024 * 1024;
+    $file    = $_FILES['photo'];
+    $maxSize = 5 * 1024 * 1024;
 
-    if (!in_array($file['type'], $allowedTypes, true)) {
-        $fail('Invalid file type. Only JPG, PNG, WEBP, and GIF are allowed.');
-    }
     if ($file['size'] > $maxSize) {
         $fail('File is too large. Maximum size is 5MB.');
     }
 
-    $ext        = pathinfo($file['name'], PATHINFO_EXTENSION);
+    if (!is_uploaded_file($file['tmp_name'])) {
+        $fail('Invalid upload.');
+    }
+
+    // Detect the real type by reading the file header, not the client-supplied MIME or extension.
+    $extByType = [
+        IMAGETYPE_JPEG => 'jpg',
+        IMAGETYPE_PNG  => 'png',
+        IMAGETYPE_WEBP => 'webp',
+    ];
+
+    $imageInfo = @getimagesize($file['tmp_name']);
+    if ($imageInfo === false || !isset($extByType[$imageInfo[2]])) {
+        $fail('Invalid file type. Only JPG, PNG, and WEBP are allowed.');
+    }
+
+    $ext        = $extByType[$imageInfo[2]];
     $filename   = 'user_' . $userId . '_' . time() . '.' . $ext;
-    $uploadDir  = __DIR__ . '/../uploads/profiles/';
+    $uploadDir  = __DIR__ . '/../../uploads/profiles/';
     $publicPath = '/uploads/profiles/' . $filename;
 
     if (move_uploaded_file($file['tmp_name'], $uploadDir . $filename)) {
         if (!empty($user['profile_picture'])) {
-            $oldFile = __DIR__ . '/..' . $user['profile_picture'];
+            $oldFile = __DIR__ . '/../..' . $user['profile_picture'];
             if (file_exists($oldFile)) unlink($oldFile);
         }
         update_profile_picture($userId, $publicPath);

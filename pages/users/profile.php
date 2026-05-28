@@ -38,6 +38,7 @@ $currentPlan = $user['plan'] ?? 'none';
       <div class="profile-toolbar">
         <button type="button" id="edit-profile-btn" class="btn btn-outline btn-sm">Edit Profile</button>
         <div id="profile-action-btns" class="hidden">
+          <p id="profile-error" class="form-error hidden"></p>
           <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>
           <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm">Cancel</button>
         </div>
@@ -64,7 +65,7 @@ $currentPlan = $user['plan'] ?? 'none';
                 </div>
 
                 <div id="photo-form" class="profile-photo-form hidden mt-s">
-                  <input type="file" name="photo" id="photo" accept="image/jpeg, image/png, image/webp, image/gif" class="input profile-photo-input profile-input" disabled>
+                  <input type="file" name="photo" id="photo" accept="image/jpeg, image/png, image/webp" class="input profile-photo-input profile-input" disabled>
                   <button type="button" id="remove-photo-btn" class="btn btn-outline btn-sm" <?= empty($user['profile_picture']) ? 'disabled' : '' ?>>Remove Photo</button>
                   <input type="checkbox" name="remove_photo" id="remove_photo_input" value="1" class="hidden" disabled>
                 </div>
