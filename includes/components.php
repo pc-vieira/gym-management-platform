@@ -197,18 +197,6 @@ function render_weekly_schedule(array $classes, array $options = []): void {
             </div>
 
             <h3 class="schedule-class-title"><?= e($class['name']) ?></h3>
-
-            <p class="schedule-class-category">
-              <?= e(category_label($class['category'] ?? '')) ?>
-              <?php if ($status !== ''): ?>
-                <span>
-                  <?= e(enrollment_status_label($status)) ?>
-                  <?php if ($status === 'waitlist' && isset($class['waitlist_position'])): ?>
-                    #<?= (int)$class['waitlist_position'] ?>
-                  <?php endif; ?>
-                </span>
-              <?php endif; ?>
-            </p>
           </a>
         <?php endforeach; ?>
       </div>

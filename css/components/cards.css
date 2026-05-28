@@ -112,6 +112,11 @@
     margin-bottom: var(--space-s);
 }
 
+.card-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
 /* Row of inline action buttons inside a card */
 .card-actions {
     display: flex;
