@@ -5,8 +5,8 @@
 
 declare(strict_types=1);
 
-$dbPath  = __DIR__ . '/database/gym.db';
-$sqlFile = __DIR__ . '/database/schema.sql';
+$dbPath  = __DIR__ . '/gym.db';
+$sqlFile = __DIR__ . '/schema.sql';
 
 if (!file_exists($sqlFile)) {
     die("Error: schema.sql not found at $sqlFile\n");
