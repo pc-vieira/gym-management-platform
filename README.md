@@ -112,7 +112,7 @@ The payment page is a simulation — no real charges are made.
 
 **To trigger a successful payment**, use any plausible card or phone number:
 - Card: `4111 1111 1111 1111`, expiry any future date (e.g. `12/28`), CVV any 3 digits
-- MBWay: any valid, Portuguese number (9 digits starting with 9, e.g. `912345678`)
+- MBWay: any valid Portuguese number (9 digits starting with 9, e.g. `912345678`)
 
 **To trigger a declined payment**, use the designated test values:
 - Card number: `4000 0000 0000 0002`
