@@ -36,8 +36,6 @@
 - [x] **Trainer Schedule View:** Trainers see their weekly class schedule on their dashboard and can filter the class list to show only their own classes.
 - [x] **Admin Inline Editing:** Admins can edit any user's profile directly on the public profile page, including role, plan, password, and trainer attributes.
 - [x] **Dynamic Profile Editing:** The own profile page toggles between read-only and editable state without a page reload, with live photo preview and repeatable fields for specializations and certifications.
-- [x] **CSRF Protection:** All state-changing POST requests are protected with anti-CSRF tokens.
-- [x] **Secure File Uploads:** Profile picture uploads are validated by MIME type and file size before being stored.
 - [x] **Flash Messages:** One-time feedback messages are displayed across all flows and auto-hide after 3.5 seconds.
 
 ---
