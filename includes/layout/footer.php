@@ -7,5 +7,6 @@
       <p>LTW Gym &copy; 2026 &mdash; Built for Results</p>
     </div>
   </footer>
+  <script src="/js/confirm-forms.js"></script>
 </body>
 </html>

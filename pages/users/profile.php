@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/lib/sanitize.php';
-require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 require_once __DIR__ . '/../../includes/components.php';
 

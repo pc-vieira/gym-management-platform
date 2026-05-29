@@ -1,9 +1,10 @@
 <?php
-// actions/process_payment.php
+// actions/payment/process.php — Simulated payment processor (AJAX + fallback)
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
+require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login('/pages/auth/login.php');
@@ -41,14 +42,13 @@ function luhn_check(string $number): bool {
 $user        = current_user();
 $userId      = (int)$user['id'];
 $currentPlan = $user['plan'] ?? 'none';
-$validPlans  = ['starter', 'pro', 'elite'];
 
 $plan             = $_POST['plan']             ?? '';
 $paymentMethod    = $_POST['payment_method']    ?? 'card';
 $changeMethodOnly = isset($_POST['change_method_only']) && $_POST['change_method_only'] === '1';
 
 if (!$changeMethodOnly) {
-    if (!in_array($plan, $validPlans, true) || ($currentPlan !== 'none' && $plan === $currentPlan)) {
+    if (!in_array($plan, paid_user_plans(), true) || ($currentPlan !== 'none' && $plan === $currentPlan)) {
         $fail('Invalid plan selected.');
     }
 }

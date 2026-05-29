@@ -278,24 +278,6 @@ function cancel_action_html(int $classId, string $redirectTo = ''): string {
         . '</form>';
 }
 
-function class_roster_meta(int $enrolledCount, int $capacity, int $waitlistCount): array {
-    $items = [
-        [
-            'label' => 'Enrolled',
-            'html'  => 'Enrolled: <strong>' . $enrolledCount . ' / ' . $capacity . '</strong>',
-        ],
-    ];
-
-    if ($waitlistCount > 0) {
-        $items[] = [
-            'label' => 'Waitlist',
-            'html'  => '<span class="text-warning">Waitlist: <strong>' . $waitlistCount . '</strong></span>',
-        ];
-    }
-
-    return $items;
-}
-
 function waitlist_position_meta(?int $position): array {
     return [
         'label' => 'Waitlist position',
@@ -356,6 +338,10 @@ function equipment_status_class(string $status): string {
 }
 
 function equipment_zone_icon(string $zoneName): string {
-    return '';
+    if (str_contains($zoneName, 'Cardio'))     return '🏃';
+    if (str_contains($zoneName, 'Strength'))   return '🏋️';
+    if (str_contains($zoneName, 'Functional')) return '⚡';
+    if (str_contains($zoneName, 'Recovery'))   return '🧘';
+    return '🔧';
 }
 

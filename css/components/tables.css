@@ -113,8 +113,8 @@
 .actions-cell {
     display: flex;
     gap: var(--space-xs);
-    flex-wrap: nowrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     white-space: nowrap;
 }
 
@@ -122,9 +122,10 @@
     display: contents;
 }
 
-@media (max-width: 768px) {
+@media (min-width: 769px) {
     .actions-cell {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
     }
 }

@@ -1,6 +1,5 @@
 <?php
-// actions/update_private.php
-// POST handler to confirm or cancel private bookings
+// actions/sessions/update.php — POST handler to confirm or cancel private bookings
 
 declare(strict_types=1);
 

@@ -4,6 +4,18 @@
 
 declare(strict_types=1);
 
+// ─── Domain constants (single source of truth for validation) ──────
+function class_types(): array              { return ['mobility', 'strength', 'cardio', 'functional']; }
+function class_levels(): array             { return ['beginner', 'intermediate', 'advanced']; }
+function class_time_buckets(): array       { return ['morning', 'afternoon', 'evening']; }
+function enrollment_filter_statuses(): array { return ['enrolled', 'waitlist']; }
+function weekdays(): array                 { return ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']; }
+function equipment_categories(): array     { return ['cardio', 'strength', 'functional', 'recovery']; }
+function equipment_statuses(): array       { return ['available', 'in-use', 'maintenance']; }
+function user_roles(): array               { return ['member', 'trainer', 'admin']; }
+function user_plans(): array               { return ['none', 'starter', 'pro', 'elite']; }
+function paid_user_plans(): array          { return ['starter', 'pro', 'elite']; }
+
 function day_labels(): array {
     return [
         'mon' => 'Monday',

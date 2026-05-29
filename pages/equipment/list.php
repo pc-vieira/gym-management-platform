@@ -23,11 +23,8 @@ $activePage      = 'equipment';
 $isAdmin         = current_role() === 'admin';
 
 // ─── Filters from GET ──────────────────────────────────────────
-$validCategories = ['cardio', 'strength', 'functional', 'recovery'];
-$validStatuses   = ['available', 'in-use', 'maintenance'];
-
-$filterCategory = valid_filter($_GET['category'] ?? '', $validCategories);
-$filterStatus   = valid_filter($_GET['status'] ?? '', $validStatuses);
+$filterCategory = valid_filter($_GET['category'] ?? '', equipment_categories());
+$filterStatus   = valid_filter($_GET['status'] ?? '', equipment_statuses());
 $filterSearch   = trim($_GET['search'] ?? '');
 
 // ─── Build query ───────────────────────────────────────────────

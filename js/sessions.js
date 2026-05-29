@@ -33,12 +33,6 @@
         const form = e.target.closest('form[action="/actions/sessions/update.php"]');
         if (!form) return;
 
-        const confirmMsg = form.dataset.confirm;
-        if (confirmMsg && !confirm(confirmMsg)) {
-            e.preventDefault();
-            return;
-        }
-
         e.preventDefault();
 
         const csrfToken = form.querySelector('[name="csrf_token"]').value;

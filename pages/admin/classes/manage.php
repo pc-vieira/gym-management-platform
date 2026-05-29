@@ -92,14 +92,12 @@ require __DIR__ . '/../../../includes/layout/header.php';
               <a href="/pages/classes/detail.php?id=<?= (int)$class['id'] ?>&from=/pages/admin/classes/manage.php" class="btn btn-sm btn-outline">View/Edit</a>
 
               <?php if ($class['is_active']): ?>
-                <form method="post" action="/actions/classes/toggle.php">
+                <form method="post" action="/actions/classes/toggle.php"
+                      data-confirm='<?= attr('Deactivate "' . $class['name'] . '"? It will be hidden from the schedule.') ?>'>
                   <?= csrf_field() ?>
                   <input type="hidden" name="class_id" value="<?= (int)$class['id'] ?>">
                   <input type="hidden" name="active" value="0">
-                  <button type="submit" class="btn btn-sm btn-warning"
-                          onclick='return confirm(<?= json_encode('Deactivate "' . $class['name'] . '"? It will be hidden from the schedule.') ?>)'>
-                    Deactivate
-                  </button>
+                  <button type="submit" class="btn btn-sm btn-warning">Deactivate</button>
                 </form>
               <?php else: ?>
                 <form method="post" action="/actions/classes/toggle.php">
@@ -110,13 +108,11 @@ require __DIR__ . '/../../../includes/layout/header.php';
                 </form>
               <?php endif; ?>
 
-              <form method="post" action="/actions/classes/delete.php">
+              <form method="post" action="/actions/classes/delete.php"
+                    data-confirm='<?= attr('Permanently delete "' . $class['name'] . '"? This will remove all enrollments and cannot be undone.') ?>'>
                 <?= csrf_field() ?>
                 <input type="hidden" name="class_id" value="<?= (int)$class['id'] ?>">
-                <button type="submit" class="btn btn-sm btn-danger"
-                        onclick='return confirm(<?= json_encode('Permanently delete "' . $class['name'] . '"? This will remove all enrollments and cannot be undone.') ?>)'>
-                  Delete
-                </button>
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
               </form>
             </div>
           </td>

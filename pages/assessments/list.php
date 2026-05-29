@@ -6,7 +6,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/lib/sanitize.php';
-require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
@@ -332,7 +331,7 @@ require __DIR__ . '/../../includes/layout/header.php';
 
                   <div class="btn-row mt-s">
                     <button type="submit" class="btn btn-primary btn-full">Save Assessment</button>
-                    <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden" onclick="cancelEdit()">Cancel</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Cancel</button>
                   </div>
                 </form>
               </article>
@@ -395,7 +394,8 @@ require __DIR__ . '/../../includes/layout/header.php';
                           <td><?= e($pa['height']) ?> cm</td>
                           <td class="text-muted small"><?= e($pa['notes'] ?? '—') ?></td>
                           <td>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="editAssessment(<?= attr(json_encode([
+                            <button type="button" class="btn btn-outline btn-sm js-edit-assessment"
+                                    data-assessment='<?= attr(json_encode([
                               'id' => (int)$pa['id'],
                               'date' => $pa['assessment_date'],
                               'weight' => (float)$pa['weight'],
@@ -403,7 +403,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                               'muscle' => (float)$pa['muscle_mass'],
                               'height' => (float)$pa['height'],
                               'notes' => $pa['notes'] ?? ''
-                            ])) ?>)">Edit</button>
+                            ])) ?>'>Edit</button>
                           </td>
                         </tr>
                       <?php endforeach; ?>
@@ -419,68 +419,62 @@ require __DIR__ . '/../../includes/layout/header.php';
 </main>
 
 <script>
-function editAssessment(assessment) {
-    const formTitle = document.getElementById('form-title');
-    if (formTitle) formTitle.innerText = 'Edit Assessment';
-    
-    const idInput = document.getElementById('assessment_id_input');
-    if (idInput) idInput.value = assessment.id;
-    
-    const dateInput = document.getElementById('assessment_date');
-    if (dateInput) dateInput.value = assessment.date;
-    
-    const weightInput = document.getElementById('weight');
-    if (weightInput) weightInput.value = assessment.weight;
-    
-    const bfInput = document.getElementById('body_fat_percent');
-    if (bfInput) bfInput.value = assessment.body_fat;
-    
-    const muscleInput = document.getElementById('muscle_mass');
-    if (muscleInput) muscleInput.value = assessment.muscle;
-    
-    const heightInput = document.getElementById('height');
-    if (heightInput) heightInput.value = assessment.height;
-    
-    const notesInput = document.getElementById('notes');
-    if (notesInput) notesInput.value = assessment.notes;
-    
-    const cancelBtn = document.getElementById('cancel-edit-btn');
-    if (cancelBtn) cancelBtn.classList.remove('hidden');
-    
-    const formElement = document.querySelector('.sidebar-layout .main-content article.card form');
-    if (formElement) {
-        formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-}
+(function () {
+    'use strict';
 
-function cancelEdit() {
-    const formTitle = document.getElementById('form-title');
-    if (formTitle) formTitle.innerText = 'Add Assessment';
-    
-    const idInput = document.getElementById('assessment_id_input');
-    if (idInput) idInput.value = '';
-    
-    const dateInput = document.getElementById('assessment_date');
-    if (dateInput) dateInput.value = '<?= date('Y-m-d') ?>';
-    
-    const weightInput = document.getElementById('weight');
-    if (weightInput) weightInput.value = '';
-    
-    const bfInput = document.getElementById('body_fat_percent');
-    if (bfInput) bfInput.value = '';
-    
-    const muscleInput = document.getElementById('muscle_mass');
-    if (muscleInput) muscleInput.value = '';
-    
-    const heightInput = document.getElementById('height');
-    if (heightInput) heightInput.value = '<?= !empty($assessments) ? e($assessments[0]['height']) : '' ?>';
-    
-    const notesInput = document.getElementById('notes');
-    if (notesInput) notesInput.value = '';
-    
-    const cancelBtn = document.getElementById('cancel-edit-btn');
-    if (cancelBtn) cancelBtn.classList.add('hidden');
-}
+    const TODAY = '<?= date('Y-m-d') ?>';
+    const DEFAULT_HEIGHT = '<?= !empty($assessments) ? e($assessments[0]['height']) : '' ?>';
+
+    function setField(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+    }
+
+    function editAssessment(assessment) {
+        const formTitle = document.getElementById('form-title');
+        if (formTitle) formTitle.innerText = 'Edit Assessment';
+
+        setField('assessment_id_input', assessment.id);
+        setField('assessment_date',     assessment.date);
+        setField('weight',              assessment.weight);
+        setField('body_fat_percent',    assessment.body_fat);
+        setField('muscle_mass',         assessment.muscle);
+        setField('height',              assessment.height);
+        setField('notes',               assessment.notes);
+
+        document.getElementById('cancel-edit-btn')?.classList.remove('hidden');
+
+        const formElement = document.querySelector('.sidebar-layout .main-content article.card form');
+        if (formElement) {
+            formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function cancelEdit() {
+        const formTitle = document.getElementById('form-title');
+        if (formTitle) formTitle.innerText = 'Add Assessment';
+
+        setField('assessment_id_input', '');
+        setField('assessment_date',     TODAY);
+        setField('weight',              '');
+        setField('body_fat_percent',    '');
+        setField('muscle_mass',         '');
+        setField('height',              DEFAULT_HEIGHT);
+        setField('notes',               '');
+
+        document.getElementById('cancel-edit-btn')?.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.js-edit-assessment').forEach(btn => {
+        btn.addEventListener('click', () => {
+            try {
+                editAssessment(JSON.parse(btn.dataset.assessment));
+            } catch (e) { /* malformed payload — ignore */ }
+        });
+    });
+
+    document.getElementById('cancel-edit-btn')?.addEventListener('click', cancelEdit);
+})();
 </script>
 
 <?php require __DIR__ . '/../../includes/layout/footer.php'; ?>

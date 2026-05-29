@@ -1,11 +1,10 @@
 <?php
-// actions/remove_enrollment.php — Admin or own-class trainer removes a member enrollment
+// actions/enrollments/remove.php — Admin or own-class trainer removes a member enrollment
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/lib/sanitize.php';
-require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();

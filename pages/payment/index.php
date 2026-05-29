@@ -28,7 +28,7 @@ $plans = [
 
 $tiers = ['none' => 0, 'starter' => 1, 'pro' => 2, 'elite' => 3];
 
-$selectedPlan = valid_filter($_GET['plan'] ?? '', ['starter', 'pro', 'elite']);
+$selectedPlan = valid_filter($_GET['plan'] ?? '', paid_user_plans());
 
 require __DIR__ . '/../../includes/layout/header.php';
 ?>
@@ -84,12 +84,10 @@ require __DIR__ . '/../../includes/layout/header.php';
     </ul>
 
     <?php if ($currentPlan !== 'none'): ?>
-    <form action="/actions/payment/cancel_plan.php" method="POST" class="text-right mt-m">
+    <form action="/actions/payment/cancel_plan.php" method="POST" class="text-right mt-m"
+          data-confirm="Cancel your current plan?">
         <?= csrf_field() ?>
-        <button type="submit" class="btn btn-outline btn-sm"
-                onclick="return confirm('Cancel your current plan?')">
-            Cancel Plan
-        </button>
+        <button type="submit" class="btn btn-outline btn-sm">Cancel Plan</button>
     </form>
     <?php endif; ?>
 

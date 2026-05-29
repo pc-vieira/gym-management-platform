@@ -1,5 +1,5 @@
 <?php
-// auth/logout.php — Destroys the session and redirects to home
+// pages/auth/logout.php — Destroys the session and redirects to home
 
 declare(strict_types=1);
 

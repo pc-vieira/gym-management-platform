@@ -1,5 +1,5 @@
 <?php
-// actions/enroll.php — POST handler for class enrollment
+// actions/enrollments/enroll.php — POST handler for class enrollment
 
 declare(strict_types=1);
 

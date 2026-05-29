@@ -81,13 +81,11 @@ require __DIR__ . '/../../../includes/layout/header.php';
           <td>
             <div class="actions-cell">
               <a href="/pages/admin/equipment/create.php?id=<?= (int)$item['id'] ?>" class="btn btn-sm btn-outline">Edit</a>
-              <form method="post" action="/actions/equipment/delete.php">
+              <form method="post" action="/actions/equipment/delete.php"
+                    data-confirm='<?= attr('Delete "' . $item['name'] . '"? This cannot be undone.') ?>'>
                 <?= csrf_field() ?>
                 <input type="hidden" name="equipment_id" value="<?= (int)$item['id'] ?>">
-                <button type="submit" class="btn btn-sm btn-danger"
-                        onclick='return confirm(<?= json_encode('Delete "' . $item['name'] . '"? This cannot be undone.') ?>)'>
-                  Delete
-                </button>
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
               </form>
             </div>
           </td>

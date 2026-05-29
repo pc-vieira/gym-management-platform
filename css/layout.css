@@ -10,9 +10,13 @@
 
 .nav {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    height: 80px;
+    justify-content: center;
+    gap: var(--space-s);
+    min-height: 80px;
+    padding: var(--space-s) 0;
+    text-align: center;
 }
 
 .logo {
@@ -21,6 +25,8 @@
     font-size: 1.5rem;
     letter-spacing: -0.05em;
     color: var(--text);
+    width: 100%;
+    text-align: center;
 }
 
 .logo span {
@@ -29,7 +35,10 @@
 
 .nav-links {
     display: flex;
-    gap: var(--space-m);
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    justify-content: center;
 }
 
 .nav-links a {
@@ -47,7 +56,7 @@
 
 /* ─── Section spacing ────────────────────────────────────────── */
 section {
-    padding: var(--space-l) 0;
+    padding: var(--space-m) 0;
 }
 
 /* ─── Section header ─────────────────────────────────────────── */
@@ -86,7 +95,7 @@ section {
 .grid {
     display: grid;
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(var(--grid-card-min), 1fr));
+    grid-template-columns: 1fr;
 }
 
 .grid > li {
@@ -100,14 +109,13 @@ section {
 
 .sidebar-layout {
     display: grid;
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-    gap: var(--space-l);
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
     align-items: start;
 }
 
 .sidebar-sticky {
-    position: sticky;
-    top: 100px;
+    position: static;
 }
 
 /* ─── Footer ─────────────────────────────────────────────────── */
@@ -120,46 +128,42 @@ section {
     letter-spacing: 0.05em;
 }
 
-/* ─── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 768px) {
+/* ─── Responsive (tablet & up) ───────────────────────────────── */
+@media (min-width: 769px) {
     .nav {
-        height: auto;
-        min-height: 80px;
-        padding: var(--space-s) 0;
-        flex-wrap: wrap;
-        gap: var(--space-s);
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    .nav-links {
-        display: flex;
-        width: 100%;
-        flex-wrap: wrap;
-        gap: var(--space-s);
-        justify-content: center;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        height: 80px;
+        padding: 0;
+        gap: var(--space-m);
+        text-align: left;
     }
 
     .logo {
-        width: 100%;
-        text-align: center;
+        width: auto;
+        text-align: left;
     }
 
-    section {
-        padding: var(--space-m) 0;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar-layout {
-        grid-template-columns: 1fr;
+    .nav-links {
+        width: auto;
         gap: var(--space-m);
     }
 
+    section {
+        padding: var(--space-l) 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(var(--grid-card-min), 1fr));
+    }
+
+    .sidebar-layout {
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+        gap: var(--space-l);
+    }
+
     .sidebar-sticky {
-        position: static;
+        position: sticky;
+        top: 100px;
     }
 }

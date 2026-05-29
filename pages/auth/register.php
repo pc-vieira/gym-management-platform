@@ -1,5 +1,5 @@
 <?php
-// auth/register.php — Registration page + POST handler
+// pages/auth/register.php — Registration page + POST handler
 
 declare(strict_types=1);
 

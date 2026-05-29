@@ -1,6 +1,5 @@
 <?php
-// actions/book_private.php
-// POST handler to book private training sessions
+// actions/sessions/book.php — POST handler to book private training sessions
 
 declare(strict_types=1);
 

@@ -1,5 +1,5 @@
 <?php
-// actions/cancel_plan.php
+// actions/payment/cancel_plan.php — Cancels the user's plan, enrollments and bookings
 
 declare(strict_types=1);
 

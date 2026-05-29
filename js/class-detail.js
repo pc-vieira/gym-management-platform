@@ -29,6 +29,26 @@
         return `Spots: <strong>${ratio}</strong>`;
     }
 
+    // ─── Review form show/hide (delegated for dynamically-added buttons) ──
+
+    document.addEventListener('click', function (e) {
+        const showBtn = e.target.closest('#write-review-btn, #edit-review-btn');
+        if (showBtn) {
+            const form = document.getElementById('review-form');
+            if (!form) return;
+            form.hidden = false;
+            showBtn.hidden = true;
+            form.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        if (e.target.closest('#cancel-review-btn')) {
+            const form = document.getElementById('review-form');
+            if (form) form.hidden = true;
+            document.getElementById('write-review-btn')?.removeAttribute('hidden');
+            document.getElementById('edit-review-btn')?.removeAttribute('hidden');
+        }
+    });
+
     // ─── Review delete (delegated — works for dynamically-added items too) ──
 
     const reviewsSection = document.getElementById('reviews');
@@ -37,7 +57,6 @@
             const form = e.target.closest('.review-delete-form');
             if (!form) return;
             e.preventDefault();
-            if (!confirm(form.dataset.confirm || 'Remove this review?')) return;
 
             fetch(form.action, {
                 method: 'POST',
@@ -94,16 +113,19 @@
                     ? `<img src="${escHtml(rev.profile_picture)}" alt="">`
                     : `<span class="profile-photo-placeholder">${escHtml(rev.full_name.charAt(0).toUpperCase())}</span>`;
 
-                // Render stars client-side (filled ★ based on rating)
-                const fullStars  = Math.floor(rev.rating);
-                const hasHalf    = (rev.rating % 1) >= 0.5;
-                let starsHtml = '<span class="star-rating" aria-label="' + rev.rating + ' out of 5">';
+                // Render stars client-side — must mirror render_star_rating() in components.php
+                let starsHtml = `<div class="star-rating" aria-label="Rating: ${rev.rating.toFixed(1)} out of 5 stars">`;
                 for (let i = 1; i <= 5; i++) {
-                    if (i <= fullStars)       starsHtml += '<span class="star star-full">★</span>';
-                    else if (i === fullStars + 1 && hasHalf) starsHtml += '<span class="star star-half">★</span>';
-                    else                      starsHtml += '<span class="star star-empty">★</span>';
+                    if (rev.rating >= i) {
+                        starsHtml += '<span class="star star--full">★</span>';
+                    } else if (rev.rating > (i - 1) && rev.rating < i) {
+                        const percent = Math.round((rev.rating - (i - 1)) * 100);
+                        starsHtml += `<span class="star star--half"><span style="width: ${percent}%;">★</span>☆</span>`;
+                    } else {
+                        starsHtml += '<span class="star star--empty">☆</span>';
+                    }
                 }
-                starsHtml += '</span>';
+                starsHtml += '</div>';
 
                 const deleteFormHtml = `
                     <form action="/actions/reviews/delete.php" method="POST" class="inline-form review-delete-form"
@@ -135,8 +157,7 @@
                         </div>
                         ${starsHtml}
                         <div class="review-actions">
-                            <button type="button" class="btn btn-outline btn-sm" id="edit-review-btn"
-                                    onclick="document.getElementById('review-form').hidden=false;this.hidden=true;document.getElementById('review-form').scrollIntoView({behavior:'smooth'})">Edit</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="edit-review-btn">Edit</button>
                             <form action="/actions/reviews/delete.php" method="POST" class="inline-form review-delete-form"
                                   data-confirm="Remove your review? This cannot be undone.">
                                 <input type="hidden" name="csrf_token" value="${escHtml(data.csrf_token)}">

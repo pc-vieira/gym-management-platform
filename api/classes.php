@@ -5,15 +5,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/lib/session.php';
 require_once __DIR__ . '/../includes/lib/sanitize.php';
+require_once __DIR__ . '/../includes/lib/helpers.php';
 require_once __DIR__ . '/../includes/data.php';
 
 header('Content-Type: application/json');
-
-$validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
-$validDays   = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-$validLevels = ['beginner', 'intermediate', 'advanced'];
-$validTimes  = ['morning', 'afternoon', 'evening'];
-$validEnrollmentStatuses = ['enrolled', 'waitlist'];
 
 $currentUser = current_user();
 $isMember    = $currentUser && $currentUser['role'] === 'member';
@@ -21,15 +16,15 @@ $isTrainer   = $currentUser && $currentUser['role'] === 'trainer';
 $isAdmin     = $currentUser && $currentUser['role'] === 'admin';
 $memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
 $filterEnrollment = $isMember
-    ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
+    ? valid_filter($_GET['enrollment'] ?? '', enrollment_filter_statuses())
     : '';
 $filterMyClasses = $isTrainer && !empty($_GET['my_classes']);
 
 $filters = [
-    'type'       => valid_filter($_GET['type'] ?? '', $validTypes),
-    'day'        => valid_filter($_GET['day'] ?? '', $validDays),
-    'level'      => valid_filter($_GET['level'] ?? '', $validLevels),
-    'time'       => valid_filter($_GET['time'] ?? '', $validTimes),
+    'type'       => valid_filter($_GET['type'] ?? '',  class_types()),
+    'day'        => valid_filter($_GET['day'] ?? '',   weekdays()),
+    'level'      => valid_filter($_GET['level'] ?? '', class_levels()),
+    'time'       => valid_filter($_GET['time'] ?? '',  class_time_buckets()),
     'trainer_id' => $filterMyClasses
         ? (int)($currentUser['id'] ?? 0)
         : positive_int_filter($_GET['trainer'] ?? 0),

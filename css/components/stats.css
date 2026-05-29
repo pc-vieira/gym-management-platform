@@ -2,7 +2,8 @@
 .stats-bar {
     display: flex;
     align-items: center;
-    gap: var(--space-m);
+    flex-wrap: wrap;
+    gap: var(--space-s);
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -14,6 +15,7 @@
     flex-direction: column;
     align-items: center;
     flex: 1;
+    min-width: 80px;
     gap: 4px;
     position: relative;
 }
@@ -27,6 +29,7 @@
     width: 1px;
     height: 40px;
     background: var(--border);
+    display: none;
 }
 
 .stat-number {
@@ -51,11 +54,10 @@
     color: var(--text-muted);
 }
 
-@media (max-width: 768px) {
+@media (min-width: 769px) {
     .stats-bar {
-        flex-wrap: wrap;
-        gap: var(--space-s);
+        flex-wrap: nowrap;
+        gap: var(--space-m);
     }
-    .stat-item + .stat-item::before { display: none; }
-    .stat-item { min-width: 80px; }
+    .stat-item + .stat-item::before { display: block; }
 }

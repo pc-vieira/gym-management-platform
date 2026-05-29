@@ -6,7 +6,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/lib/session.php';
 require_once __DIR__ . '/../../includes/lib/sanitize.php';
-require_once __DIR__ . '/../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../includes/data.php';
 
 require_login();
@@ -82,7 +81,7 @@ require __DIR__ . '/../../includes/layout/header.php';
         <div class="grid grid-2-col">
           <div class="input-group">
             <label for="trainer_id" class="label">Select Trainer</label>
-            <select name="trainer_id" id="trainer_id" class="input" onchange="this.form.submit()" required>
+            <select name="trainer_id" id="trainer_id" class="input" required>
               <option value="">-- Choose a Trainer --</option>
               <?php foreach ($trainers as $t): ?>
                 <option value="<?= (int)$t['id'] ?>" <?= $selectedTrainerId === (int)$t['id'] ? 'selected' : '' ?>>
@@ -95,8 +94,7 @@ require __DIR__ . '/../../includes/layout/header.php';
           <div class="input-group">
             <label for="date" class="label">Select Date</label>
             <input type="date" name="date" id="date" class="input"
-                   min="<?= $today ?>" value="<?= e($selectedDate) ?>"
-                   onblur="if(this.value) this.form.submit()" required>
+                   min="<?= $today ?>" value="<?= e($selectedDate) ?>" required>
           </div>
         </div>
       </form>
@@ -136,6 +134,15 @@ require __DIR__ . '/../../includes/layout/header.php';
         <p class="text-muted mt-m">Please select a trainer and a date to view available time slots.</p>
       <?php endif; ?>
     </article>
+
+    <script>
+      (function () {
+          const form = document.getElementById('booking-selection-form');
+          if (!form) return;
+          document.getElementById('trainer_id')?.addEventListener('change', () => form.submit());
+          document.getElementById('date')?.addEventListener('change', (e) => { if (e.target.value) form.submit(); });
+      })();
+    </script>
 
     <!-- Bookings list -->
     <article class="card mt-l">

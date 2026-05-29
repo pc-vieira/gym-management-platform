@@ -1,5 +1,5 @@
 <?php
-// auth/login.php — Login page + POST handler
+// pages/auth/login.php — Login page + POST handler
 
 declare(strict_types=1);
 

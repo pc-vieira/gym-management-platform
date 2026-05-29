@@ -20,18 +20,6 @@ function get_enrollment_counts(): array {
     return $counts;
 }
 
-function get_member_enrollments(int $memberId): array {
-    $stmt = getDB()->prepare('SELECT class_id, status FROM ClassEnrollments WHERE member_id = ?');
-    $stmt->execute([$memberId]);
-
-    $enrollments = [];
-    foreach ($stmt->fetchAll() as $row) {
-        $enrollments[(int)$row['class_id']] = $row['status'];
-    }
-
-    return $enrollments;
-}
-
 function get_member_enrollment_details(int $memberId): array {
     $stmt = getDB()->prepare(
         "SELECT ce.class_id,

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../../includes/lib/session.php';
 require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../../includes/data.php';
 
 require_role('admin', '/pages/dashboard/');
@@ -39,10 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $values['name']         = trim($_POST['name'] ?? '');
     $values['description']  = trim($_POST['description'] ?? '');
-    $values['category']     = valid_filter($_POST['category'] ?? '', ['mobility', 'strength', 'cardio', 'functional']);
-    $values['level']        = valid_filter($_POST['level'] ?? '', ['beginner', 'intermediate', 'advanced']);
+    $values['category']     = valid_filter($_POST['category'] ?? '',    class_types());
+    $values['level']        = valid_filter($_POST['level'] ?? '',       class_levels());
     $values['trainer_id']   = trim($_POST['trainer_id'] ?? '');
-    $values['day_of_week']  = valid_filter($_POST['day_of_week'] ?? '', ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
+    $values['day_of_week']  = valid_filter($_POST['day_of_week'] ?? '', weekdays());
     $values['start_time']   = trim($_POST['start_time'] ?? '');
     $values['duration_min'] = max(1, (int)($_POST['duration_min'] ?? 0));
     $values['capacity']     = max(1, (int)($_POST['capacity'] ?? 0));
@@ -60,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $trainerId = $values['trainer_id'] !== '' ? (int)$values['trainer_id'] : null;
 
     if (empty($errors) && $trainerId !== null) {
-        $dayLabels = ['mon'=>'Monday','tue'=>'Tuesday','wed'=>'Wednesday','thu'=>'Thursday','fri'=>'Friday','sat'=>'Saturday','sun'=>'Sunday'];
+        $dayLabels = day_labels();
         $conflict  = trainer_schedule_conflict(
             $trainerId,
             $values['day_of_week'],
@@ -173,7 +174,7 @@ require __DIR__ . '/../../../includes/layout/header.php';
         <div class="form-group">
           <label for="day_of_week">Day</label>
           <select id="day_of_week" name="day_of_week">
-            <?php foreach (['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'] as $val => $label): ?>
+            <?php foreach (day_labels() as $val => $label): ?>
               <option value="<?= $val ?>" <?= $values['day_of_week'] === $val ? 'selected' : '' ?>><?= $label ?></option>
             <?php endforeach; ?>
           </select>

@@ -1,5 +1,5 @@
 <?php
-// actions/cancel_enrollment.php — POST handler to cancel a class booking
+// actions/enrollments/cancel.php — POST handler to cancel a class booking
 
 declare(strict_types=1);
 

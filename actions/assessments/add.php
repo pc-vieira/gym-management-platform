@@ -1,6 +1,5 @@
 <?php
-// actions/add_assessment.php
-// POST handler to add physical assessments
+// actions/assessments/add.php — POST handler to add or update physical assessments
 
 declare(strict_types=1);
 

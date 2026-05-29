@@ -58,23 +58,6 @@ function get_trainers(): array {
         ->fetchAll();
 }
 
-function get_trainer_profile(int $trainerId): ?array {
-    $stmt = getDB()->prepare(
-        "SELECT id, full_name, username, email, profile_picture, bio
-         FROM Users
-         WHERE id = :id
-           AND role = 'trainer'
-           AND is_active = 1
-         LIMIT 1"
-    );
-
-    $stmt->execute([':id' => $trainerId]);
-
-    $trainer = $stmt->fetch();
-
-    return $trainer ?: null;
-}
-
 // Returns a flat list of values for one attribute type ('specialization'|'certification').
 function get_trainer_attributes(int $trainerId, string $type): array {
     $stmt = getDB()->prepare(

@@ -22,16 +22,10 @@ $pageDescription = 'Browse and filter available fitness classes by type, trainer
 $activePage      = 'classes';
 
 // ─── Filters ──────────────────────────────────────────────────
-$validTypes  = ['mobility', 'strength', 'cardio', 'functional'];
-$validDays   = ['mon','tue','wed','thu','fri','sat','sun'];
-$validLevels = ['beginner','intermediate','advanced'];
-$validEnrollmentStatuses = ['enrolled', 'waitlist'];
-$validTimes      = ['morning', 'afternoon', 'evening'];
-
-$filterType      = valid_filter($_GET['type'] ?? '', $validTypes);
-$filterDay       = valid_filter($_GET['day'] ?? '', $validDays);
-$filterLevel     = valid_filter($_GET['level'] ?? '', $validLevels);
-$filterTime      = valid_filter($_GET['time'] ?? '', $validTimes);
+$filterType      = valid_filter($_GET['type'] ?? '',   class_types());
+$filterDay       = valid_filter($_GET['day'] ?? '',    weekdays());
+$filterLevel     = valid_filter($_GET['level'] ?? '',  class_levels());
+$filterTime      = valid_filter($_GET['time'] ?? '',   class_time_buckets());
 $filterTrainerId = positive_int_filter($_GET['trainer'] ?? 0);
 
 // ─── Current user ────────────────────────────────────────────
@@ -41,7 +35,7 @@ $memberHasPlan = $isMember && ($currentUser['plan'] ?? 'none') !== 'none';
 $isTrainer     = $currentUser && $currentUser['role'] === 'trainer';
 $isAdmin       = $currentUser && $currentUser['role'] === 'admin';
 $filterEnrollment = $isMember
-    ? valid_filter($_GET['enrollment'] ?? '', $validEnrollmentStatuses)
+    ? valid_filter($_GET['enrollment'] ?? '', enrollment_filter_statuses())
     : '';
 $filterMyClasses = $isTrainer && !empty($_GET['my_classes']);
 if ($filterMyClasses) {

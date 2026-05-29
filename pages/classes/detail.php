@@ -276,8 +276,7 @@ require __DIR__ . '/../../includes/layout/header.php';
               <?php endif; ?>
             </h2>
             <?php if ($canReview && !$myReview): ?>
-              <button type="button" class="btn btn-outline btn-sm" id="write-review-btn"
-                      onclick="document.getElementById('review-form').hidden=false;this.hidden=true;document.getElementById('review-form').scrollIntoView({behavior:'smooth'})">
+              <button type="button" class="btn btn-outline btn-sm" id="write-review-btn">
                 Write a Review
               </button>
             <?php endif; ?>
@@ -305,8 +304,7 @@ require __DIR__ . '/../../includes/layout/header.php';
                     <?php if ($isMember && (int)$review['member_id'] === (int)$currentUser['id']): ?>
                       <div class="review-actions">
                         <?php if ($canReview): ?>
-                        <button type="button" class="btn btn-outline btn-sm" id="edit-review-btn"
-                                onclick="document.getElementById('review-form').hidden=false;this.hidden=true;document.getElementById('review-form').scrollIntoView({behavior:'smooth'})">
+                        <button type="button" class="btn btn-outline btn-sm" id="edit-review-btn">
                           Edit
                         </button>
                         <?php endif; ?>
@@ -348,10 +346,7 @@ require __DIR__ . '/../../includes/layout/header.php';
             <h2 id="review-form-heading" class="card-title">
               <?= $myReview ? 'Edit Your Review' : 'Write a Review' ?>
             </h2>
-            <button type="button" class="btn btn-outline btn-sm" id="cancel-review-btn"
-                    onclick="document.getElementById('review-form').hidden=true;
-                             var wb=document.getElementById('write-review-btn');if(wb)wb.hidden=false;
-                             var eb=document.getElementById('edit-review-btn');if(eb)eb.hidden=false;">
+            <button type="button" class="btn btn-outline btn-sm" id="cancel-review-btn">
               Cancel
             </button>
           </header>
@@ -438,15 +433,13 @@ require __DIR__ . '/../../includes/layout/header.php';
                 <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
                 <?php if ($isAdmin): ?>
                 <td>
-                  <form action="/actions/enrollments/remove.php" method="POST" class="inline-form">
+                  <form action="/actions/enrollments/remove.php" method="POST" class="inline-form"
+                        data-confirm='<?= attr('Remove ' . $member['full_name'] . ' from this class?') ?>'>
                     <?= csrf_field() ?>
                     <input type="hidden" name="class_id" value="<?= $classId ?>">
                     <input type="hidden" name="member_id" value="<?= (int)$member['id'] ?>">
                     <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#roster-heading">
-                    <button type="submit" class="btn btn-sm btn-danger"
-                            onclick="return confirm(<?= json_encode('Remove ' . $member['full_name'] . ' from this class?') ?>)">
-                      Remove
-                    </button>
+                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
                   </form>
                 </td>
                 <?php else: ?>
@@ -493,15 +486,13 @@ require __DIR__ . '/../../includes/layout/header.php';
               <td class="roster-muted"><?= e(date('d M Y', strtotime($member['enrolled_at']))) ?></td>
               <?php if ($isAdmin): ?>
               <td>
-                <form action="/actions/enrollments/remove.php" method="POST" class="inline-form">
+                <form action="/actions/enrollments/remove.php" method="POST" class="inline-form"
+                      data-confirm='<?= attr('Remove ' . $member['full_name'] . ' from the waitlist?') ?>'>
                   <?= csrf_field() ?>
                   <input type="hidden" name="class_id" value="<?= $classId ?>">
                   <input type="hidden" name="member_id" value="<?= (int)$member['id'] ?>">
                   <input type="hidden" name="redirect_to" value="/pages/classes/detail.php?id=<?= $classId ?>#roster-heading">
-                  <button type="submit" class="btn btn-sm btn-danger"
-                          onclick="return confirm(<?= json_encode('Remove ' . $member['full_name'] . ' from the waitlist?') ?>)">
-                    Remove
-                  </button>
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
                 </form>
               </td>
               <?php else: ?>

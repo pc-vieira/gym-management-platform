@@ -4,6 +4,7 @@ declare(strict_types=1);
  
 require_once __DIR__ . '/../../../includes/lib/session.php';
 require_once __DIR__ . '/../../../includes/lib/sanitize.php';
+require_once __DIR__ . '/../../../includes/lib/helpers.php';
 require_once __DIR__ . '/../../../includes/data.php';
  
 require_role('admin', '/pages/dashboard/');
@@ -40,8 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  
     $values['name']           = trim($_POST['name'] ?? '');
     $values['description']    = trim($_POST['description'] ?? '');
-    $values['category']       = valid_filter($_POST['category'] ?? '', ['cardio', 'strength', 'functional', 'recovery']);
-    $values['status']         = valid_filter($_POST['status'] ?? '', ['available', 'in-use', 'maintenance']);
+    $values['category']       = valid_filter($_POST['category'] ?? '', equipment_categories());
+    $values['status']         = valid_filter($_POST['status'] ?? '',   equipment_statuses());
     $values['equipment_code'] = trim($_POST['equipment_code'] ?? '');
     $values['zone']           = trim($_POST['zone'] ?? '');
  

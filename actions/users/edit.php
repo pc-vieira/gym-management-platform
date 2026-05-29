@@ -1,5 +1,5 @@
 <?php
-// actions/admin_edit_user.php — Admin saves edits made on user.php?edit=1
+// actions/users/edit.php — Admin saves edits made on /pages/users/public.php?edit=1
 
 declare(strict_types=1);
 
@@ -31,13 +31,13 @@ if (!$user) {
 $fullName        = trim($_POST['full_name'] ?? '');
 $username        = trim($_POST['username']  ?? '');
 $email           = trim($_POST['email']     ?? '');
-$role            = valid_filter($_POST['role'] ?? '', ['member', 'trainer', 'admin']);
+$role            = valid_filter($_POST['role'] ?? '', user_roles());
 $isActive        = isset($_POST['is_active']) ? 1 : 0;
 $password        = $_POST['password']         ?? '';
 $passwordConfirm = $_POST['password_confirm'] ?? '';
 
 $plan = $role === 'member'
-    ? valid_filter($_POST['plan'] ?? '', ['none', 'starter', 'pro', 'elite'])
+    ? valid_filter($_POST['plan'] ?? '', user_plans())
     : 'none';
 
 $trainerBio      = trim($_POST['bio'] ?? '');

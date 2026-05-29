@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../lib/db.php';
+require_once __DIR__ . '/classes.php';
 
 function get_admin_stats(): array {
     $db = getDB();
@@ -112,7 +113,7 @@ function admin_get_all_classes(): array {
         ->query("SELECT c.*, u.full_name AS trainer_name,
                  (SELECT COUNT(*) FROM ClassEnrollments ce WHERE ce.class_id = c.id AND ce.status = 'enrolled') AS enrolled_count
                  FROM Classes c LEFT JOIN Users u ON c.trainer_id = u.id
-                 ORDER BY CASE c.day_of_week WHEN 'mon' THEN 1 WHEN 'tue' THEN 2 WHEN 'wed' THEN 3 WHEN 'thu' THEN 4 WHEN 'fri' THEN 5 WHEN 'sat' THEN 6 WHEN 'sun' THEN 7 END, c.start_time")
+                 ORDER BY " . weekday_order_sql('c.day_of_week') . ", c.start_time")
         ->fetchAll();
 }
  

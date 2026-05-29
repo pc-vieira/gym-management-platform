@@ -41,7 +41,7 @@ foreach ($privateBookings as $b) {
 }
 
 if (!empty($classes)) {
-    $daysOrder = ['mon' => 0, 'tue' => 1, 'wed' => 2, 'thu' => 3, 'fri' => 4, 'sat' => 5, 'sun' => 6];
+    $daysOrder = array_flip(weekdays());
     usort($classes, function($a, $b) use ($daysOrder) {
         $orderA = $daysOrder[$a['day_of_week']] ?? 9;
         $orderB = $daysOrder[$b['day_of_week']] ?? 9;

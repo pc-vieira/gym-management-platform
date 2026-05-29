@@ -1,5 +1,5 @@
 <?php
-// actions/update_profile.php
+// actions/users/update_profile.php — Self-service profile update (AJAX + fallback)
 
 declare(strict_types=1);
 

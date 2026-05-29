@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/lib/session.php';
 require_once __DIR__ . '/../includes/lib/sanitize.php';
+require_once __DIR__ . '/../includes/lib/helpers.php';
 require_once __DIR__ . '/../includes/data.php';
 require_once __DIR__ . '/../includes/components.php';
 
@@ -34,7 +35,7 @@ $classes        = [];
 $linkResolver   = null;
 $statusResolver = null;
 
-function filter_private_sessions(array $bookings, string $start, string $end, string $nameKey, string $statusKey): array {
+$filter_private_sessions = function (array $bookings, string $start, string $end, string $nameKey, string $statusKey): array {
     $result = [];
     foreach ($bookings as $b) {
         if ($b['status'] === 'cancelled') continue;
@@ -52,12 +53,12 @@ function filter_private_sessions(array $bookings, string $start, string $end, st
         ];
     }
     return $result;
-}
+};
 
 if ($trainerId > 0) {
     // ── Public trainer profile ────────────────────────────────
     $classes = get_trainer_classes($trainerId);
-    $privates = filter_private_sessions(
+    $privates = $filter_private_sessions(
         get_trainer_private_bookings($trainerId), $startOfWeek, $endOfWeek, 'member_name', 'status'
     );
     foreach ($privates as &$p) { $p['name'] = 'Private Session'; }
@@ -71,7 +72,7 @@ if ($trainerId > 0) {
     // ── Trainer dashboard ─────────────────────────────────────
     $classes = array_merge(
         get_trainer_classes($userId),
-        filter_private_sessions(get_trainer_private_bookings($userId), $startOfWeek, $endOfWeek, 'member_name', 'status')
+        $filter_private_sessions(get_trainer_private_bookings($userId), $startOfWeek, $endOfWeek, 'member_name', 'status')
     );
     $linkResolver   = fn(array $c): string => !empty($c['is_private']) ? '/pages/sessions/list.php' : '/pages/classes/detail.php?id=' . (int)$c['id'] . '&from=/pages/dashboard/';
     $statusResolver = fn(array $c): string => !empty($c['is_private']) ? (string)($c['status'] ?? '') : '';
@@ -82,7 +83,7 @@ if ($trainerId > 0) {
     $tier  = $tiers[$user['plan'] ?? 'none'] ?? 0;
     $classes = $tier >= 1 ? get_member_schedule($userId) : [];
     if ($tier >= 3) {
-        foreach (filter_private_sessions(get_member_private_bookings($userId), $startOfWeek, $endOfWeek, 'trainer_name', 'enroll_status') as $p) {
+        foreach ($filter_private_sessions(get_member_private_bookings($userId), $startOfWeek, $endOfWeek, 'trainer_name', 'enroll_status') as $p) {
             $p['name'] = '1-on-1: ' . $p['name'];
             $classes[] = $p;
         }
@@ -93,7 +94,7 @@ if ($trainerId > 0) {
 
 // ─── Sort ─────────────────────────────────────────────────────
 if (!empty($classes)) {
-    $daysOrder = ['mon' => 0, 'tue' => 1, 'wed' => 2, 'thu' => 3, 'fri' => 4, 'sat' => 5, 'sun' => 6];
+    $daysOrder = array_flip(weekdays());
     usort($classes, function ($a, $b) use ($daysOrder) {
         $da = $daysOrder[$a['day_of_week']] ?? 9;
         $db = $daysOrder[$b['day_of_week']] ?? 9;

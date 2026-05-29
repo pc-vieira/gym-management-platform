@@ -1,5 +1,5 @@
 <?php
-// actions/admin_edit_class.php — Admin saves edits made on class.php?edit=1
+// actions/classes/edit.php — Admin saves edits made on /pages/classes/detail.php?edit=1
 
 declare(strict_types=1);
 
@@ -30,10 +30,10 @@ if (!$class) {
 
 $name        = trim($_POST['name'] ?? '');
 $description = trim($_POST['description'] ?? '');
-$category    = valid_filter($_POST['category'] ?? '', ['mobility', 'strength', 'cardio', 'functional']);
-$level       = valid_filter($_POST['level'] ?? '', ['beginner', 'intermediate', 'advanced']);
+$category    = valid_filter($_POST['category'] ?? '',    class_types());
+$level       = valid_filter($_POST['level'] ?? '',       class_levels());
 $trainerId   = positive_int_filter($_POST['trainer_id'] ?? 0) ?: null;
-$dayOfWeek   = valid_filter($_POST['day_of_week'] ?? '', ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
+$dayOfWeek   = valid_filter($_POST['day_of_week'] ?? '', weekdays());
 $startTime   = trim($_POST['start_time'] ?? '');
 $durationMin = max(1, (int)($_POST['duration_min'] ?? 0));
 $capacity    = max(1, (int)($_POST['capacity'] ?? 0));
@@ -57,7 +57,7 @@ if ($capacity < $currentlyEnrolled) {
 }
 
 if (empty($errors) && $trainerId !== null) {
-    $dayLabels = ['mon'=>'Monday','tue'=>'Tuesday','wed'=>'Wednesday','thu'=>'Thursday','fri'=>'Friday','sat'=>'Saturday','sun'=>'Sunday'];
+    $dayLabels = day_labels();
     $conflict  = trainer_schedule_conflict($trainerId, $dayOfWeek, $startTime, $durationMin, $classId);
     if ($conflict) {
         $endTime  = date('H:i', strtotime($conflict['start_time']) + $conflict['duration_min'] * 60);

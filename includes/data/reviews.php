@@ -44,8 +44,8 @@ function add_class_review(int $memberId, int $classId, float $rating, string $co
 
 function get_member_class_review(int $memberId, int $classId): ?array {
     $stmt = getDB()->prepare(
-        "SELECT rating, comment FROM ClassReviews 
-         WHERE member_id = ? AND class_id = ? 
+        "SELECT id, rating, comment, created_at FROM ClassReviews
+         WHERE member_id = ? AND class_id = ?
          LIMIT 1"
     );
     $stmt->execute([$memberId, $classId]);

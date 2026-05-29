@@ -84,14 +84,12 @@ require __DIR__ . '/../../../includes/layout/header.php';
               <a href="/pages/users/public.php?id=<?= (int)$user['id'] ?>&from=/pages/admin/users/manage.php" class="btn btn-sm btn-outline">View/Edit</a>
 
               <?php if ($user['is_active'] && (int)$user['id'] !== $currentUserId): ?>
-                <form method="post" action="/actions/users/toggle.php">
+                <form method="post" action="/actions/users/toggle.php"
+                      data-confirm='<?= attr('Deactivate ' . $user['full_name'] . '? They will no longer be able to log in.') ?>'>
                   <?= csrf_field() ?>
                   <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
                   <input type="hidden" name="active" value="0">
-                  <button type="submit" class="btn btn-sm btn-danger"
-                          onclick='return confirm(<?= json_encode('Deactivate ' . $user['full_name'] . '? They will no longer be able to log in.') ?>)'>
-                    Deactivate
-                  </button>
+                  <button type="submit" class="btn btn-sm btn-danger">Deactivate</button>
                 </form>
               <?php elseif (!$user['is_active']): ?>
                 <form method="post" action="/actions/users/toggle.php">
@@ -103,23 +101,19 @@ require __DIR__ . '/../../../includes/layout/header.php';
               <?php endif; ?>
 
               <?php if ($user['role'] !== 'admin'): ?>
-                <form method="post" action="/actions/users/promote.php">
+                <form method="post" action="/actions/users/promote.php"
+                      data-confirm='<?= attr('Promote ' . $user['full_name'] . ' to Admin?') ?>'>
                   <?= csrf_field() ?>
                   <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
-                  <button type="submit" class="btn btn-sm btn-warning"
-                          onclick='return confirm(<?= json_encode('Promote ' . $user['full_name'] . ' to Admin?') ?>)'>
-                    Promote
-                  </button>
+                  <button type="submit" class="btn btn-sm btn-warning">Promote</button>
                 </form>
               <?php endif; ?>
               <?php if ((int)$user['id'] !== $currentUserId): ?>
-                <form method="post" action="/actions/users/delete.php">
+                <form method="post" action="/actions/users/delete.php"
+                      data-confirm='<?= attr('Permanently delete ' . $user['full_name'] . '? This removes all their data and cannot be undone.') ?>'>
                   <?= csrf_field() ?>
                   <input type="hidden" name="user_id" value="<?= (int)$user['id'] ?>">
-                  <button type="submit" class="btn btn-sm btn-danger"
-                          onclick='return confirm(<?= json_encode('Permanently delete ' . $user['full_name'] . '? This removes all their data and cannot be undone.') ?>)'>
-                    Delete
-                  </button>
+                  <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                 </form>
               <?php endif; ?>
             </div>
