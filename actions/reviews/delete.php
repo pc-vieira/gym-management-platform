@@ -31,7 +31,7 @@ $classId = (int)($_POST['class_id'] ?? 0);
 $currentUser = current_user();
 
 $redirectTo = $_POST['redirect_to'] ?? '/pages/classes/list.php';
-if (!str_starts_with($redirectTo, '/')) {
+if (!str_starts_with($redirectTo, '/') || str_starts_with($redirectTo, '//')) {
     $redirectTo = '/pages/classes/list.php';
 }
 

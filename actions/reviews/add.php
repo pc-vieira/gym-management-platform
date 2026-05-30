@@ -16,7 +16,7 @@ $fail = function (string $msg) use ($isAjax): never {
     } else {
         flash_set('error', $msg);
         $redirectTo = $_POST['redirect_to'] ?? '/pages/classes/list.php';
-        redirect(str_starts_with($redirectTo, '/') ? $redirectTo : '/pages/classes/list.php');
+        redirect(str_starts_with($redirectTo, '/') && !str_starts_with($redirectTo, '//') ? $redirectTo : '/pages/classes/list.php');
     }
     exit;
 };
@@ -33,7 +33,7 @@ $comment = trim($_POST['comment'] ?? '');
 $userId  = (int)current_user()['id'];
 
 $redirectTo = $_POST['redirect_to'] ?? '/pages/classes/list.php';
-if (!str_starts_with($redirectTo, '/')) {
+if (!str_starts_with($redirectTo, '/') || str_starts_with($redirectTo, '//')) {
     $redirectTo = '/pages/classes/list.php';
 }
 

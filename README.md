@@ -58,38 +58,12 @@
 
 ## Running
 
-**For the First Delivery (Static HTML/CSS):**
-Simply open `index.html` in your browser. You can navigate through all pages using the provided links.
+    sqlite3 database/gym.db < database/schema.sql
+    php -S localhost:9000
 
 ---
 
-## Final Delivery Details (PHP & SQLite)
-
-### 1. Requirements
-- PHP 8.0 or higher
-- SQLite3 extension enabled
-
-### 2. Initializing the Database
-Before running the application for the first time, you need to create the database and seed it with the initial testing data.
-Run the following command from the root folder of the project:
-
-```bash
-sqlite3 database/gym.db < database/schema.sql
-```
-
-*(If you ever want to reset the database to its default state, just delete `database/gym.db` and run the command again).*
-
-### 3. Running the Server
-Start the built-in PHP development server by running this command in the project root:
-
-```bash
-php -S localhost:8000
-```
-
-### 4. Testing the Application
-Open your browser and navigate to `http://localhost:8000`.
-
-#### Test Accounts
+## Credentials
 
 All passwords are `12345678`.
 

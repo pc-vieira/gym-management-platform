@@ -19,7 +19,7 @@ $classId  = positive_int_filter($_POST['class_id'] ?? 0);
 $memberId = positive_int_filter($_POST['member_id'] ?? 0);
 
 $redirect = $_POST['redirect_to'] ?? '/pages/dashboard/';
-if (!str_starts_with($redirect, '/')) {
+if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')) {
     $redirect = '/pages/dashboard/';
 }
 

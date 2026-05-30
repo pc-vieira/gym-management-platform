@@ -65,7 +65,9 @@ function enrollment_status_class(string $status): string {
 }
 
 function safe_back_url(string $url, string $default): string {
-    if ($url !== '' && str_starts_with($url, '/') && !str_contains($url, '://')) {
+    // Must be a site-relative path. Reject protocol-relative URLs ("//host")
+    // and any scheme ("://") to prevent open redirects.
+    if ($url !== '' && str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '://')) {
         return $url;
     }
     return $default;

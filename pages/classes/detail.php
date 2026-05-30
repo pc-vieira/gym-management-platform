@@ -62,7 +62,7 @@ $from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes/list.php');
 
 $dayLabels  = day_labels();
 $trainers   = $isEditMode ? get_trainers() : [];
-$pageTitle  = ($isEditMode ? 'Edit ' : '') . e($class['name']) . ' | LTW Gym';
+$pageTitle  = ($isEditMode ? 'Edit ' : '') . $class['name'] . ' | LTW Gym';
 $activePage = 'classes';
 
 require __DIR__ . '/../../includes/layout/header.php';

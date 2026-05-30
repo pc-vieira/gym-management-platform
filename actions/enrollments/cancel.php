@@ -18,7 +18,7 @@ $class_id = (int)($_POST['class_id'] ?? 0);
 $user_id  = current_user()['id'];
 
 $redirect = $_POST['redirect_to'] ?? '/pages/dashboard/';
-if (!str_starts_with($redirect, '/')) {
+if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')) {
     $redirect = '/pages/dashboard/';
 }
 

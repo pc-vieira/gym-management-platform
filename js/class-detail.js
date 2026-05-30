@@ -127,21 +127,9 @@
                 }
                 starsHtml += '</div>';
 
-                const deleteFormHtml = `
-                    <form action="/actions/reviews/delete.php" method="POST" class="inline-form review-delete-form"
-                          data-confirm="Remove your review? This cannot be undone.">
-                        <input type="hidden" name="csrf_token" value="${escHtml(data.csrf_token)}">
-                        <input type="hidden" name="class_id" value="${escHtml(String(rev.id ? '' : ''))}"
-                               data-class-placeholder>
-                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
-                    </form>`;
-
                 const commentHtml = rev.comment
                     ? `<p class="review-comment">${escHtml(rev.comment).replace(/\n/g, '<br>')}</p>`
                     : '';
-
-                const existingItem = document.querySelector('.review-item[data-review-id]') ||
-                                     document.querySelector(`.review-item`);
 
                 // Check if this is an edit (my review already in list) or a new one
                 const myItem = document.querySelector('.review-item .btn[id="edit-review-btn"]')?.closest('.review-item') ||

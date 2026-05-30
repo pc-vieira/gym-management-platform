@@ -62,7 +62,7 @@ if ($isTrainerProfile) {
 
 $from = safe_back_url(trim($_GET['from'] ?? ''), '/pages/classes/list.php');
 
-$pageTitle  = e($profile['full_name']) . ' | LTW Gym';
+$pageTitle  = $profile['full_name'] . ' | LTW Gym';
 $activePage = 'classes';
 
 require __DIR__ . '/../../includes/layout/header.php';

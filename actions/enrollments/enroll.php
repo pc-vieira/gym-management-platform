@@ -24,7 +24,7 @@ $currentUser = current_user();
 $user_id  = $currentUser['id'];
 
 $redirect = $_POST['redirect_to'] ?? '/pages/dashboard/';
-if (!str_starts_with($redirect, '/')) {
+if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')) {
     $redirect = '/pages/dashboard/';
 }
 
